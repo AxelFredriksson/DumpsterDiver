@@ -3,20 +3,20 @@
 
 int main()
 {
-    sf::RenderWindow window{sf::VideoMode{800, 600}, "Player-test"};
+    sf::RenderWindow window{sf::VideoMode{320, 180}, "Player-test"};
     window.setFramerateLimit(60);
 
-    //sf::Texture texture;   
-    //if (!texture.loadFromFile("mus.png"))
-    //    return 1;
+    sf::Texture texture;   
+    if (!texture.loadFromFile("resources/textures/player/mus.png"))
+        return 1;
 
-    sf::Image image;
-    image.create(16, 16, sf::Color::Green); 
+    //sf::Image image;
+    //image.create(16, 16, sf::Color::Green); 
 
-    sf::Texture texture;
-    texture.loadFromImage(image);
+    //sf::Texture texture;
+    //texture.loadFromImage(image);
 
-    Player player{texture, 400.f, 300.f};
+    Player player{texture, 160.f, 90.f};
     sf::Clock clock;
 
     while (window.isOpen())
