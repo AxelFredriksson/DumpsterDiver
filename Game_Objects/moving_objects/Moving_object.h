@@ -1,17 +1,17 @@
 #ifndef MOVING_OBJECT_H
 #define MOVING_OBJECT_H
-#include <SFML/System/Vector2.hpp>
+#include "Game_Objects/game_object.h"
 
 //Definierar allt för moving objects. Ganska självförklarande.
 //Behövs förmodligen anpassas för arv.
 
-class Moving_Object
+class Moving_Object : public Game_Object
 {
-  public:
+public:
   Moving_Object(int speed, sf::Vector2f direction);
-  virtual void move() const = 0;
+  void move();
 
-  protected:
+protected:
   int speed;
   sf::Vector2f direction;
 
