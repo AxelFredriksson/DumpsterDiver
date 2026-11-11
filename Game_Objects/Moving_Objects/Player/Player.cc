@@ -5,7 +5,7 @@ Player::Player(sf::Texture const& texture, float x, float y)
         lives{3}, invincible_time{0.f}
 {
     sprite.setOrigin(8.f, 8.f);
-    sprite.setOrigin(4.f, 4.f);
+    sprite.setScale(1.f, 1.f);
 }
 
 void Player::read_input()
@@ -15,10 +15,12 @@ void Player::read_input()
     if(sf::Keyboard::isKeyPressed(sf::Keyboard::A))
     {
         direction.x -= 1.f;
+        sprite.setScale(-1.f, 1.f);
     }
     if(sf::Keyboard::isKeyPressed(sf::Keyboard::D))
     {
         direction.x += 1.f;
+        sprite.setScale(1.f, 1.f);
     }
     if(sf::Keyboard::isKeyPressed(sf::Keyboard::W))
     {
