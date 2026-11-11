@@ -11,7 +11,7 @@ public:
   Moving_Object(sf::Texture const& texture, sf::Vector2f position,
     float speed, sf::Vector2f direction);
     
-  void move();
+  void move(float dt);
 
 protected:
   float speed;

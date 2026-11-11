@@ -8,3 +8,7 @@ Moving_Object::Moving_Object(sf::Texture const& texture, sf::Vector2f position,
   : Game_Object{texture, position}, speed {speed}, direction {direction}
 {}
 
+void Moving_Object::move(float dt)
+{
+  sprite.move(direction * speed * dt);
+}

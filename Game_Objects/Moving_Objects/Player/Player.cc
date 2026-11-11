@@ -8,5 +8,29 @@ Player::Player(sf::Texture const& texture, float x, float y)
     sprite.setOrigin(4.f, 4.f);
 }
 
-void Player::update(float)
-{}
+void Player::read_input()
+{
+    direction = {0.f, 0.f};
+
+    if(sf::Keyboard::isKeyPressed(sf::Keyboard::A))
+    {
+        direction.x -= 1.f;
+    }
+    if(sf::Keyboard::isKeyPressed(sf::Keyboard::D))
+    {
+        direction.x += 1.f;
+    }
+    if(sf::Keyboard::isKeyPressed(sf::Keyboard::W))
+    {
+        direction.y -= 1.f;
+    }
+    if(sf::Keyboard::isKeyPressed(sf::Keyboard::S))
+    {
+        direction.y += 1.f;
+    }
+}
+void Player::update(float dt)
+{
+    read_input();
+    move(dt);
+}
