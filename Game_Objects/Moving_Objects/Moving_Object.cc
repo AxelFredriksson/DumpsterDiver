@@ -1,0 +1,10 @@
+#include "Game_Objects/Moving_Objects/Moving_Object.h"
+
+//Konstruktor för moving objects. Kommer behöva anpassas lite.
+
+
+Moving_Object::Moving_Object(sf::Texture const& texture, sf::Vector2f position,
+    float speed, sf::Vector2f direction)
+  : Game_Object{texture, position}, speed {speed}, direction {direction}
+{}
+

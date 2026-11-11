@@ -1,14 +1,20 @@
+#include "Game_Objects/Moving_Objects/Player/Player.h"
 #include <SFML/Graphics.hpp>
-#include "Player.h"
 
 int main()
 {
     sf::RenderWindow window{sf::VideoMode{800, 600}, "Player-test"};
     window.setFramerateLimit(60);
 
-    sf::Texture texture;   
-    if (!texture.loadFromFile("mus.png"))
-        return 1;
+    //sf::Texture texture;   
+    //if (!texture.loadFromFile("mus.png"))
+    //    return 1;
+
+    sf::Image image;
+    image.create(16, 16, sf::Color::Green); 
+
+    sf::Texture texture;
+    texture.loadFromImage(image);
 
     Player player{texture, 400.f, 300.f};
     sf::Clock clock;

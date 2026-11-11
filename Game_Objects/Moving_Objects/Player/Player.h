@@ -1,12 +1,11 @@
 #ifndef PLAYER_H
 #define PLAYER_H
-#include "moving_object.h"
-#include <SFML/Graphics.hpp>
+#include "Game_Objects/Moving_Objects/Moving_Object.h"
 
-class Player : public Moving_object
+class Player : public Moving_Object
 {
 public:
-    Player(sf::Vector2f position);
+    Player(sf::Texture const& textture, float x, float y);
 
     void update(float dt) override;
     void take_damage(int damage);
