@@ -2,6 +2,9 @@
 #define MOVING_OBJECT_H
 #include <SFML/System/Vector2.hpp>
 
+//Definierar allt för moving objects. Ganska självförklarande.
+//Behövs förmodligen anpassas för arv.
+
 class Moving_Object
 {
   public:
