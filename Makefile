@@ -1,13 +1,15 @@
 CXX	= g++
-CCFLAGS = -std=c++17 -Wall -Wextra -Weffc++ -Woverloaded-virtual -Wold-style-cast
+CCFLAGS = -std=c++17 -Wall -Wextra -Weffc++ -Woverloaded-virtual -Wold-style-cast -MMD -MP
 LDFLAGS = -lsfml-window -lsfml-graphics -lsfml-system
 
-SRC = $(shell find src -name '*.cc') # alla .cc filer i src/
-OBJ = $(SRC:.cc=.o) # alla .o filer i /src
-LIB = $(filter-out src/main.o, $(OBJ)) # alla filer utom main.o (används för att kompilera tester)
+SRC = $(shell find src -name '*.cc') # alla .cc-filer i src/
+OBJ = $(SRC:.cc=.o) # alla .o-filer i src/
+LIB = $(filter-out src/main.o, $(OBJ)) # alla .o-filer utom main.o (används för att kompilera tester)
 
-TEST_SRC = $(shell find tests -name '*.cc')
+TEST_SRC = $(wildcard tests/*.cc)
 TEST_OBJ = $(TEST_SRC:.cc=.o)
+
+DEP = $(OBJ:.o=.d) $(TEST_OBJ:.o=.d)
 
 all: game test
 
@@ -24,4 +26,6 @@ test_%: tests/test_%.o tests/test_main.o $(LIB)
 	$(CXX) $^ -o $@ $(LDFLAGS)
 
 clean:
-	rm -rf $(OBJ) $(TEST_OBJ) game test test_*
+	rm -rf $(OBJ) $(TEST_OBJ) $(DEP) game test test_*
+
+-include $(DEP)
