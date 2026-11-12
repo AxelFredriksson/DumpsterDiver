@@ -1,4 +1,5 @@
-#include "Game_Objects/Moving_Objects/Player/Player.h"
+#include "Player.h"
+#include <SFML/Graphics.hpp>
 
 Player::Player(sf::Texture const& texture, float x, float y)
     : Moving_Object{texture, {x, y}, 150.f, {0.f, 0.f}},

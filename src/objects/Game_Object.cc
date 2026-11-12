@@ -1,4 +1,4 @@
-#include "Game_Objects/Game_Object.h"
+#include "Game_Object.h"
 
 Game_Object::Game_Object(sf::Texture const& texture, sf::Vector2f position)
     : sprite{texture} 
