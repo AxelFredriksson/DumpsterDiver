@@ -2,13 +2,14 @@
 #define PAUSE_STATE_H
 
 #include "../core/State.h"
+#include "Game_state.h"
 #include <SFML/Graphics.hpp>
 #include <string>
 
 class Pause_state : public State
 {
 public:
-    Pause_state();
+    Pause_state(Game_state& game_state);
     ~Pause_state() = default;
 
     void handle(sf::Event const& event) override;
@@ -19,6 +20,9 @@ public:
 
     void resume();
     void quit();
+
+private:
+    Game_state& game_state;
 };
 
 #endif

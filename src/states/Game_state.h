@@ -23,7 +23,8 @@ public:
 private:
     // World world;
     float time_left;
-    // int score;
+    int score;
+    bool pause_requested;
 };
 
 #endif

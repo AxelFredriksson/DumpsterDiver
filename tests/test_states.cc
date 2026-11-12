@@ -29,38 +29,42 @@ TEST_CASE("Game")
 
     SECTION("Push")
     {
-        Game* game{new Game()};
+        Game* game{new Game{}};
         CHECK( game->number_of_states() == 0 );
 
-        State* gs1{new Game_state("test.txt", 1)};
+        Game_state* gs1{new Game_state{"test.txt", 1}};
         game->push_state(gs1);
         CHECK( game->number_of_states() == 1 );
         CHECK( game->print_states() == "Game_state" );
-        State* gs2{new Game_state("test.txt", 2)};
+        CHECK( game->top_state() == "Game_state" );
+        Game_state* gs2{new Game_state{"test.txt", 2}};
         game->push_state(gs2);
         CHECK( game->number_of_states() == 2 );
         CHECK( game->print_states() == "Game_state, Game_state" );
-        State* ps1{new Pause_state()};
+        CHECK( game->top_state() == "Game_state" );
+        Pause_state* ps1{new Pause_state{*gs2}};
         game->push_state(ps1);
         CHECK( game->number_of_states() == 3 );
         CHECK( game->print_states() == "Pause_state, Game_state, Game_state" );
-        State* ms1{new Menu_state()};
+        CHECK( game->top_state() == "Pause_state" );
+        Menu_state* ms1{new Menu_state{}};
         game->push_state(ms1);
         CHECK( game->number_of_states() == 4 );
         CHECK( game->print_states() == "Menu_state, Pause_state, Game_state, Game_state" );
+        CHECK( game->top_state() == "Menu_state" );
 
         delete game;
     }
 
     SECTION("Pop")
     {
-        Game* game{new Game()};
+        Game* game{new Game{}};
         CHECK( game->number_of_states() == 0 );
 
-        State* gs1{new Game_state("test.txt", 1)};
-        State* gs2{new Game_state("test.txt", 2)};
-        State* ps1{new Pause_state()};
-        State* ms1{new Menu_state()};
+        Game_state* gs1{new Game_state{"test.txt", 1}};
+        Game_state* gs2{new Game_state{"test.txt", 2}};
+        Pause_state* ps1{new Pause_state{*gs2}};
+        Menu_state* ms1{new Menu_state{}};
         game->push_state(ms1);
         game->push_state(gs1);
         game->push_state(ps1);
@@ -68,18 +72,23 @@ TEST_CASE("Game")
 
         CHECK( game->number_of_states() == 4 );
         CHECK( game->print_states() == "Game_state, Pause_state, Game_state, Menu_state" );
+        CHECK( game->top_state() == "Game_state" );
         game->pop_state();
         CHECK( game->number_of_states() == 3 );
         CHECK( game->print_states() == "Pause_state, Game_state, Menu_state" );
+        CHECK( game->top_state() == "Pause_state" );
         game->pop_state();
         CHECK( game->number_of_states() == 2 );
         CHECK( game->print_states() == "Game_state, Menu_state" );
+        CHECK( game->top_state() == "Game_state" );
         game->pop_state();
         CHECK( game->number_of_states() == 1 );
         CHECK( game->print_states() == "Menu_state" );
+        CHECK( game->top_state() == "Menu_state" );
         game->pop_state();
         CHECK( game->number_of_states() == 0 );
         CHECK( game->print_states() == "" );
+        CHECK_THROWS( game->top_state() );
 
         CHECK_THROWS( game->pop_state() );
 
@@ -87,20 +96,66 @@ TEST_CASE("Game")
     }
 }
 
-// TEST_CASE("Game_state")
-// {
-//     SECTION("handle")
-//     {
-//         State* gs{new Game_state("test.txt", 1)};
-//         delete gs;
-//     }
+TEST_CASE("Game_state")
+{
+    SECTION("handle")
+    {
+        Game_state* gs1{new Game_state{"test.txt", 1}};
+        gs1->handle(key_press(sf::Keyboard::Escape));
+        State* next{gs1->get_next_state()};
+        CHECK( next->get_name() == "Pause_state" );
+        delete next;
 
-//     SECTION("update")
-//     {}
+        Game_state* gs2{new Game_state{"test.txt", 2}};
+        gs2->handle(key_press(sf::Keyboard::W));
+        CHECK( gs2->get_next_state() == nullptr );
 
-//     SECTION("draw")
-//     {}
+        delete gs1;
+        delete gs2;
+    }
 
-//     SECTION("is_time_up")
-//     {}
-// }
+    SECTION("update")
+    {
+        Game_state* gs1{new Game_state{"test.txt", 1}};
+        gs1->update(299.f);
+        CHECK_FALSE( gs1->is_finished() );
+        gs1->update(2.f);
+        CHECK( gs1->is_finished() );
+
+        delete gs1;
+    }
+
+    SECTION("end_game")
+    {
+        Game_state gs1{"test.txt", 1};
+        gs1.end_game();
+        CHECK( gs1.is_finished() );
+    }
+}
+
+TEST_CASE("Pause_state")
+{
+    SECTION("handle")
+    {}
+
+    SECTION("update")
+    {}
+
+    SECTION("resume")
+    {}
+
+    SECTION("quit")
+    {}
+}
+
+TEST_CASE("Menu_state")
+{
+    SECTION("handle")
+    {}
+
+    SECTION("update")
+    {}
+
+    SECTION("start_game")
+    {}
+}

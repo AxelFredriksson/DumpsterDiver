@@ -1,9 +1,10 @@
 #include "Pause_state.h"
+#include "Game_state.h"
 #include <SFML/Graphics.hpp>
 #include <string>
 
-Pause_state::Pause_state()
-    : State{"Pause_state"}
+Pause_state::Pause_state(Game_state& game_state)
+    : State{"Pause_state"}, game_state{game_state}
 {}
 
 void Pause_state::handle(sf::Event const& event)
