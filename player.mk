@@ -10,7 +10,7 @@ HDR = src/objects/Game_Object.h \
       src/objects/Moving_Objects/Moving_Object.h \
       src/objects/Moving_Objects/Player/Player.h
 
-TEST = tests/test_player.cc
+TEST = tests/manual/test_player.cc
 
 test_player: $(TEST) $(SRC) $(HDR)
 	$(CXX) $(CXXFLAGS) $(TEST) $(SRC) -o test_player $(LDFLAGS)
