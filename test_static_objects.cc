@@ -17,7 +17,7 @@ public:
 class Test_Building : public Building
 {
 public:
-    void on_collision(Player& player) override
+    void on_collision() override
     {
         std::cout << "Test_Building krockade!" << std::endl;
     }
@@ -38,7 +38,7 @@ int main()
     delete obj;
 
     Static_Object* b = new Test_Building{};
-    b->on_collision(p);   // ska skriva ut "Test_Building krockade!"
+    b-> on_collision();   // ska skriva ut "Test_Building krockade!"
     delete b;
 
     Carton c;
