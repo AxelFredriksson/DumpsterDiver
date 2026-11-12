@@ -8,6 +8,15 @@
 
 using namespace std;
 
+// genererad av Claude
+sf::Event key_press(sf::Keyboard::Key key)
+{
+    sf::Event e{};
+    e.type = sf::Event::KeyPressed;
+    e.key.code = key;
+    return e;
+}
+
 TEST_CASE("Game")
 {
     SECTION("Initiering")
