@@ -6,3 +6,6 @@ __pycache__/
 *.pyc
 .vscode/
 .idea/
+.DS_Store
+play
+test_player
