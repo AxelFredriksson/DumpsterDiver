@@ -1,5 +1,5 @@
 #include "catch.hpp"
-#include "Moving_object.h"
+#include "../src/objects/Moving_Objects/Moving_object.h"
 
 /*class Test_Mover : public Moving_object
 {
