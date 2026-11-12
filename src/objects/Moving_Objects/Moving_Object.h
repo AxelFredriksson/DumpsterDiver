@@ -11,13 +11,14 @@ class Moving_Object : public Game_Object
 {
 public:
   Moving_Object(sf::Texture const& texture, sf::Vector2f position,
-    float speed, sf::Vector2f direction);
+    sf::Vector2f velocity, sf::Vector2f direction, bool uses_gravity);
     
   void move(float dt);
 
 protected:
-  float speed;
+  sf::Vector2f velocity;
   sf::Vector2f direction;
+  bool uses_gravity;
 
 };
 
