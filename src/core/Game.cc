@@ -5,6 +5,7 @@
 #include <stack>
 #include <sstream>
 #include <stdexcept>
+#include <string>
 
 Game::Game()
     : states{}
@@ -40,10 +41,22 @@ void Game::run(sf::RenderWindow& window)
 
         if (!states.empty())
         {
-            states.top()->update(clock.restart());
+            states.top()->update(clock.restart().asSeconds());
             window.clear();
             states.top()->draw(window);
             window.display();
+        }
+
+        State* next{nullptr};
+
+        while (!states.empty() && states.top()->is_finished())
+        {
+            next = states.top()->get_next_state();
+            pop_state();
+        }
+        if(next)
+        {
+            push_state(next);
         }
     }
 }
@@ -55,7 +68,13 @@ void Game::push_state(State* new_state)
 
 void Game::pop_state()
 {
+    if (states.empty())
+    {
+        throw std::logic_error("Game::pop_state: Invalid index");
+    }
+    State* temp{states.top()};
     states.pop();
+    delete temp;
 }
 
 State* Game::top_state() const
@@ -72,14 +91,14 @@ int Game::number_of_states() const
     return states.size();
 }
 
-std::ostringstream Game::print_states() const
+std::string Game::print_states() const
 {
     std::stack<State*> copy{states};
     std::ostringstream oss{};
 
     while (!copy.empty())
     {
-        oss << copy.top();
+        oss << *copy.top();
         if (copy.size() > 1)
         {
             oss << ", ";
@@ -87,5 +106,5 @@ std::ostringstream Game::print_states() const
         copy.pop();
     }
 
-    return oss;
+    return oss.str();
 }

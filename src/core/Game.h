@@ -2,10 +2,9 @@
 #define GAME_H
 
 #include "State.h"
-#include "Game.h"
 #include <stack>
 #include <SFML/Graphics.hpp>
-#include <sstream>
+#include <string>
 
 class Game
 {
@@ -21,7 +20,7 @@ public:
 
     State* top_state() const;
     int number_of_states() const;
-    std::ostringstream print_states() const;
+    std::string print_states() const;
 
 private:
     std::stack<State*> states;
