@@ -22,6 +22,9 @@ public:
 private:
     int seed;
     bool game_requested;
+
+    sf::Font font;
+    sf::Text text;
 };
 
 #endif

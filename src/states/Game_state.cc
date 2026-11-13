@@ -5,11 +5,19 @@
 #include <SFML/Graphics.hpp>
 #include <string>
 #include <stdexcept>
+#include <cmath>
 
 Game_state::Game_state(std::string const& file_name, int seed)
     : State{"Game_state"}, time_left{300.f}, score{0},
-      pause_requested{false}, game_over{false}
-{}
+      pause_requested{false}, game_over{false}, font{}, text{}
+{
+    if (!font.loadFromFile("resources/fonts/PressStart2P-Regular.ttf"))
+    {
+        throw std::runtime_error("Kan inte öppna: resources/fonts/PressStart2P-Regular.ttf");
+    }
+
+    text.setFont(font);
+}
 
 void Game_state::handle(sf::Event const& event)
 {
@@ -34,7 +42,10 @@ void Game_state::update(float dt)
 
 void Game_state::draw(sf::RenderWindow& window)
 {
-    // world.draw();
+    // world.draw(window);
+    int seconds_left{static_cast<int>(std::ceil(time_left))};
+    text.setString("Score: " + std::to_string(score) + "\nTime: " +  std::to_string(seconds_left));
+    window.draw(text);
 }
 
 State* Game_state::get_next_state()

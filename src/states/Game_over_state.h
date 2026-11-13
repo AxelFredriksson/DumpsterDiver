@@ -23,6 +23,9 @@ private:
     int final_score;
     bool req_play_again;
     bool req_to_menu;
+
+    sf::Font font;
+    sf::Text text;
 };
 
 #endif

@@ -4,8 +4,17 @@
 #include <string>
 
 Menu_state::Menu_state()
-    : State{"Menu_state"}, seed{0}, game_requested{false}
-{}
+    : State{"Menu_state"}, seed{0}, game_requested{false},
+      text{}, font{}
+{
+    if (!font.loadFromFile("resources/fonts/PressStart2P-Regular.ttf"))
+    {
+        throw std::runtime_error{"Kan inte öppna: resources/fonts/PressStart2P-Regular.ttf"};
+    }
+
+    text.setFont(font);
+    text.setString("Press <Enter> to start!");
+}
 
 void Menu_state::handle(sf::Event const& event)
 {
@@ -23,12 +32,15 @@ void Menu_state::update(float dt)
 {}
 
 void Menu_state::draw(sf::RenderWindow& window)
-{}
+{
+    window.draw(text);
+}
 
 State* Menu_state::get_next_state()
 {
     if (game_requested)
     {
+        game_requested = false;
         return new Game_state{"test.txt", seed};
     }
     return nullptr;

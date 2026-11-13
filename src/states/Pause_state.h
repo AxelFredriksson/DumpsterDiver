@@ -24,6 +24,9 @@ public:
 private:
     Game_state& paused_game;
     bool finished;
+
+    sf::Font font;
+    sf::Text text;
 };
 
 #endif

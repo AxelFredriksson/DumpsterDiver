@@ -6,8 +6,16 @@
 
 Game_over_state::Game_over_state(int final_score)
     : State{"Game_over_state"}, final_score{final_score},
-      req_play_again{false}, req_to_menu{false}
-{}
+      req_play_again{false}, req_to_menu{false}, font{}, text{}
+{
+    if (!font.loadFromFile("resources/fonts/PressStart2P-Regular.ttf"))
+    {
+        throw std::runtime_error("Kan inte öppna: resources/fonts/PressStart2P-Regular.ttf");
+    }
+
+    text.setFont(font);
+    text.setString("Game over\nEnter: spela igen, Q: avsluta");
+}
 
 void Game_over_state::handle(sf::Event const& event)
 {
@@ -29,7 +37,9 @@ void Game_over_state::update(float dt)
 {}
 
 void Game_over_state::draw(sf::RenderWindow& window)
-{}
+{
+    window.draw(text);
+}
 
 State* Game_over_state::get_next_state()
 {

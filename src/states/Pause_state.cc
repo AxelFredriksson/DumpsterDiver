@@ -2,11 +2,20 @@
 #include "Game_state.h"
 #include <SFML/Graphics.hpp>
 #include <string>
+#include <stdexcept>
 
 Pause_state::Pause_state(Game_state& paused_game)
     : State{"Pause_state"}, paused_game{paused_game},
-      finished{false}
-{}
+      finished{false}, font{}, text{}
+{
+    if (!font.loadFromFile("resources/fonts/PressStart2P-Regular.ttf"))
+    {
+        throw std::runtime_error("Kan inte öppna: resources/fonts/PressStart2P-Regular.ttf");
+    }
+
+    text.setFont(font);
+    text.setString("Paus\nEsc: resume, Q: avsluta");
+}
 
 void Pause_state::handle(sf::Event const& event)
 {
@@ -30,7 +39,7 @@ void Pause_state::update(float dt)
 
 void Pause_state::draw(sf::RenderWindow& window)
 {
-    // rita ut det som ändrats
+    window.draw(text);
 }
 
 State* Pause_state::get_next_state()
