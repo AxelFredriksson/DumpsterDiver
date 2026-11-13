@@ -1,7 +1,7 @@
 #ifndef POWERUP_H
 #define POWERUP_H
 
-#include "static_object.h"
+#include "../static_object.h"
 
 class Powerup : public Static_Object
 {

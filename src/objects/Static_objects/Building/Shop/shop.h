@@ -1,6 +1,6 @@
 #ifndef SHOP_H
 #define SHOP_H
-#include "building.h"
+#include "../building.h"
 
 class Shop : public Building
 {

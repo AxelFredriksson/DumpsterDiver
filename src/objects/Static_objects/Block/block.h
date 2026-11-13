@@ -1,6 +1,6 @@
 #ifndef BLOCK_H
 #define BLOCK_H
-#include "static_object.h"
+#include "../static_object.h"
 
 class Block : public Static_Object
 {

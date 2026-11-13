@@ -1,7 +1,8 @@
 #include <iostream>
-#include "static_object.h"
-#include "building.h"
-#include "block.h"
+#include "src/objects/Static_objects/Block/block.h"
+#include "src/objects/Static_objects/Building/building.h"
+//#include "src/core/State.h"
+
 
 class Player {};   // tillfällig, tills den riktiga finns
 
@@ -17,7 +18,7 @@ public:
 class Test_Building : public Building
 {
 public:
-    void on_collision() override
+    void on_collision(Player&) override
     {
         std::cout << "Test_Building krockade!" << std::endl;
     }
@@ -38,7 +39,7 @@ int main()
     delete obj;
 
     Static_Object* b = new Test_Building{};
-    b-> on_collision();   // ska skriva ut "Test_Building krockade!"
+    b-> on_collision(p);   // ska skriva ut "Test_Building krockade!"
     delete b;
 
     Carton c;

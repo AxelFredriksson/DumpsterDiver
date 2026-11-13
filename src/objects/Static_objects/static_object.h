@@ -1,6 +1,7 @@
 #ifndef STATIC_OBJECT_H
 #define STATIC_OBJECT_H
-//#include "game_object.h"
+//#include "../Game_Object.h"
+
 class Player;
 
 class Static_Object // : public Game_Object
