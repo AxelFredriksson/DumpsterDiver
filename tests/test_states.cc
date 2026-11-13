@@ -144,6 +144,7 @@ TEST_CASE("Pause_state")
             CHECK( ps1->get_next_state() == nullptr );
     
             ps1->handle(key_press(sf::Keyboard::Escape));
+            CHECK( ps1->get_next_state() == nullptr );
             CHECK( ps1->is_finished() );
             CHECK_FALSE( gs1->is_finished() );
 
@@ -157,6 +158,7 @@ TEST_CASE("Pause_state")
             Pause_state* ps1{new Pause_state{*gs1}};
 
             ps1->handle(key_press(sf::Keyboard::Enter));
+            CHECK( ps1->get_next_state() == nullptr );
             CHECK( ps1->is_finished() );
             CHECK_FALSE( gs1->is_finished() );
 
@@ -170,6 +172,7 @@ TEST_CASE("Pause_state")
             Pause_state* ps1{new Pause_state{*gs1}};
 
             ps1->handle(key_press(sf::Keyboard::Q));
+            CHECK( ps1->get_next_state() == nullptr );
             CHECK( ps1->is_finished() );
             CHECK( gs1->is_finished() );
 
@@ -183,6 +186,7 @@ TEST_CASE("Pause_state")
             Pause_state* ps1{new Pause_state{*gs1}};
 
             ps1->handle(key_press(sf::Keyboard::W));
+            CHECK( ps1->get_next_state() == nullptr );
             CHECK_FALSE( ps1->is_finished() );
             CHECK_FALSE( gs1->is_finished() );
 
@@ -200,6 +204,7 @@ TEST_CASE("Pause_state")
         Pause_state* ps1{new Pause_state{*gs1}};
 
         ps1->resume();
+        CHECK( ps1->get_next_state() == nullptr );
         CHECK( ps1->is_finished() );
         CHECK_FALSE( gs1->is_finished() );
 
@@ -213,6 +218,7 @@ TEST_CASE("Pause_state")
         Pause_state* ps1{new Pause_state{*gs1}};
 
         ps1->quit();
+        CHECK( ps1->get_next_state() == nullptr );
         CHECK( ps1->is_finished() );
         CHECK( gs1->is_finished() );
 
@@ -224,11 +230,45 @@ TEST_CASE("Pause_state")
 TEST_CASE("Menu_state")
 {
     SECTION("handle")
-    {}
+    {
+        SECTION("Enter")
+        {
+            Menu_state* ms1{new Menu_state{}};
+
+            ms1->handle(key_press(sf::Keyboard::Enter));
+            State* next{ms1->get_next_state()};
+            CHECK( next->get_name() == "Game_state" );
+            CHECK_FALSE( ms1->is_finished() );
+
+            delete next;
+            delete ms1;
+        }
+
+        SECTION("Övrig knapp")
+        {
+            Menu_state* ms1{new Menu_state{}};
+
+            ms1->handle(key_press(sf::Keyboard::Escape));
+            CHECK( ms1->get_next_state() == nullptr );
+            CHECK_FALSE( ms1->is_finished() );
+
+            delete ms1;
+        }
+    }
 
     SECTION("update")
     {}
 
     SECTION("start_game")
-    {}
+    {
+        Menu_state* ms1{new Menu_state{}};
+
+        ms1->start_game();
+        State* next{ms1->get_next_state()};
+        CHECK( next->get_name() == "Game_state" );
+        CHECK_FALSE( ms1->is_finished() );
+
+        delete next;
+        delete ms1;
+    }
 }

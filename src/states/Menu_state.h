@@ -21,6 +21,7 @@ public:
 
 private:
     int seed;
+    bool game_requested;
 };
 
 #endif
