@@ -341,3 +341,101 @@ TEST_CASE("Game_over_state")
         delete gos1;
     }
 }
+
+TEST_CASE("Flöde")
+{
+    int dt{1};
+    Game game{};
+    CHECK( game.number_of_states() == 0 );
+
+    SECTION("Starta spel, pausa, återgå, pausa, avsluta")
+    {
+        State* base_menu{new Menu_state{}};
+        game.push_state(base_menu);
+        CHECK( game.number_of_states() == 1 );
+        CHECK( game.top_state() == "Menu_state" );
+        CHECK( game.print_states() == "Menu_state" );
+    
+        game.handle(key_press(sf::Keyboard::Enter));
+        game.update(dt);
+        CHECK( game.number_of_states() == 2 );
+        CHECK( game.top_state() == "Game_state" );
+        CHECK( game.print_states() == "Game_state, Menu_state" );
+    
+        game.handle(key_press(sf::Keyboard::Escape));
+        game.update(dt);
+        CHECK( game.number_of_states() == 3 );
+        CHECK( game.top_state() == "Pause_state" );
+        CHECK( game.print_states() == "Pause_state, Game_state, Menu_state" );
+    
+        game.handle(key_press(sf::Keyboard::Enter));
+        game.update(dt);
+        CHECK( game.number_of_states() == 2 );
+        CHECK( game.top_state() == "Game_state" );
+        CHECK( game.print_states() == "Game_state, Menu_state" );
+    
+        game.handle(key_press(sf::Keyboard::Escape));
+        game.update(dt);
+        CHECK( game.number_of_states() == 3 );
+        CHECK( game.top_state() == "Pause_state" );
+        CHECK( game.print_states() == "Pause_state, Game_state, Menu_state" );
+    
+        game.handle(key_press(sf::Keyboard::Q));
+        game.update(dt);
+        CHECK( game.number_of_states() == 1 );
+        CHECK( game.top_state() == "Menu_state" );
+        CHECK( game.print_states() == "Menu_state" );
+    }
+
+    SECTION("Starta spel, tiden tar slut, gå till meny")
+    {
+        State* base_menu{new Menu_state{}};
+        game.push_state(base_menu);
+        CHECK( game.number_of_states() == 1 );
+        CHECK( game.top_state() == "Menu_state" );
+        CHECK( game.print_states() == "Menu_state" );
+    
+        game.handle(key_press(sf::Keyboard::Enter));
+        game.update(dt);
+        CHECK( game.number_of_states() == 2 );
+        CHECK( game.top_state() == "Game_state" );
+        CHECK( game.print_states() == "Game_state, Menu_state" );
+    
+        game.update(400.f);
+        CHECK( game.number_of_states() == 2 );
+        CHECK( game.top_state() == "Game_over_state" );
+        CHECK( game.print_states() == "Game_over_state, Menu_state" );
+
+        game.handle(key_press(sf::Keyboard::Q));
+        game.update(dt);
+        CHECK( game.number_of_states() == 1 );
+        CHECK( game.top_state() == "Menu_state" );
+        CHECK( game.print_states() == "Menu_state" );
+    }
+
+    SECTION("Starta spel, tiden tar slut, starta nytt spel")
+    {
+        State* base_menu{new Menu_state{}};
+        game.push_state(base_menu);
+        CHECK( game.number_of_states() == 1 );
+        CHECK( game.top_state() == "Menu_state" );
+        CHECK( game.print_states() == "Menu_state" );
+    
+        game.handle(key_press(sf::Keyboard::Enter));
+        game.update(dt);
+        CHECK( game.number_of_states() == 2 );
+        CHECK( game.top_state() == "Game_state" );
+        CHECK( game.print_states() == "Game_state, Menu_state" );
+    
+        game.update(400.f);
+        CHECK( game.number_of_states() == 2 );
+        CHECK( game.top_state() == "Game_over_state" );
+        CHECK( game.print_states() == "Game_over_state, Menu_state" );
+
+        game.handle(key_press(sf::Keyboard::Enter));
+        game.update(dt);
+        CHECK( game.number_of_states() == 2 );
+        CHECK( game.top_state() == "Game_state" );
+        CHECK( game.print_states() == "Game_state, Menu_state" );
+    }
+}
