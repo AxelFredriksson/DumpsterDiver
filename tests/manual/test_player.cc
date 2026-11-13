@@ -15,8 +15,8 @@ int main()
 
     //sf::Texture texture;
     //texture.loadFromImage(image);
-
-    Player player{texture, 160.f, 90.f};
+    sf::Vector2f position {160.f, 90.f};
+    Player player{texture, position, Player_Stats{}};
     sf::Clock clock;
 
     while (window.isOpen())
