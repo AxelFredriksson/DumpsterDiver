@@ -6,6 +6,13 @@ CXX      = g++
 CXXFLAGS = -std=c++17 -Wall -Wextra -pedantic -Weffc++ -Wold-style-cast -I.
 LDFLAGS  = -lsfml-graphics -lsfml-window -lsfml-system
 
+UNAME := $(shell uname)
+ifeq ($(UNAME), Darwin)
+    SFML_DIR := $(shell brew --prefix sfml@2)
+    CXXFLAGS += -I$(SFML_DIR)/include
+    LDFLAGS  := -L$(SFML_DIR)/lib $(LDFLAGS)
+endif
+
 SRC = src/objects/Static_objects/Block/block.cc
 
 HDR = src/objects/Static_objects/static_object.h \
