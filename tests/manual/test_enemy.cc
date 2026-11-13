@@ -3,7 +3,7 @@
 
 int main()
 {
-    sf::RenderWindow window{sf::VideoMode{320, 180}, "Player-test"};
+    sf::RenderWindow window{sf::VideoMode{320, 180}, "Enemy-test"};
     window.setFramerateLimit(60);
 
     sf::Texture texture;   
@@ -16,7 +16,7 @@ int main()
     //sf::Texture texture;
     //texture.loadFromImage(image);
 
-    Enemy enemy{texture, 160.f, 90.f};
+    Enemy enemy{texture, 160.f, 90.f, 20, 10};
     sf::Clock clock;
 
     while (window.isOpen())
@@ -27,10 +27,10 @@ int main()
             if (event.type == sf::Event::Closed)
                 window.close();
 
-        player.update(dt);
+        enemy.update(dt);
 
         window.clear();
-        player.draw(window);
+        enemy.draw(window);
         window.display();
     }
 }

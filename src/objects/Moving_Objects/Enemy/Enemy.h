@@ -1,20 +1,21 @@
 #ifndef ENEMY_H
 #define ENEMY_H
 
-#include "/Game_Objects/Moving_Objects/Moving_Objects.h"
+#include "../Moving_Object.h"
 
 class Enemy : public Moving_Object
 {
     public:
-    Enemy(sf::Texture texture, float x, float y);
+    Enemy(sf::Texture const& texture, float x, float y, int health, int enemy_damage);
     
     void take_damage(int damage);
+    void update(float dt) override;
     
 
 
     protected:
-    int damage;
+    int enemy_damage;
     int health;
-}
+};
 
 #endif
