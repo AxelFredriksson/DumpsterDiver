@@ -1,7 +1,7 @@
 #include <iostream>
 #include "src/objects/Static_objects/Block/block.h"
 #include "src/objects/Static_objects/Building/building.h"
-//#include "src/core/State.h"
+#include "src/core/State.h"
 
 
 class Player {};   // tillfällig, tills den riktiga finns
