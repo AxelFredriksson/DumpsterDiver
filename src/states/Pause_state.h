@@ -22,7 +22,8 @@ public:
     void quit();
 
 private:
-    Game_state& game_state;
+    Game_state& paused_game;
+    bool finished;
 };
 
 #endif

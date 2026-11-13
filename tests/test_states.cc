@@ -136,16 +136,89 @@ TEST_CASE("Game_state")
 TEST_CASE("Pause_state")
 {
     SECTION("handle")
-    {}
+    {
+        SECTION("Escape")
+        {
+            Game_state* gs1{new Game_state{"test.txt", 1}};
+            Pause_state* ps1{new Pause_state{*gs1}};
+            CHECK( ps1->get_next_state() == nullptr );
+    
+            ps1->handle(key_press(sf::Keyboard::Escape));
+            CHECK( ps1->is_finished() );
+            CHECK_FALSE( gs1->is_finished() );
+
+            delete ps1;
+            delete gs1;
+        }
+
+        SECTION("Enter")
+        {
+            Game_state* gs1{new Game_state{"test.txt", 1}};
+            Pause_state* ps1{new Pause_state{*gs1}};
+
+            ps1->handle(key_press(sf::Keyboard::Enter));
+            CHECK( ps1->is_finished() );
+            CHECK_FALSE( gs1->is_finished() );
+
+            delete ps1;
+            delete gs1;
+        }
+
+        SECTION("Q")
+        {
+            Game_state* gs1{new Game_state{"test.txt", 1}};
+            Pause_state* ps1{new Pause_state{*gs1}};
+
+            ps1->handle(key_press(sf::Keyboard::Q));
+            CHECK( ps1->is_finished() );
+            CHECK( gs1->is_finished() );
+
+            delete ps1;
+            delete gs1;
+        }
+
+        SECTION("Övrig knapp")
+        {
+            Game_state* gs1{new Game_state{"test.txt", 1}};
+            Pause_state* ps1{new Pause_state{*gs1}};
+
+            ps1->handle(key_press(sf::Keyboard::W));
+            CHECK_FALSE( ps1->is_finished() );
+            CHECK_FALSE( gs1->is_finished() );
+
+            delete ps1;
+            delete gs1;
+        }
+    }
 
     SECTION("update")
     {}
 
     SECTION("resume")
-    {}
+    {
+        Game_state* gs1{new Game_state{"test.txt", 1}};
+        Pause_state* ps1{new Pause_state{*gs1}};
+
+        ps1->resume();
+        CHECK( ps1->is_finished() );
+        CHECK_FALSE( gs1->is_finished() );
+
+        delete ps1;
+        delete gs1;
+    }
 
     SECTION("quit")
-    {}
+    {
+        Game_state* gs1{new Game_state{"test.txt", 1}};
+        Pause_state* ps1{new Pause_state{*gs1}};
+
+        ps1->quit();
+        CHECK( ps1->is_finished() );
+        CHECK( gs1->is_finished() );
+
+        delete ps1;
+        delete gs1;
+    }
 }
 
 TEST_CASE("Menu_state")
