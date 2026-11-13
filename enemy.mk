@@ -12,7 +12,7 @@ HDR = src/objects/Game_Object.h \
 
 TEST = tests/manual/test_enemy.cc
 
-test_player: $(TEST) $(SRC) $(HDR)
+test_enemy: $(TEST) $(SRC) $(HDR)
 	$(CXX) $(CXXFLAGS) $(TEST) $(SRC) -o test_enemy $(LDFLAGS)
 
 clean:
