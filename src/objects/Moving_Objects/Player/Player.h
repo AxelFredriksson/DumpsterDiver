@@ -4,7 +4,7 @@
 #include <SFML/Graphics.hpp>
 
 
-struct Player_Stats
+struct Player_Stats : Moving_Stats
 {
     float walk_speed{150.f};
     float climb_speed{75.f};
@@ -28,6 +28,7 @@ private:
     float climb_speed;
     int lives;
     float buff_time;
+    bool climbing{false};
     // backpack
     // toolbar
 };

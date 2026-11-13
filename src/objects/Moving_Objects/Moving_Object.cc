@@ -5,15 +5,17 @@
 
 
 Moving_Object::Moving_Object(sf::Texture const& texture, sf::Vector2f position,
-    sf::Vector2f velocity, sf::Vector2f direction, bool uses_gravity)
-  : Game_Object{texture, position}, velocity{velocity}, direction {direction}, uses_gravity{uses_gravity}
+        Moving_Stats const& stats)
+  : Game_Object{texture, position}, 
+    velocity{0.f, 0.f}, direction{1.f, 0.f},
+    gravity{stats.gravity}, uses_gravity{stats.uses_gravity}
 {}
 
 void Moving_Object::move(float dt)
 {
   if(uses_gravity)
   {
-    velocity.y += 120.f * dt;
+    velocity.y += gravity * dt;
   }
   sprite.move(velocity * dt);
 }
