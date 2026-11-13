@@ -1,4 +1,4 @@
-#include "../../src/objects/Moving_Objects/Player/Player.h"
+#include "src/objects/Moving_Objects/Player/Player.h"
 #include <SFML/Graphics.hpp>
 
 int main()

@@ -16,7 +16,7 @@ private:
     void read_input();
 
     int lives;
-    float invincible_time;
+    float buff_time;
     // backpack
     // toolbar
 };
