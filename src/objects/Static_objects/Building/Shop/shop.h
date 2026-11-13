@@ -6,6 +6,8 @@ class Shop : public Building
 {
     public:
 
+    using Building::Building;
+
     void on_collision(Player& player) override;
     virtual std::unique_ptr<State> open_menu(Player& player) override;
 

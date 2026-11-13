@@ -1,22 +1,22 @@
 #include <iostream>
 #include "shop.h"
 
-void Shop::on_collision(Player& player)
+void Shop::on_collision(Player&)
 {
 
 }
 
-std::unique_ptr<State> Shop::open_menu(Player& player)
+std::unique_ptr<State> Shop::open_menu(Player&)
 {
     return nullptr;
 }
 
-void Shop::sell(Player& player)
+void Shop::sell(Player&)
 {
 
 }
 
-void Shop::buy_upgrade(Player& player)
+void Shop::buy_upgrade(Player&)
 {
 
 }
