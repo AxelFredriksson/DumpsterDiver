@@ -1,0 +1,44 @@
+#include "Player.h"
+#include <SFML/Graphics.hpp>
+
+Player::Player(sf::Texture const& texture, float x, float y)
+    : Moving_Object{texture, {x, y}, 150.f, {0.f, 0.f}},
+        lives{3}, buff_time{0.f}
+{
+    sprite.setOrigin(8.f, 8.f);
+    sprite.setScale(1.f, 1.f);
+}
+
+void Player::read_input()
+{
+    direction = {0.f, 0.f};
+    speed = 0.f;
+
+    if(sf::Keyboard::isKeyPressed(sf::Keyboard::A))
+    {
+        direction.x -= 1.f;
+        speed = 150.f;
+        sprite.setScale(-1.f, 1.f);
+    }
+    if(sf::Keyboard::isKeyPressed(sf::Keyboard::D))
+    {
+        direction.x += 1.f;
+        speed = 150.f;
+        sprite.setScale(1.f, 1.f);
+    }
+    if(sf::Keyboard::isKeyPressed(sf::Keyboard::W))
+    {
+        direction.y -= 1.f;
+        speed = 75.f;
+    }
+    if(sf::Keyboard::isKeyPressed(sf::Keyboard::S))
+    {
+        direction.y += 1.f;
+        speed = 0.f;
+    }
+}
+void Player::update(float dt)
+{
+    read_input();
+    move(dt);
+}

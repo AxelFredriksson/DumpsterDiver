@@ -1,0 +1,29 @@
+#ifndef GAME_STATE_H
+#define GAME_STATE_H
+
+#include "../core/State.h"
+#include <SFML/Graphics.hpp>
+#include <string>
+
+class Game_state : public State
+{
+public:
+    Game_state(std::string const& file_name, int seed);
+    ~Game_state() = default;
+
+    void handle(sf::Event const& event) override;
+    void update(float dt) override;
+    void draw(sf::RenderWindow& window) override;
+    State* get_next_state() override;
+    bool is_finished() const override;
+
+    bool is_time_up() const;
+    void end_game();
+
+private:
+    // World world;
+    float time_left;
+    // int score;
+};
+
+#endif
