@@ -4,6 +4,7 @@
 #include "../src/states/Game_state.h"
 #include "../src/states/Pause_state.h"
 #include "../src/states/Menu_state.h"
+#include "../src/states/Game_over_state.h"
 #include <SFML/Graphics.hpp>
 
 using namespace std;
@@ -270,5 +271,73 @@ TEST_CASE("Menu_state")
 
         delete next;
         delete ms1;
+    }
+}
+
+TEST_CASE("Game_over_state")
+{
+    SECTION("Handle")
+    {
+        SECTION("Enter")
+        {
+            Game_over_state* gos1{new Game_over_state{100}};
+
+            gos1->handle(key_press(sf::Keyboard::Enter));
+            State* next{gos1->get_next_state()};
+            CHECK( next->get_name() == "Game_state" );
+            CHECK( gos1->is_finished() );
+
+            delete gos1;
+            delete next;
+        }
+
+        SECTION("Q")
+        {
+            Game_over_state* gos1{new Game_over_state{100}};
+
+            gos1->handle(key_press(sf::Keyboard::Q));
+            CHECK( gos1->get_next_state() == nullptr );
+            CHECK( gos1->is_finished() );
+
+            delete gos1;
+        }
+
+        SECTION("Övrig knapp")
+        {
+            Game_over_state* gos1{new Game_over_state{100}};
+
+            gos1->handle(key_press(sf::Keyboard::Escape));
+            CHECK( gos1->get_next_state() == nullptr );
+            CHECK_FALSE( gos1->is_finished() );
+
+            delete gos1;
+        }
+    }
+
+    SECTION("update")
+    {}
+
+    SECTION("play_again")
+    {
+        Game_over_state* gos1{new Game_over_state{100}};
+
+        gos1->play_again();
+        State* next{gos1->get_next_state()};
+        CHECK( next->get_name() == "Game_state" );
+        CHECK( gos1->is_finished() );
+
+        delete next;
+        delete gos1;
+    }
+
+    SECTION("to_menu")
+    {
+        Game_over_state* gos1{new Game_over_state{100}};
+
+        gos1->to_menu();
+        CHECK( gos1->get_next_state() == nullptr );
+        CHECK( gos1->is_finished() );
+
+        delete gos1;
     }
 }
