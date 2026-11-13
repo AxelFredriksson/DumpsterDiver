@@ -11,26 +11,26 @@ public:
     void on_collision(Player& player) override;
 
 protected:
-    Block(int health);
+    Block(sf::Texture const& texture, sf::Vector2f position, int health);
     int health;
 };
 
 class Carton : public Block
 {
 public:
-    Carton();
+    Carton(sf::Texture const& texture, sf::Vector2f position);
 };
 
 class Plastic : public Block
 {
 public:
-    Plastic();
+    Plastic(sf::Texture const& texture, sf::Vector2f position);
 };
 
 class Metal : public Block
 {
 public:
-    Metal();
+    Metal(sf::Texture const& texture, sf::Vector2f position);
 };
 
 

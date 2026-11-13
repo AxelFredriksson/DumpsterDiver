@@ -9,7 +9,10 @@ class Player {};   // tillfällig, tills den riktiga finns
 class Test_Object : public Static_Object
 {
 public:
-    void on_collision(Player& player) override
+
+    using Static_Object::Static_Object;
+
+    void on_collision(Player&) override
     {
         std::cout << "Test_Object krockade!" << std::endl;
     }
@@ -18,6 +21,9 @@ public:
 class Test_Building : public Building
 {
 public:
+
+    using Building::Building;
+
     void on_collision(Player&) override
     {
         std::cout << "Test_Building krockade!" << std::endl;
@@ -33,16 +39,20 @@ public:
 
 int main()
 {
+    sf::Texture texture{};
+    sf::Vector2f pos{0.f, 0.f};
+
+
     Player p;
-    Static_Object* obj = new Test_Object{};
+    Static_Object* obj = new Test_Object{texture, pos};
     obj->on_collision(p);
     delete obj;
 
-    Static_Object* b = new Test_Building{};
+    Static_Object* b = new Test_Building{texture, pos};
     b-> on_collision(p);   // ska skriva ut "Test_Building krockade!"
     delete b;
 
-    Carton c;
+    Carton c{texture, pos};
     std::cout << c.is_broken() << std::endl;  
     c.hit(1);
     std::cout << c.is_broken() << std::endl;  

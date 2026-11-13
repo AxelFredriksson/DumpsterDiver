@@ -13,9 +13,11 @@ ifeq ($(UNAME), Darwin)
     LDFLAGS  := -L$(SFML_DIR)/lib $(LDFLAGS)
 endif
 
-SRC = src/objects/Static_objects/Block/block.cc
+SRC = src/objects/Game_Object.cc \
+      src/objects/Static_objects/Block/block.cc
 
-HDR = src/objects/Static_objects/static_object.h \
+HDR = src/objects/Game_Object.h \
+      src/objects/Static_objects/static_object.h \
       src/objects/Static_objects/Block/block.h \
       src/objects/Static_objects/Building/building.h
 
