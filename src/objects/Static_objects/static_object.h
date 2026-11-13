@@ -1,10 +1,11 @@
 #ifndef STATIC_OBJECT_H
 #define STATIC_OBJECT_H
-//#include "../Game_Object.h"
+#include "../Game_Object.h"
+#include ""
 
 class Player;
 
-class Static_Object // : public Game_Object
+class Static_Object  : public Game_Object
 {
 public:
     virtual ~Static_Object() = default;
@@ -12,4 +13,4 @@ public:
     
 };
 
-#endif
+#endif 
