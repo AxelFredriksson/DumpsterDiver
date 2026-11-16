@@ -14,12 +14,16 @@ ifeq ($(UNAME), Darwin)
 endif
 
 SRC = src/objects/Game_Object.cc \
-      src/objects/Static_objects/Block/block.cc
+      src/objects/Static_objects/Block/block.cc \
+      src/objects/Static_objects/Building/Shop/shop.cc \
+      src/objects/Static_objects/Building/Casino/casino.cc
 
 HDR = src/objects/Game_Object.h \
       src/objects/Static_objects/static_object.h \
       src/objects/Static_objects/Block/block.h \
-      src/objects/Static_objects/Building/building.h
+      src/objects/Static_objects/Building/building.h \
+      src/objects/Static_objects/Building/Shop/shop.h \
+      src/objects/Static_objects/Building/Casino/casino.h
 
 TEST = tests/manual/test_static_objects.cc
 
