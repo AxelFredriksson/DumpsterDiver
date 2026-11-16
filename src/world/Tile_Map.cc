@@ -82,3 +82,21 @@ bool Tile_Map::is_solid(int row, int col) const
   }
   return false;
 }
+
+void Tile_Map::draw(sf::RenderWindow& window) const
+{
+  sf::RectangleShape ladder {sf::Vector2f{static_cast<float>(tile_size), static_cast<float>(tile_size)}};
+  ladder.setFillColor(sf::Color::Blue);
+
+  for (int row {0}; row < grid_height; ++row)
+  {
+    for (int col {0}; col < grid_width; ++col)
+    {
+      if (has_ladder(row, col))
+      {
+        ladder.setPosition(position_of(row, col));
+        window.draw(ladder);
+      }
+    }
+  }
+}

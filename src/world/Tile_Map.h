@@ -2,7 +2,7 @@
 #define TILE_MAP_H
 
 #include <vector>
-#include <SFML/System/Vector2.hpp>
+#include <SFML/Graphics.hpp>
 
 class Block;
 
@@ -34,6 +34,7 @@ class Tile_Map
     bool has_ladder(int row, int col) const;
     void set_ladder(int row, int col);
     bool is_solid(int row, int col) const;
+    void draw(sf::RenderWindow& window) const;
     
 
 

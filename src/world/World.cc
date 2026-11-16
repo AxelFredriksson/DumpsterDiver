@@ -82,7 +82,7 @@ void World::update()
 
 void World::draw(sf::RenderWindow& window) const
 {
-
+  tile_map.draw(window);
 }
 
 void World::check_collisions()
