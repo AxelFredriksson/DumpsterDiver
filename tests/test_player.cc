@@ -52,7 +52,6 @@ TEST_CASE("add_life")
 {
     Player_Stats stats{};
     stats.lives = 3;
-    stats.max_lives = 3;
     Player player{texture, {0.f, 0.f}, stats};
 
     SECTION("fullt liv kastar och ändrar inget")

@@ -84,6 +84,7 @@ void Player::take_damage(int damage)
     lives -= damage;
     if(lives <= 0)
     {
+        lives = 0;
         // kalla på function att man dör och tappar innehållet i backpack
     }
 }
