@@ -1,0 +1,58 @@
+#include "Tile_Map.h"
+#include <cmath>
+#include <stdexcept>
+
+
+
+Tile_Map::Tile_Map()
+  : tiles(grid_width * grid_height), ground_level {0}
+{}
+
+bool Tile_Map::is_inside(int row, int col) const
+{
+  return row >= 0 && row < grid_height && col >= 0 && col < grid_width;
+}
+
+sf::Vector2i Tile_Map::tile_at(sf::Vector2f const& position) const
+{
+  float x { std::floor(position.x / tile_size) };
+  float y { std::floor((position.y - ground_level) / tile_size) };
+
+  return sf::Vector2i ( static_cast<int> (x) , static_cast<int> (y));
+}
+
+sf::Vector2f Tile_Map::position_of(int row, int col) const
+{
+  float x {static_cast<float> (col) * tile_size};
+  float y {ground_level + static_cast<float> (row) * tile_size};
+
+  return sf::Vector2f(x, y);
+}
+
+int Tile_Map::index(int row, int col) const
+{
+  return (row * grid_width + col);
+}
+
+
+bool Tile_Map::has_ladder(int row, int col) const
+{
+  if (!is_inside(row, col))
+  {
+    return false;
+  }
+  int i {index(row, col)};
+  
+  return tiles[i].background_type == Background_type::ladder;
+}
+
+void Tile_Map::set_ladder(int row, int col)
+{
+  if (!is_inside(row, col))
+  {
+    throw std::out_of_range{"Vald ruta ligger utanför kartan."};
+  }
+  int i {index(row, col)};
+
+  tiles[i].background_type = Background_type::ladder;
+}

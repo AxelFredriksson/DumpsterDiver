@@ -23,7 +23,12 @@ public:
 private:
     // World world;
     float time_left;
-    // int score;
+    int score;
+    bool pause_requested;
+    bool game_over;
+
+    sf::Font font;
+    sf::Text text;
 };
 
 #endif
