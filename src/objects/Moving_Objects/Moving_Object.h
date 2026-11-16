@@ -1,6 +1,8 @@
 #ifndef MOVING_OBJECT_H
 #define MOVING_OBJECT_H
-#include "Game_Objects/Game_Object.h"
+
+#include "../Game_Object.h"
+#include <SFML/Graphics.hpp>
 
 //Definierar allt för moving objects. Ganska självförklarande.
 //Behövs förmodligen anpassas för arv.

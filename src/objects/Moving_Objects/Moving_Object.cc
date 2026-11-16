@@ -1,4 +1,5 @@
-#include "Game_Objects/Moving_Objects/Moving_Object.h"
+#include "Moving_Object.h"
+#include <SFML/Graphics.hpp>
 
 //Konstruktor för moving objects. Kommer behöva anpassas lite.
 

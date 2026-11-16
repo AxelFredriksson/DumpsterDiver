@@ -1,11 +1,13 @@
 *.o
 *.out
+*.d
 a.out
-*.class
-__pycache__/
-*.pyc
 .vscode/
 .idea/
 .DS_Store
-play
-test_player
+
+# exekverbara filer, skapas vid kompilering
+/play
+/test
+/game
+/test_*
