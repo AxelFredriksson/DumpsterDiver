@@ -14,11 +14,13 @@ public:
     Game(Game const&) = delete;
     Game& operator=(Game const&) = delete;
 
+    void handle(sf::Event const& event);
+    void update(float dt);
     void run(sf::RenderWindow& window);
     void push_state(State* new_state);
     void pop_state();
 
-    State* top_state() const;
+    std::string top_state() const;
     int number_of_states() const;
     std::string print_states() const;
 
