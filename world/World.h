@@ -1,5 +1,5 @@
-#ifndef WORLD_HH
-#define WORLD_HH
+#ifndef WORLD_H
+#define WORLD_H
 
 #include <vector>
 #include <string>
@@ -29,7 +29,7 @@ class World
 
   private:
 
-    std::vector<Game_Object*> objects;
+    std::vector<Game_Object*> objects {};
     Player* player {};
 
     void load_from_file(); 

@@ -29,14 +29,21 @@ class Tile_Map
     Tile_Map();
 
     bool is_inside(int row, int col) const;
-    sf::Vector2i tile_at(sf::Vector2f position) const;
+    sf::Vector2i tile_at(sf::Vector2f const& position) const;
     sf::Vector2f position_of(int row, int col) const;
+    bool has_ladder(int row, int col) const;
+    void set_ladder(int row, int col);
+    
+
 
 
   private:
 
     std::vector<Tile> tiles {};
     float ground_level {};
+
+    int index(int row, int col) const;
+
 
 
 
