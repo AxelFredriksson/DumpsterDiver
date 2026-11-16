@@ -5,6 +5,7 @@
 #include <string>
 #include <SFML/Graphics.hpp>
 
+
 class Game_Object;
 class Player;
 
@@ -32,7 +33,7 @@ class World
     std::vector<Game_Object*> objects {};
     Player* player {};
 
-    void load_from_file(); 
+    void load_from_file(std::string const& file_name); 
 
 
 };
