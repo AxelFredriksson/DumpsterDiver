@@ -4,6 +4,7 @@
 #include <vector>
 #include <string>
 #include <SFML/Graphics.hpp>
+#include "Tile_Map.h"
 
 
 class Game_Object;
@@ -32,8 +33,12 @@ class World
 
     std::vector<Game_Object*> objects {};
     Player* player {};
+    Tile_Map tile_map {};
+
 
     void load_from_file(std::string const& file_name); 
+    void read_row(std::string const& line, int row);
+    void read_tile(char tile, int row, int col);
 
 
 };
