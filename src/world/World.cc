@@ -80,7 +80,7 @@ void World::update()
 
 }
 
-void World::draw() const
+void World::draw(sf::RenderWindow& window) const
 {
 
 }

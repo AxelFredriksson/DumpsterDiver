@@ -17,7 +17,7 @@ class World
 
 
     void update();
-    void draw() const;
+    void draw(sf::RenderWindow& window) const;
     void check_collisions();
 
     explicit World(std::string const& file_name);
