@@ -16,15 +16,15 @@ class World
   public:
 
 
-    void update();
+    void update(float dt);
     void draw(sf::RenderWindow& window) const;
     void check_collisions();
 
     explicit World(std::string const& file_name);
     World(World const&) = delete;
     World& operator=(World const&) = delete;
-    World(World && other);
-    World& operator=(World && rhs);
+    World(World&&) = delete;
+    World& operator=(World&&) = delete;
     ~World();
 
 

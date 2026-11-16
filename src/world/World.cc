@@ -75,9 +75,17 @@ World::~World()
   delete player;
 }
 
-void World::update()
+void World::update(float dt)
 {
+  for (Game_Object* object : objects)
+  {
+    object->update(dt);
+  }
 
+  if (player != nullptr)
+  {
+    player->update(dt);
+  }
 }
 
 void World::draw(sf::RenderWindow& window) const
