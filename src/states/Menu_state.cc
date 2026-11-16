@@ -4,8 +4,8 @@
 #include <string>
 
 Menu_state::Menu_state()
-    : State{"Menu_state"}, seed{0}, game_requested{false},
-      text{}, font{}
+    : State{"Menu_state"}, seed{1}, game_requested{false},
+      font{}, text{}
 {
     if (!font.loadFromFile("resources/fonts/PressStart2P-Regular.ttf"))
     {
@@ -41,7 +41,7 @@ State* Menu_state::get_next_state()
     if (game_requested)
     {
         game_requested = false;
-        return new Game_state{"test.txt", seed};
+        return new Game_state{"resources/data/maps/", seed};
     }
     return nullptr;
 }

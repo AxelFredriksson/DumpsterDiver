@@ -9,6 +9,8 @@
 
 using namespace std;
 
+std::string file_path = "resources/data/maps/";
+
 // genererad av Claude
 sf::Event key_press(sf::Keyboard::Key key)
 {
@@ -33,12 +35,12 @@ TEST_CASE("Game")
         Game* game{new Game{}};
         CHECK( game->number_of_states() == 0 );
 
-        Game_state* gs1{new Game_state{"test.txt", 1}};
+        Game_state* gs1{new Game_state{file_path, 1}};
         game->push_state(gs1);
         CHECK( game->number_of_states() == 1 );
         CHECK( game->print_states() == "Game_state" );
         CHECK( game->top_state() == "Game_state" );
-        Game_state* gs2{new Game_state{"test.txt", 2}};
+        Game_state* gs2{new Game_state{file_path, 2}};
         game->push_state(gs2);
         CHECK( game->number_of_states() == 2 );
         CHECK( game->print_states() == "Game_state, Game_state" );
@@ -62,8 +64,8 @@ TEST_CASE("Game")
         Game* game{new Game{}};
         CHECK( game->number_of_states() == 0 );
 
-        Game_state* gs1{new Game_state{"test.txt", 1}};
-        Game_state* gs2{new Game_state{"test.txt", 2}};
+        Game_state* gs1{new Game_state{file_path, 1}};
+        Game_state* gs2{new Game_state{file_path, 2}};
         Pause_state* ps1{new Pause_state{*gs2}};
         Menu_state* ms1{new Menu_state{}};
         game->push_state(ms1);
@@ -101,13 +103,13 @@ TEST_CASE("Game_state")
 {
     SECTION("handle")
     {
-        Game_state* gs1{new Game_state{"test.txt", 1}};
+        Game_state* gs1{new Game_state{file_path, 1}};
         gs1->handle(key_press(sf::Keyboard::Escape));
         State* next{gs1->get_next_state()};
         CHECK( next->get_name() == "Pause_state" );
         delete next;
 
-        Game_state* gs2{new Game_state{"test.txt", 2}};
+        Game_state* gs2{new Game_state{file_path, 2}};
         gs2->handle(key_press(sf::Keyboard::W));
         CHECK( gs2->get_next_state() == nullptr );
 
@@ -117,7 +119,7 @@ TEST_CASE("Game_state")
 
     SECTION("update")
     {
-        Game_state* gs1{new Game_state{"test.txt", 1}};
+        Game_state* gs1{new Game_state{file_path, 1}};
         gs1->update(299.f);
         CHECK_FALSE( gs1->is_finished() );
         gs1->update(2.f);
@@ -128,7 +130,7 @@ TEST_CASE("Game_state")
 
     SECTION("end_game")
     {
-        Game_state gs1{"test.txt", 1};
+        Game_state gs1{file_path, 1};
         gs1.end_game();
         CHECK( gs1.is_finished() );
     }
@@ -140,7 +142,7 @@ TEST_CASE("Pause_state")
     {
         SECTION("Escape")
         {
-            Game_state* gs1{new Game_state{"test.txt", 1}};
+            Game_state* gs1{new Game_state{file_path, 1}};
             Pause_state* ps1{new Pause_state{*gs1}};
             CHECK( ps1->get_next_state() == nullptr );
     
@@ -155,7 +157,7 @@ TEST_CASE("Pause_state")
 
         SECTION("Enter")
         {
-            Game_state* gs1{new Game_state{"test.txt", 1}};
+            Game_state* gs1{new Game_state{file_path, 1}};
             Pause_state* ps1{new Pause_state{*gs1}};
 
             ps1->handle(key_press(sf::Keyboard::Enter));
@@ -169,7 +171,7 @@ TEST_CASE("Pause_state")
 
         SECTION("Q")
         {
-            Game_state* gs1{new Game_state{"test.txt", 1}};
+            Game_state* gs1{new Game_state{file_path, 1}};
             Pause_state* ps1{new Pause_state{*gs1}};
 
             ps1->handle(key_press(sf::Keyboard::Q));
@@ -183,7 +185,7 @@ TEST_CASE("Pause_state")
 
         SECTION("Övrig knapp")
         {
-            Game_state* gs1{new Game_state{"test.txt", 1}};
+            Game_state* gs1{new Game_state{file_path, 1}};
             Pause_state* ps1{new Pause_state{*gs1}};
 
             ps1->handle(key_press(sf::Keyboard::W));
@@ -201,7 +203,7 @@ TEST_CASE("Pause_state")
 
     SECTION("resume")
     {
-        Game_state* gs1{new Game_state{"test.txt", 1}};
+        Game_state* gs1{new Game_state{file_path, 1}};
         Pause_state* ps1{new Pause_state{*gs1}};
 
         ps1->resume();
@@ -215,7 +217,7 @@ TEST_CASE("Pause_state")
 
     SECTION("quit")
     {
-        Game_state* gs1{new Game_state{"test.txt", 1}};
+        Game_state* gs1{new Game_state{file_path, 1}};
         Pause_state* ps1{new Pause_state{*gs1}};
 
         ps1->quit();

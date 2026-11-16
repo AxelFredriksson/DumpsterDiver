@@ -45,7 +45,7 @@ State* Game_over_state::get_next_state()
 {
     if (req_play_again)
     {
-        return new Game_state("Test.txt", 1);
+        return new Game_state("resources/data/maps/", 1);
     }
     return nullptr;
 }
