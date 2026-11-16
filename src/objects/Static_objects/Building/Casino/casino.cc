@@ -15,3 +15,9 @@ void Casino::bet(Player&)
 {
 
 }
+
+bool Casino::roll()
+{
+    std::bernoulli_distribution distribution{win_chance};
+    return distribution(generator);
+}
