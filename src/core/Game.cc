@@ -1,5 +1,6 @@
 #include "Game.h"
 #include "State.h"
+#include "../states/Menu_state.h"
 #include <SFML/Graphics.hpp>
 #include <iostream>
 #include <stack>
@@ -20,9 +21,37 @@ Game::~Game()
     }
 }
 
+void Game::handle(sf::Event const& event)
+{
+    if(!states.empty())
+    {
+        states.top()->handle(event);
+    }
+}
+
+void Game::update(float delta)
+{
+    if (states.empty()) return;
+
+    states.top()->update(delta);
+
+    State* next{states.top()->get_next_state()};
+    while (!states.empty() && states.top()->is_finished())
+    {
+        pop_state();
+    }
+    if (next)
+    {
+        push_state(next);
+    }
+}
+
 // skriven med mycket inspiration från kodexemplena från föreläsning 8
 void Game::run(sf::RenderWindow& window)
 {
+    State* base_menu{new Menu_state{}};
+    push_state(base_menu);
+
     sf::Clock clock{};
     while (window.isOpen())
     {
@@ -33,30 +62,19 @@ void Game::run(sf::RenderWindow& window)
             {
                 window.close();
             }
-            else if (!states.empty())
+            else
             {
-                states.top()->handle(event);
+                handle(event);
             }
         }
 
+        update(clock.restart().asSeconds());
+
         if (!states.empty())
         {
-            states.top()->update(clock.restart().asSeconds());
             window.clear();
             states.top()->draw(window);
             window.display();
-        }
-
-        State* next{nullptr};
-
-        while (!states.empty() && states.top()->is_finished())
-        {
-            next = states.top()->get_next_state();
-            pop_state();
-        }
-        if(next)
-        {
-            push_state(next);
         }
     }
 }
@@ -77,13 +95,15 @@ void Game::pop_state()
     delete temp;
 }
 
-State* Game::top_state() const
+std::string Game::top_state() const
 {
     if (states.empty())
     {
         throw std::logic_error("Game::top_state: Invalid index");
     }
-    return states.top();
+    std::ostringstream ss{};
+    ss << *states.top();
+    return ss.str();
 }
 
 int Game::number_of_states() const
