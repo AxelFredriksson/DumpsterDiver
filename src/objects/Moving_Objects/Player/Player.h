@@ -21,7 +21,8 @@ public:
 
     void update(float dt) override;
     void take_damage(int damage);
-    void get_lives();
+    void add_lives();
+    int get_lives() const;
 
 private:
     void read_input();
