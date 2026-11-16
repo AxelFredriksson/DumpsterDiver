@@ -2,101 +2,102 @@
 #include <cmath>
 #include <stdexcept>
 
-
-
 Tile_Map::Tile_Map()
-  : tiles(grid_width * grid_height), ground_level {0}
-{}
+    : tiles(grid_width * grid_height), ground_level{0}
+{
+    texture.loadFromFile("resources/textures/tiles/ladder.png");
+}
 
 bool Tile_Map::is_inside(int row, int col) const
 {
-  return row >= 0 && row < grid_height && col >= 0 && col < grid_width;
+    return row >= 0 && row < grid_height && col >= 0 && col < grid_width;
 }
 
-sf::Vector2i Tile_Map::tile_at(sf::Vector2f const& position) const
+sf::Vector2i Tile_Map::tile_at(sf::Vector2f const &position) const
 {
-  float x { std::floor(position.x / tile_size) };
-  float y { std::floor((position.y - ground_level) / tile_size) };
+    float x{std::floor(position.x / tile_size)};
+    float y{std::floor((position.y - ground_level) / tile_size)};
 
-  return sf::Vector2i ( static_cast<int> (x) , static_cast<int> (y));
+    return sf::Vector2i(static_cast<int>(x), static_cast<int>(y));
 }
 
 sf::Vector2f Tile_Map::position_of(int row, int col) const
 {
-  float x {static_cast<float> (col) * tile_size};
-  float y {ground_level + static_cast<float> (row) * tile_size};
+    float x{static_cast<float>(col) * tile_size};
+    float y{ground_level + static_cast<float>(row) * tile_size};
 
-  return sf::Vector2f(x, y);
+    return sf::Vector2f(x, y);
 }
 
 int Tile_Map::index(int row, int col) const
 {
-  return (row * grid_width + col);
+    return (row * grid_width + col);
 }
-
 
 bool Tile_Map::has_ladder(int row, int col) const
 {
-  if (!is_inside(row, col))
-  {
-    return false;
-  }
-  int i {index(row, col)};
-  
-  return tiles[i].background_type == Background_type::ladder;
+    if (!is_inside(row, col))
+    {
+        return false;
+    }
+    int i{index(row, col)};
+
+    return tiles[i].background_type == Background_type::ladder;
 }
 
 void Tile_Map::set_ladder(int row, int col)
 {
-  if (!is_inside(row, col))
-  {
-    throw std::out_of_range{"Vald ruta ligger utanför kartan."};
-  }
-  int i {index(row, col)};
+    if (!is_inside(row, col))
+    {
+        throw std::out_of_range{"Vald ruta ligger utanför kartan."};
+    }
+    int i{index(row, col)};
 
-  tiles[i].background_type = Background_type::ladder;
+    tiles[i].background_type = Background_type::ladder;
 }
 
 bool Tile_Map::is_solid(int row, int col) const
 {
-  if (col < 0 || col >= grid_width)
-  {
-    return true;
-  }
+    if (col < 0 || col >= grid_width)
+    {
+        return true;
+    }
 
-  if (row < 0)
-  {
+    if (row < 0)
+    {
+        return false;
+    }
+
+    if (row >= grid_height)
+    {
+        return true;
+    }
+
+    int i{index(row, col)};
+
+    if (tiles[i].block != nullptr)
+    {
+        return true;
+    }
     return false;
-  }
-
-  if (row >= grid_height)
-  {
-    return true;
-  }
-
-  int i {index(row, col)};
-
-  if (tiles[i].block != nullptr)
-  {
-    return true;
-  }
-  return false;
 }
 
-void Tile_Map::draw(sf::RenderWindow& window) const
+void Tile_Map::draw(sf::RenderWindow &window) const
 {
-  sf::RectangleShape ladder {sf::Vector2f{static_cast<float>(tile_size), static_cast<float>(tile_size)}};
-  ladder.setFillColor(sf::Color::Blue);
+    
+    sf::Sprite ladder {texture};
 
-  for (int row {0}; row < grid_height; ++row)
-  {
-    for (int col {0}; col < grid_width; ++col)
+    
+
+    for (int row{0}; row < grid_height; ++row)
     {
-      if (has_ladder(row, col))
-      {
-        ladder.setPosition(position_of(row, col));
-        window.draw(ladder);
-      }
+        for (int col{0}; col < grid_width; ++col)
+        {
+            if (has_ladder(row, col))
+            {
+                ladder.setPosition(position_of(row, col));
+                window.draw(ladder);
+            }
+        }
     }
-  }
 }

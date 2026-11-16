@@ -43,6 +43,7 @@ class Tile_Map
 
     std::vector<Tile> tiles {};
     float ground_level {};
+    sf::Texture texture {};
 
     int index(int row, int col) const;
 

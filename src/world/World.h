@@ -6,46 +6,36 @@
 #include <SFML/Graphics.hpp>
 #include "Tile_Map.h"
 
-
 class Game_Object;
 class Player;
 
-
 class World
 {
-  public:
-
-
+public:
     void update(float dt);
-    void draw(sf::RenderWindow& window) const;
+    void draw(sf::RenderWindow &window) const;
     void check_collisions();
+    void center_camera_on(float y);
 
-    explicit World(std::string const& file_name);
-    World(World const&) = delete;
-    World& operator=(World const&) = delete;
-    World(World&&) = delete;
-    World& operator=(World&&) = delete;
+    explicit World(std::string const &file_name);
+    World(World const &) = delete;
+    World &operator=(World const &) = delete;
+    World(World &&) = delete;
+    World &operator=(World &&) = delete;
     ~World();
 
+private:
+    static constexpr float view_height{180};
+    static constexpr float sky_height{96};
 
+    std::vector<Game_Object *> objects{};
+    Player *player{};
+    Tile_Map tile_map{};
+    sf::View camera{};
 
-  private:
-
-    std::vector<Game_Object*> objects {};
-    Player* player {};
-    Tile_Map tile_map {};
-
-
-    void load_from_file(std::string const& file_name); 
-    void read_row(std::string const& line, int row);
+    void load_from_file(std::string const &file_name);
+    void read_row(std::string const &line, int row);
     void read_tile(char tile, int row, int col);
-
-
 };
-
-
-
-
-
 
 #endif
