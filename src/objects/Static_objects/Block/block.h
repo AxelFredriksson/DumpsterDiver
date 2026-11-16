@@ -2,16 +2,27 @@
 #define BLOCK_H
 #include "../static_object.h"
 
+enum class Material
+{
+    Carton,
+    Plastic,
+    Metal
+};
+
+
 class Block : public Static_Object
 {
 public:
-    virtual ~Block() = default;
+    Block(sf::Texture const& texture, sf::Vector2f position, Material material);
+    
     void hit(int damage);
     bool is_broken() const;
     void on_collision(Player& player) override;
 
+    Material get_material() const;
 protected:
-    Block(sf::Texture const& texture, sf::Vector2f position, int health);
+    static int health_for(Material material);
+    Material material;
     int health;
 };
 
