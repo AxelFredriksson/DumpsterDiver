@@ -38,7 +38,7 @@ void Game_state::update(float dt)
         time_left = 0;
         end_game();
     }
-    world.update();
+    world.update(dt);
 }
 
 void Game_state::draw(sf::RenderWindow& window)
