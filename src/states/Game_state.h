@@ -2,13 +2,14 @@
 #define GAME_STATE_H
 
 #include "../core/State.h"
+#include "../world/World.h"
 #include <SFML/Graphics.hpp>
 #include <string>
 
 class Game_state : public State
 {
 public:
-    Game_state(std::string const& file_name, int seed);
+    Game_state(std::string const& file_path, int seed);
     ~Game_state() = default;
 
     void handle(sf::Event const& event) override;
@@ -21,7 +22,7 @@ public:
     void end_game();
 
 private:
-    //World world;
+    World world;
     float time_left;
     int score;
     bool pause_requested;
@@ -29,6 +30,8 @@ private:
 
     sf::Font font;
     sf::Text text;
+
+    std::string get_file(std::string const& file_path, int seed) const;
 };
 
 #endif

@@ -1,6 +1,6 @@
 #include "Game.h"
 #include "State.h"
-#include "../states/Menu_state.h"
+#include "../states/Menu_states/Main_menu_state.h"
 #include <SFML/Graphics.hpp>
 #include <iostream>
 #include <stack>
@@ -49,7 +49,7 @@ void Game::update(float delta)
 // skriven med mycket inspiration från kodexemplena från föreläsning 8
 void Game::run(sf::RenderWindow& window)
 {
-    State* base_menu{new Menu_state{}};
+    State* base_menu{new Main_menu_state{}};
     push_state(base_menu);
 
     sf::Clock clock{};
@@ -70,12 +70,11 @@ void Game::run(sf::RenderWindow& window)
 
         update(clock.restart().asSeconds());
 
-        if (!states.empty())
-        {
-            window.clear();
-            states.top()->draw(window);
-            window.display();
-        }
+        if (states.empty()) {window.close();}
+
+        window.clear();
+        states.top()->draw(window);
+        window.display();
     }
 }
 
