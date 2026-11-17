@@ -1,5 +1,5 @@
 CXX	= g++
-CCFLAGS = -std=c++17 -Wall -Wextra -Weffc++ -Woverloaded-virtual -Wold-style-cast -MMD -MP
+CCFLAGS = -std=c++17 -Wall -Wextra -Weffc++ -Woverloaded-virtual -Wold-style-cast -MMD -MP -I.
 LDFLAGS = -lsfml-window -lsfml-graphics -lsfml-system
 
 UNAME := $(shell uname)
@@ -32,7 +32,10 @@ test: $(LIB) $(TEST_OBJ)
 test_%: tests/test_%.o tests/test_main.o $(LIB)
 	$(CXX) $^ -o $@ $(LDFLAGS)
 
+manual_%: tests/manual/test_%.o $(LIB)
+	$(CXX) $^ -o $@ $(LDFLAGS)
+
 clean:
-	rm -rf $(OBJ) $(TEST_OBJ) $(DEP) game test test_*
+	rm -rf $(OBJ) $(TEST_OBJ) $(DEP) game test test_* manual_* tests/manual/*.o tests/manual/*.d
 
 -include $(DEP)
