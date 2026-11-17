@@ -25,15 +25,20 @@ public:
     int get_lives() const;
 
 private:
-    void read_input();
+    void read_input(float dt);
 
     float walk_speed;
     float climb_speed;
     int lives;
     float buff_time;
+
     bool climbing{false};
+    float climb_release_time{0.f};
+    float climb_time{0.5f};
+
     Backpack backpack;
     Toolbar toolbar;
+
 };
 
 #endif

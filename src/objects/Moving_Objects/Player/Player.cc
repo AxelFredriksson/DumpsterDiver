@@ -12,7 +12,7 @@ Player::Player(sf::Texture const& texture, sf::Vector2f position, Player_Stats c
     sprite.setScale(1.f, 1.f);
 }
 
-void Player::read_input()
+void Player::read_input(float dt)
 {
     direction = {0.f, 0.f};
     velocity.x = 0.f;
@@ -40,6 +40,7 @@ void Player::read_input()
     {
         direction.y = -1.f;
         climbing = true;
+        climb_release_time = climb_time;
     }
 
     if(s)
@@ -53,6 +54,7 @@ void Player::read_input()
         uses_gravity = false;
         sprite.setScale(1.f, 1.f);
         sprite.setRotation(-90.f);
+        climb_release_time -= dt;
         
         if(w)
         {
@@ -61,6 +63,10 @@ void Player::read_input()
         else
         {
             velocity.y = 0.f;
+        }
+        if(climb_release_time < 0)
+        {
+            climbing = false;
         }
         
     }
@@ -74,7 +80,7 @@ void Player::read_input()
 
 void Player::update(float dt)
 {
-    read_input();
+    read_input(dt);
     move(dt);
 }
 
