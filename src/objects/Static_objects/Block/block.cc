@@ -6,6 +6,10 @@ Block::Block(sf::Texture const& texture, sf::Vector2f position, Material materia
 
 {}
 
+
+
+
+
 int Block::health_for(Material material)
 {
     switch (material)

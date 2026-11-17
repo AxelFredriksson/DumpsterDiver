@@ -52,8 +52,10 @@ int main()
     b-> on_collision(p);   // ska skriva ut "Test_Building krockade!"
     delete b;
 
-    Carton c{texture, pos};
-    std::cout << c.is_broken() << std::endl;  
-    c.hit(1);
-    std::cout << c.is_broken() << std::endl;  
+    Block carton{texture, pos, Material::Carton};
+    std::cout << carton.is_broken() << std::endl;  
+    carton.hit(1);
+    Block metal{texture, pos, Material::Metal};  
+    metal.hit(1);
+    std::cout << metal.is_broken() << std::endl;  
 }

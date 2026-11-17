@@ -26,24 +26,6 @@ protected:
     int health;
 };
 
-class Carton : public Block
-{
-public:
-    Carton(sf::Texture const& texture, sf::Vector2f position);
-};
-
-class Plastic : public Block
-{
-public:
-    Plastic(sf::Texture const& texture, sf::Vector2f position);
-};
-
-class Metal : public Block
-{
-public:
-    Metal(sf::Texture const& texture, sf::Vector2f position);
-};
-
 
 
 
