@@ -2,7 +2,7 @@
 
 Drunk_Student::Drunk_Student(sf::Texture const& texture, 
                             sf::Vector2f position, 
-                            drunk_student_stats stats)
+                            Drunk_Student_Stats const& stats)
     : Enemy {texture, position, stats}, 
             drunk_student_velocity {stats.drunk_student_velocity},
             throw_interval {stats.throw_interval}

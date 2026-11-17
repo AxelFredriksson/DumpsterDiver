@@ -96,7 +96,7 @@ void Player::take_damage(int damage)
 }
 
 
-void Player::add_lives()
+void Player::add_life()
 {
     if(lives < 3)
     {

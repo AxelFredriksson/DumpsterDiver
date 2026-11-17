@@ -3,7 +3,7 @@
 
 #include "../Enemy.h"
 
-struct drunk_student_stats
+struct Drunk_Student_Stats : Enemy_Stats
 {
     float drunk_student_velocity {100.f};
     float throw_interval {10.f};
@@ -13,7 +13,7 @@ class Drunk_Student : public Enemy
 {
     public:
     Drunk_Student(sf::Texture const& texture, sf::Vector2f position, 
-                  drunk_student_stats const& stats);
+                  Drunk_Student_Stats const& stats);
 
     void update(float dt) override;
     void throw_bottle();
@@ -22,7 +22,7 @@ class Drunk_Student : public Enemy
     float drunk_student_velocity;
     float throw_interval;
 
-}
+};
 
 
 #endif

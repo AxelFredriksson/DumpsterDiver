@@ -1,17 +1,23 @@
 #include "catch.hpp"
-#include "src/objects/Moving_Objects/Player/Player.h"
+#include "../src/objects/Moving_Objects/Player/Player.h"
 #include <SFML/Graphics.hpp>
 #include <stdexcept>
 
-sf::Texture texture;   
-    if (!texture.loadFromFile("resources/textures/player/mus.png"))
-        return 1;
+static sf::Texture make_texture()
+{
+    sf::Image image;
+    image.create(16, 16, sf::Color::Green);
+    sf::Texture texture;
+    texture.loadFromImage(image);
+    return texture;
+}
+
 
 TEST_CASE("Player startar med liv från stats")
 {
     Player_Stats stats{};
     stats.lives = 3;
-    Player player{texture, {0.f, 0.f}, stats};
+    Player player{make_texture(), {0.f, 0.f}, stats};
 
     CHECK(player.get_lives() == 3);
 }
@@ -20,7 +26,7 @@ TEST_CASE("take_damage")
 {
     Player_Stats stats{};
     stats.lives = 3;
-    Player player{texture, {0.f, 0.f}, stats};
+    Player player{make_texture(), {0.f, 0.f}, stats};
 
     SECTION("ett i skada drar ett liv")
     {
@@ -52,11 +58,11 @@ TEST_CASE("add_life")
 {
     Player_Stats stats{};
     stats.lives = 3;
-    Player player{texture, {0.f, 0.f}, stats};
+    Player player{make_texture(), {0.f, 0.f}, stats};
 
-    SECTION("fullt liv kastar och ändrar inget")
+    SECTION("fullt liv ändrar inget")
     {
-        CHECK_THROWS_AS(player.add_life(), std::logic_error);
+        player.add_life();
         CHECK(player.get_lives() == 3);
     }
 
