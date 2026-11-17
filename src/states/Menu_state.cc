@@ -40,6 +40,7 @@ void Menu_state::update(float dt)
 
 void Menu_state::draw(sf::RenderWindow& window)
 {
+    window.setView(window.getDefaultView());
     sf::Vector2u window_size{window.getSize()};
     float y{static_cast<float>(window_size.y) / 3};
 
