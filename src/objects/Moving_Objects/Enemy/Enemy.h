@@ -5,8 +5,8 @@
 
 struct Enemy_Stats : Moving_Stats
 {
-    int enemy_damage;
-    int enemy_health;
+    int enemy_damage{1};
+    int enemy_health{2};
 };
 
 class Enemy : public Moving_Object
