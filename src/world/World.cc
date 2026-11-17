@@ -80,6 +80,12 @@ void World::center_camera_on(float y)
     camera.setCenter(sf::Vector2f(static_cast<float>((Tile_Map::grid_width) * (Tile_Map::tile_size) / 2), center));
 }
 
+Player const& World::get_player() const
+{
+    return player;
+}
+
+
 static sf::Texture load_texture(std::string const& filename)
 {
     sf::Texture texture;
