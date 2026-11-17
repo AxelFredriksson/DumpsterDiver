@@ -12,6 +12,17 @@ int main()
     if (!texture.loadFromFile("resources/textures/player/mus.png"))
         return 1;
 
+    sf::Vector2f position {160.f, 90.f};
+
+    // ansätter värden manuelt för statsen för spelaren
+    Player_Stats stats{};
+    stats.gravity = 100.f;    
+    stats.uses_gravity = true;     
+    stats.walk_speed = 150.f;
+    stats.climb_speed = 75.f;
+    stats.lives = 3;
+
+    Player player{texture, position, stats};
 
 
 
@@ -19,7 +30,6 @@ int main()
     float camera_y {0};
 
     World world{"resources/maps/test.txt"};
-    Player player{texture, 160.f, 90.f};
 
 
     while( window.isOpen())
