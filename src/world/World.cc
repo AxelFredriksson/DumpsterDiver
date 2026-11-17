@@ -136,6 +136,8 @@ void World::update(float dt)
 
 void World::draw(sf::RenderWindow &window) const
 {
+    sf::View prev_view{window.getView()};
+
     sf::Sprite sky {sky_texture};
     sky.setPosition(sf::Vector2f(0.f, -sky_height));
     window.setView(camera);
@@ -143,6 +145,7 @@ void World::draw(sf::RenderWindow &window) const
     tile_map.draw(window);
     player.draw(window);
 
+    window.setView(prev_view);
 }
 
 void World::check_collisions()
