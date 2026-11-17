@@ -1,6 +1,8 @@
 #ifndef PLAYER_H
 #define PLAYER_H
 #include "../Moving_Object.h"
+#include "Toolbar.h"
+#include "Backpack.h"
 #include <SFML/Graphics.hpp>
 
 
@@ -15,22 +17,28 @@ struct Player_Stats : Moving_Stats
 class Player : public Moving_Object
 {
 public:
-    Player(sf::Texture const& textture, sf::Vector2f position, Player_Stats const& stats);
+    Player(sf::Texture const& texture, sf::Vector2f position, Player_Stats const& stats);
 
     void update(float dt) override;
     void take_damage(int damage);
+    void add_lives();
     int get_lives() const;
 
 private:
-    void read_input();
+    void read_input(float dt);
 
     float walk_speed;
     float climb_speed;
     int lives;
     float buff_time;
+
     bool climbing{false};
-    // backpack
-    // toolbar
+    float climb_release_time{0.f};
+    float climb_time{0.5f};
+
+    Backpack backpack;
+    Toolbar toolbar;
+
 };
 
 #endif
