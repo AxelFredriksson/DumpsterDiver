@@ -5,7 +5,9 @@
 Tile_Map::Tile_Map()
     : tiles(grid_width * grid_height), ground_level{0}
 {
-    texture.loadFromFile("resources/textures/tiles/ladder.png");
+    ladder_texture.loadFromFile("resources/textures/tiles/ladder.png");
+    background_texture.loadFromFile("resources/textures/tiles/container_bg.png");
+    background_texture.setRepeated(true);
 }
 
 bool Tile_Map::is_inside(int row, int col) const
@@ -85,7 +87,11 @@ bool Tile_Map::is_solid(int row, int col) const
 void Tile_Map::draw(sf::RenderWindow &window) const
 {
     
-    sf::Sprite ladder {texture};
+    sf::Sprite ladder {ladder_texture};
+    sf::Sprite background {background_texture};
+    background.setTextureRect(sf::IntRect{0, 0, ( grid_width * tile_size ), ( grid_height * tile_size )});
+    background.setPosition(position_of(0, 0));
+    window.draw(background);
 
     
 

@@ -32,6 +32,7 @@ private:
     Player *player{};
     Tile_Map tile_map{};
     sf::View camera{};
+    sf::Texture sky_texture {};
 
     void load_from_file(std::string const &file_name);
     void read_row(std::string const &line, int row);

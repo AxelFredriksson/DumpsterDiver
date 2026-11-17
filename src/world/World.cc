@@ -84,6 +84,8 @@ World::World(std::string const &file_name)
     : camera{sf::FloatRect{0.f, -sky_height, static_cast<float>((Tile_Map::grid_width) * (Tile_Map::tile_size)), view_height}}
 {
     load_from_file(file_name);
+    sky_texture.loadFromFile("resources/textures/surface/sky.png");
+
 }
 
 World::~World()
@@ -110,8 +112,12 @@ void World::update(float dt)
 
 void World::draw(sf::RenderWindow &window) const
 {
+    sf::Sprite sky {sky_texture};
+    sky.setPosition(sf::Vector2f(0.f, -sky_height));
     window.setView(camera);
+    window.draw(sky);
     tile_map.draw(window);
+
 }
 
 void World::check_collisions()
