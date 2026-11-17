@@ -56,3 +56,29 @@ void Tile_Map::set_ladder(int row, int col)
 
   tiles[i].background_type = Background_type::ladder;
 }
+
+bool Tile_Map::is_solid(int row, int col) const
+{
+  if (col < 0 || col >= grid_width)
+  {
+    return true;
+  }
+
+  if (row < 0)
+  {
+    return false;
+  }
+
+  if (row >= grid_height)
+  {
+    return true;
+  }
+
+  int i {index(row, col)};
+
+  if (tiles[i].block != nullptr)
+  {
+    return true;
+  }
+  return false;
+}

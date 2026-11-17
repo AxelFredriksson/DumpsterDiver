@@ -11,11 +11,15 @@ endif
 
 SRC = src/objects/Game_Object.cc \
       src/objects/Moving_Objects/Moving_Object.cc \
-      src/objects/Moving_Objects/Player/Player.cc
+      src/objects/Moving_Objects/Player/Player.cc \
+      src/objects/Moving_Objects/Player/Backpack.cc \
+      src/objects/Moving_Objects/Player/Toolbar.cc
 
 HDR = src/objects/Game_Object.h \
       src/objects/Moving_Objects/Moving_Object.h \
-      src/objects/Moving_Objects/Player/Player.h
+      src/objects/Moving_Objects/Player/Player.h \
+      src/objects/Moving_Objects/Player/Backpack.h \
+      src/objects/Moving_Objects/Player/Toolbar.h
 
 TEST = tests/manual/test_player.cc
 

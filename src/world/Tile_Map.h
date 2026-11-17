@@ -33,6 +33,7 @@ class Tile_Map
     sf::Vector2f position_of(int row, int col) const;
     bool has_ladder(int row, int col) const;
     void set_ladder(int row, int col);
+    bool is_solid(int row, int col) const;
     
 
 
