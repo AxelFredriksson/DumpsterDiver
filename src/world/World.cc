@@ -129,7 +129,7 @@ void World::update(float dt)
     }
 
     player.update(dt);
-    //camera.setCenter(player.get_position());
+    camera.setCenter(camera.getCenter().x, player.get_position().y);
     
 }
 
