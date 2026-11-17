@@ -16,6 +16,7 @@ public:
     void draw(sf::RenderWindow &window) const;
     void check_collisions();
     void center_camera_on(float y);
+    Player const& get_player() const;
 
     explicit World(std::string const &file_name);
     World(World const &) = delete;
