@@ -1,14 +1,15 @@
 #include "Game_state.h"
-#include "Pause_state.h"
-#include "Game_over_state.h"
+#include "Menu_states/Pause_state.h"
+#include "Menu_states/Game_over_state.h"
 #include "../core/State.h"
+#include "../world/World.h"
 #include <SFML/Graphics.hpp>
 #include <string>
 #include <stdexcept>
 #include <cmath>
 
-Game_state::Game_state(std::string const& file_name, int seed)
-    : State{"Game_state"}, time_left{300.f}, score{0},
+Game_state::Game_state(std::string const& file_path, int seed)
+    : State{"Game_state"}, world{get_file(file_path, seed)}, time_left{300.f}, score{0},
       pause_requested{false}, game_over{false}, font{}, text{}
 {
     if (!font.loadFromFile("resources/fonts/PressStart2P-Regular.ttf"))
@@ -37,12 +38,12 @@ void Game_state::update(float dt)
         time_left = 0;
         end_game();
     }
-    // world.update();
+    world.update();
 }
 
 void Game_state::draw(sf::RenderWindow& window)
 {
-    // world.draw(window);
+    world.draw(window);
     int seconds_left{static_cast<int>(std::ceil(time_left))};
     text.setString("Score: " + std::to_string(score) + "\nTime: " +  std::to_string(seconds_left));
     window.draw(text);
@@ -72,3 +73,9 @@ void Game_state::end_game()
     game_over = true;
 }
 
+std::string Game_state::get_file(std::string const& file_path, int seed) const
+{
+    std::string file_name{"map" + std::to_string(seed) + ".txt"};
+
+    return file_path + file_name;
+}
