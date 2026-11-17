@@ -2,6 +2,12 @@
 #include "casino.h"
 #include "../../../../core/State.h"
 
+
+Casino::Casino(sf::Texture const& texture, sf::Vector2f position, float win_chance, unsigned int seed)
+    : Building{texture, position}, win_chance{win_chance}, generator{seed}
+{}
+
+
 void Casino::on_collision(Player&)
 {
 
@@ -12,8 +18,16 @@ std::unique_ptr<State> Casino::open_menu(Player&)
     return nullptr;
 }
 
-void Casino::bet(Player&)
+int Casino::bet(int amount)
 {
+    int result{0};
+
+    if(amount > 0 && roll())
+    {
+        result = amount * 2;
+    }
+
+    return result;
 
 }
 
