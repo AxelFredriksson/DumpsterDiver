@@ -42,7 +42,7 @@ void Game_state::update(float dt)
 
 void Game_state::draw(sf::RenderWindow& window)
 {
-    // world.draw(window);
+    world.draw(window);
     int seconds_left{static_cast<int>(std::ceil(time_left))};
     text.setString("Score: " + std::to_string(score) + "\nTime: " +  std::to_string(seconds_left));
     window.draw(text);

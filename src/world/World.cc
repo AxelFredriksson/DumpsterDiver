@@ -80,11 +80,36 @@ void World::center_camera_on(float y)
     camera.setCenter(sf::Vector2f(static_cast<float>((Tile_Map::grid_width) * (Tile_Map::tile_size) / 2), center));
 }
 
+static sf::Texture load_texture(std::string const& filename)
+{
+    sf::Texture texture;
+    if (!texture.loadFromFile(filename))
+        throw std::runtime_error{"Kunde inte ladda " + filename};
+    return texture;
+}
+
+static Player_Stats read_player_stats()
+{
+    // tillfälligt innan riktig inläsning från fil
+    Player_Stats stats{};
+    stats.gravity = 100.f;    
+    stats.uses_gravity = true;     
+    stats.walk_speed = 150.f;
+    stats.climb_speed = 75.f;
+    stats.lives = 3;
+    return stats;
+}
+
 World::World(std::string const &file_name)
-    : camera{sf::FloatRect{0.f, -sky_height, static_cast<float>((Tile_Map::grid_width) * (Tile_Map::tile_size)), view_height}}
+    : camera{sf::FloatRect{0.f, -sky_height, static_cast<float>((Tile_Map::grid_width) * (Tile_Map::tile_size)), view_height}},
+        player_texture{load_texture("resources/textures/player/mus.png")},
+        player{player_texture, {100.f, 100.f}, read_player_stats()}
 {
     load_from_file(file_name);
     sky_texture.loadFromFile("resources/textures/surface/sky.png");
+    
+    //Nedan kommer initsiering av player. Möjligen kan vi flytta detta som konstuktions medlem senare
+
 
 }
 
@@ -94,7 +119,6 @@ World::~World()
     {
         delete object;
     }
-    delete player;
 }
 
 void World::update(float dt)
@@ -104,11 +128,11 @@ void World::update(float dt)
         object->update(dt);
     }
 
-    if (player != nullptr)
-    {
-        player->update(dt);
-    }
+    player.update(dt);
+    //camera.setCenter(player.get_position());
+    
 }
+
 
 void World::draw(sf::RenderWindow &window) const
 {
@@ -117,6 +141,7 @@ void World::draw(sf::RenderWindow &window) const
     window.setView(camera);
     window.draw(sky);
     tile_map.draw(window);
+    player.draw(window);
 
 }
 

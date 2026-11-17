@@ -21,7 +21,7 @@ public:
     void end_game();
 
 private:
-    // World world;
+    //World world;
     float time_left;
     int score;
     bool pause_requested;
