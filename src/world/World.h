@@ -16,6 +16,7 @@ public:
     void draw(sf::RenderWindow &window) const;
     void check_collisions();
     void center_camera_on(float y);
+    void add_object(Game_Object* object);
 
     explicit World(std::string const &file_name);
     World(World const &) = delete;
@@ -29,6 +30,7 @@ private:
     static constexpr float sky_height{96};
 
     std::vector<Game_Object *> objects{};
+    std::vector<Game_Object*> new_objects{};
     Player *player{};
     Tile_Map tile_map{};
     sf::View camera{};

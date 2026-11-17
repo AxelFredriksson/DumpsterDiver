@@ -64,7 +64,8 @@ void World::read_tile(char tile, int row, int col)
     case 'k':
     case 'b':
     case 'o':
-    case 'F':
+    case 'C': //Fiende cockroach
+    case 'D': //Fiende drunk student
         break;
 
     default:
@@ -78,6 +79,11 @@ void World::center_camera_on(float y)
     float center{std::clamp(y, -sky_height + view_height / 2, y_limit)};
 
     camera.setCenter(sf::Vector2f(static_cast<float>((Tile_Map::grid_width) * (Tile_Map::tile_size) / 2), center));
+}
+
+void World::add_object(Game_Object* object)
+{
+    new_objects.push_back(object);
 }
 
 World::World(std::string const &file_name)
@@ -95,6 +101,11 @@ World::~World()
         delete object;
     }
     delete player;
+
+    for (Game_Object *new_objects : new_objects)
+    {
+        delete new_objects;
+    }
 }
 
 void World::update(float dt)
@@ -108,6 +119,12 @@ void World::update(float dt)
     {
         player->update(dt);
     }
+
+    //Dessa rader flyttar objekt från "väntelistan till riktiga listan"
+    objects.insert(objects.end(), 
+    new_objects.begin(), 
+    new_objects.end());
+    new_objects.clear();
 }
 
 void World::draw(sf::RenderWindow &window) const

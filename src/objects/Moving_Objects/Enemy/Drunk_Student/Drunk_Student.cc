@@ -1,11 +1,14 @@
 #include "Drunk_Student.h"
+#include "../../../../world/World.h"
+#include "../../Bottle/Bottle.h"
 
 Drunk_Student::Drunk_Student(sf::Texture const& texture, 
                             sf::Vector2f position, 
-                            Drunk_Student_Stats const& stats)
+                            Drunk_Student_Stats const& stats,
+                            World& world)
     : Enemy {texture, position, stats}, 
             drunk_student_velocity {stats.drunk_student_velocity},
-            throw_interval {stats.throw_interval}
+            throw_interval {stats.throw_interval}, world {world}
     {
         sprite.setOrigin(8.f, 8.f);
         sprite.setScale(0.05f, 0.05f);
