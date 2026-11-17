@@ -7,18 +7,18 @@ class Casino : public Building
 {
     public:
 
-    using Building::Building;
+    Casino(sf::Texture const& texture, sf::Vector2f position, float win_chance = 0.5f, unsigned int seed = std::random_device{}());
 
     void on_collision(Player& player) override;
-    virtual std::unique_ptr<State> open_menu(Player& player) override;
+    std::unique_ptr<State> open_menu(Player& player) override;
 
-    void bet(Player& player);
+    int bet(int amount);
 
     private:
 
     bool roll();
-    float win_chance{0.5f};
-    std::mt19937 generator{std::random_device{}()};
+    float win_chance;
+    std::mt19937 generator;
 };
 
 #endif
