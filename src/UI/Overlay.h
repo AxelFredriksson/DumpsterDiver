@@ -1,0 +1,28 @@
+#ifndef OVERLAY_H
+#define OVERLAY_H
+
+#include "src/objects/Moving_Objects/Player/Player.h"
+#include "src/objects/Moving_Objects/Player/Backpack.h"
+#include "src/objects/Moving_Objects/Player/Toolbar.h"
+#include <SFML/Graphics.hpp>
+#include <string>
+
+class Overlay
+{
+public:
+    Overlay();
+    ~Overlay() = default;
+
+    std::string format_time(float seconds) const;
+    void draw(sf::RenderWindow& window, Player const& player, 
+              int score, float time) const;
+
+private:
+    sf::Font font;
+
+    void draw_stats(sf::RenderWindow& window, int score, float time) const;
+    void draw_toolbar(sf::RenderWindow& window, Toolbar const& toolbar) const;
+    void draw_backpack(sf::RenderWindow& window, Backpack const& backpack) const;
+};
+
+#endif

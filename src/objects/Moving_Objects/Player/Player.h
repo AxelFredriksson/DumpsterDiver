@@ -23,6 +23,7 @@ public:
     void take_damage(int damage);
     void add_life();
     int get_lives() const;
+    sf::Vector2f get_position();
 
 private:
     void read_input(float dt);

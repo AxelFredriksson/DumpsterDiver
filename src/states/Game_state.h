@@ -3,6 +3,7 @@
 
 #include "../core/State.h"
 #include "../world/World.h"
+#include "src/UI/Overlay.h"
 #include <SFML/Graphics.hpp>
 #include <string>
 
@@ -23,13 +24,11 @@ public:
 
 private:
     World world;
+    Overlay overlay;
     float time_left;
     int score;
     bool pause_requested;
     bool game_over;
-
-    sf::Font font;
-    sf::Text text;
 
     std::string get_file(std::string const& file_path, int seed) const;
 };

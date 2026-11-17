@@ -84,6 +84,11 @@ void Player::update(float dt)
     move(dt);
 }
 
+sf::Vector2f Player::get_position()
+{
+    return sprite.getPosition();
+}
+
 
 void Player::take_damage(int damage)
 {

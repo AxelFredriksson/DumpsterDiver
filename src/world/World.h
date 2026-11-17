@@ -5,9 +5,9 @@
 #include <string>
 #include <SFML/Graphics.hpp>
 #include "Tile_Map.h"
+#include "../objects/Moving_Objects/Player/Player.h"
 
 class Game_Object;
-class Player;
 
 class World
 {
@@ -16,6 +16,7 @@ public:
     void draw(sf::RenderWindow &window) const;
     void check_collisions();
     void center_camera_on(float y);
+    Player const& get_player() const;
 
     explicit World(std::string const &file_name);
     World(World const &) = delete;
@@ -29,7 +30,8 @@ private:
     static constexpr float sky_height{96};
 
     std::vector<Game_Object *> objects{};
-    Player *player{};
+    sf::Texture player_texture;
+    Player player;
     Tile_Map tile_map{};
     sf::View camera{};
     sf::Texture sky_texture {};

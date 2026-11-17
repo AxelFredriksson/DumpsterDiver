@@ -38,4 +38,7 @@ manual_%: tests/manual/test_%.o $(LIB)
 clean:
 	rm -rf $(OBJ) $(TEST_OBJ) $(DEP) game test test_* manual_* tests/manual/*.o tests/manual/*.d
 
+mclean:
+	rm -rf game test test_* manual_*
+
 -include $(DEP)
