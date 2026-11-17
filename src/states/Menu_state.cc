@@ -2,27 +2,39 @@
 #include "Game_state.h"
 #include <SFML/Graphics.hpp>
 #include <string>
+#include <vector>
+#include <functional>
 
 Menu_state::Menu_state()
-    : State{"Menu_state"}, seed{1}, game_requested{false},
-      font{}, text{}
+    : State{"Menu_state"}, entries{}, selected{0},
+    seed{1}, enter_pressed{false}, quit_requested{false}, font{}
 {
     if (!font.loadFromFile("resources/fonts/PressStart2P-Regular.ttf"))
     {
         throw std::runtime_error{"Kan inte öppna: resources/fonts/PressStart2P-Regular.ttf"};
     }
 
-    text.setFont(font);
-    text.setString("Press <Enter> to start!");
+    add("Start Game", [this]() {return new Game_state{"resources/data/maps/", seed};});
+    add("Quit", [this]() {quit_requested = true; return nullptr;});
 }
 
 void Menu_state::handle(sf::Event const& event)
 {
     if (event.type == sf::Event::KeyPressed)
     {
-        if (event.key.code == sf::Keyboard::Enter)
+        switch (event.key.code)
         {
-            start_game();
+            case sf::Keyboard::Up:
+                if (selected > 0) {selected--;}
+                break;
+            case sf::Keyboard::Down:
+                if (selected < entries.size() - 1) {selected++;}
+                break;
+            case sf::Keyboard::Enter:
+                enter_pressed = true;
+                break;
+            default:
+                break;
         }
     }
 }
@@ -33,25 +45,42 @@ void Menu_state::update(float dt)
 
 void Menu_state::draw(sf::RenderWindow& window)
 {
-    window.draw(text);
+    sf::Vector2u window_size{window.getSize()};
+    float y{static_cast<float>(window_size.y) / 3};
+
+    for (unsigned int i{0}; i < entries.size(); i++)
+    {
+        Entry e{entries.at(i)};
+        sf::FloatRect bounds{e.text.getLocalBounds()};
+        e.text.setPosition((window_size.x - bounds.width) / 2, y);
+
+        y += bounds.height * 2.f;
+
+        e.text.setFillColor(sf::Color::White);
+        if (i == selected)
+        {
+            e.text.setFillColor(sf::Color::Green);
+        }
+        window.draw(e.text);
+    }
 }
 
 State* Menu_state::get_next_state()
 {
-    if (game_requested)
+    if (enter_pressed)
     {
-        game_requested = false;
-        return new Game_state{"resources/data/maps/", seed};
+        enter_pressed = false;
+        return entries.at(selected).action();
     }
     return nullptr;
 }
 
 bool Menu_state::is_finished() const
 {
-    return false;
+    return quit_requested && (selected == entries.size() - 1);
 }
 
-void Menu_state::start_game()
+void Menu_state::add(std::string const& text, Action action)
 {
-    game_requested = true;
+    entries.push_back({sf::Text{text, font, 50}, action});
 }

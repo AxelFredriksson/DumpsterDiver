@@ -70,12 +70,11 @@ void Game::run(sf::RenderWindow& window)
 
         update(clock.restart().asSeconds());
 
-        if (!states.empty())
-        {
-            window.clear();
-            states.top()->draw(window);
-            window.display();
-        }
+        if (states.empty()) {window.close();}
+
+        window.clear();
+        states.top()->draw(window);
+        window.display();
     }
 }
 

@@ -4,6 +4,8 @@
 #include "../core/State.h"
 #include <SFML/Graphics.hpp>
 #include <string>
+#include <functional>
+#include <vector>
 
 class Menu_state : public State
 {
@@ -17,14 +19,23 @@ public:
     State* get_next_state() override;
     bool is_finished() const override;
 
-    void start_game();
-
 private:
+    using Action = std::function<State*()>;
+    struct Entry
+    {
+        sf::Text text;
+        Action action;
+    };
+    std::vector<Entry> entries;
+    unsigned int selected;
+
     int seed;
-    bool game_requested;
+    bool enter_pressed;
+    bool quit_requested;
 
     sf::Font font;
-    sf::Text text;
+
+    void add(std::string const& text, Action action);
 };
 
 #endif

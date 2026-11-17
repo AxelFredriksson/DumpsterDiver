@@ -262,18 +262,18 @@ TEST_CASE("Menu_state")
     SECTION("update")
     {}
 
-    SECTION("start_game")
-    {
-        Menu_state* ms1{new Menu_state{}};
+    // SECTION("start_game")
+    // {
+    //     Menu_state* ms1{new Menu_state{}};
 
-        ms1->start_game();
-        State* next{ms1->get_next_state()};
-        CHECK( next->get_name() == "Game_state" );
-        CHECK_FALSE( ms1->is_finished() );
+    //     ms1->start_game();
+    //     State* next{ms1->get_next_state()};
+    //     CHECK( next->get_name() == "Game_state" );
+    //     CHECK_FALSE( ms1->is_finished() );
 
-        delete next;
-        delete ms1;
-    }
+    //     delete next;
+    //     delete ms1;
+    // }
 }
 
 TEST_CASE("Game_over_state")
@@ -439,5 +439,25 @@ TEST_CASE("Flöde")
         CHECK( game.number_of_states() == 2 );
         CHECK( game.top_state() == "Game_state" );
         CHECK( game.print_states() == "Game_state, Menu_state" );
+    }
+
+    SECTION("Navigera i menyn, avsluta spel")
+    {
+        State* base_menu{new Menu_state{}};
+        game.push_state(base_menu);
+        
+        CHECK( game.number_of_states() == 1 );
+        CHECK( game.top_state() == "Menu_state" );
+        CHECK( game.print_states() == "Menu_state" );
+
+        game.handle(key_press(sf::Keyboard::Down));
+        game.update(dt);
+        CHECK( game.number_of_states() == 1 );
+        CHECK( game.top_state() == "Menu_state" );
+        CHECK( game.print_states() == "Menu_state" );
+
+        game.handle(key_press(sf::Keyboard::Enter));
+        game.update(dt);
+        CHECK( game.number_of_states() == 0 );
     }
 }
