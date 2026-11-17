@@ -3,19 +3,24 @@
 
 #include "../Moving_Object.h"
 
+struct Enemy_Stats : Moving_Stats
+{
+    int enemy_damage;
+    int enemy_health;
+};
+
 class Enemy : public Moving_Object
 {
     public:
-    Enemy(sf::Texture const& texture, float x, float y, int health, int enemy_damage);
-    
+    Enemy(sf::Texture const& texture, sf::Vector2f position, Enemy_Stats const& stats);
+
     void take_damage(int damage);
-    void update(float dt) override;
     
 
 
     protected:
     int enemy_damage;
-    int health;
+    int enemy_health;
 };
 
 #endif
