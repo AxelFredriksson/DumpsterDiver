@@ -1,5 +1,6 @@
 #include <iostream>
 #include "shop.h"
+#include "../../../../core/State.h"
 
 void Shop::on_collision(Player&)
 {
