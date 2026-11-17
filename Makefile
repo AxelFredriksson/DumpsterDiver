@@ -2,6 +2,13 @@ CXX	= g++
 CCFLAGS = -std=c++17 -Wall -Wextra -Weffc++ -Woverloaded-virtual -Wold-style-cast -MMD -MP
 LDFLAGS = -lsfml-window -lsfml-graphics -lsfml-system
 
+UNAME := $(shell uname)
+ifeq ($(UNAME), Darwin)
+    SFML_DIR := $(shell brew --prefix sfml@2)
+    CCFLAGS  += -I$(SFML_DIR)/include
+    LDFLAGS  := -L$(SFML_DIR)/lib $(LDFLAGS)
+endif
+
 SRC = $(shell find src -name '*.cc') # alla .cc-filer i src/
 OBJ = $(SRC:.cc=.o) # alla .o-filer i src/
 LIB = $(filter-out src/main.o, $(OBJ)) # alla .o-filer utom main.o (används för att kompilera tester)

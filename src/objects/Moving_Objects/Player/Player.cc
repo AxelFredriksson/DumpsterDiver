@@ -1,44 +1,110 @@
 #include "Player.h"
 #include <SFML/Graphics.hpp>
+#include <cmath>
+#include <stdexcept>
 
-Player::Player(sf::Texture const& texture, float x, float y)
-    : Moving_Object{texture, {x, y}, 150.f, {0.f, 0.f}},
-        lives{3}, buff_time{0.f}
+Player::Player(sf::Texture const& texture, sf::Vector2f position, Player_Stats const& stats)
+        : Moving_Object{texture, position, stats},
+            walk_speed{stats.walk_speed}, climb_speed{stats.climb_speed},
+            lives{stats.lives}, buff_time{stats.buff_time}, backpack{}, toolbar{}
 {
     sprite.setOrigin(8.f, 8.f);
     sprite.setScale(1.f, 1.f);
 }
 
-void Player::read_input()
+void Player::read_input(float dt)
 {
     direction = {0.f, 0.f};
-    speed = 0.f;
+    velocity.x = 0.f;
+    
+    bool a{sf::Keyboard::isKeyPressed(sf::Keyboard::A)};
+    bool d{sf::Keyboard::isKeyPressed(sf::Keyboard::D)};
+    bool w{sf::Keyboard::isKeyPressed(sf::Keyboard::W)};
+    bool s{sf::Keyboard::isKeyPressed(sf::Keyboard::S)};
 
-    if(sf::Keyboard::isKeyPressed(sf::Keyboard::A))
+    if(a)
     {
-        direction.x -= 1.f;
-        speed = 150.f;
+        direction.x = -1.f;
+        velocity.x = -walk_speed;
         sprite.setScale(-1.f, 1.f);
     }
-    if(sf::Keyboard::isKeyPressed(sf::Keyboard::D))
+
+    if(d)
     {
-        direction.x += 1.f;
-        speed = 150.f;
+        direction.x = 1.f;
+        velocity.x = walk_speed;
         sprite.setScale(1.f, 1.f);
     }
-    if(sf::Keyboard::isKeyPressed(sf::Keyboard::W))
+
+    if(w)
     {
-        direction.y -= 1.f;
-        speed = 75.f;
+        direction.y = -1.f;
+        climbing = true;
+        climb_release_time = climb_time;
     }
-    if(sf::Keyboard::isKeyPressed(sf::Keyboard::S))
+
+    if(s)
     {
-        direction.y += 1.f;
-        speed = 0.f;
+        direction.y = 1.f;
+        climbing = false;
+    }
+
+    if(climbing)
+    {
+        uses_gravity = false;
+        sprite.setScale(1.f, 1.f);
+        sprite.setRotation(-90.f);
+        climb_release_time -= dt;
+        
+        if(w)
+        {
+            velocity.y = -climb_speed;
+        }
+        else
+        {
+            velocity.y = 0.f;
+        }
+        if(climb_release_time < 0)
+        {
+            climbing = false;
+        }
+        
+    }
+    else
+    {
+        uses_gravity = true;
+        sprite.setRotation(0.f);
     }
 }
+
+
 void Player::update(float dt)
 {
-    read_input();
+    read_input(dt);
     move(dt);
+}
+
+
+void Player::take_damage(int damage)
+{
+    lives -= damage;
+    if(lives <= 0)
+    {
+        lives = 0;
+        // kalla på function att man dör och tappar innehållet i backpack
+    }
+}
+
+
+void Player::add_life()
+{
+    if(lives < 3)
+    {
+        lives += 1;
+    }
+}
+
+int Player::get_lives() const
+{
+    return lives;
 }
