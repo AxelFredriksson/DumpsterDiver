@@ -1,5 +1,6 @@
 #include <iostream>
 #include "casino.h"
+#include "../../../../core/State.h"
 
 void Casino::on_collision(Player&)
 {
