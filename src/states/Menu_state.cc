@@ -1,21 +1,17 @@
+#include "../core/State.h"
 #include "Menu_state.h"
-#include "Game_state.h"
 #include <SFML/Graphics.hpp>
-#include <string>
 #include <vector>
-#include <functional>
+#include <string>
 
-Menu_state::Menu_state()
-    : State{"Menu_state"}, entries{}, selected{0},
-    seed{1}, enter_pressed{false}, quit_requested{false}, font{}
+Menu_state::Menu_state(std::string const& name)
+    : State{name}, finished{false}, font{}, entries{},
+      selected{0}, enter_pressed{false}
 {
     if (!font.loadFromFile("resources/fonts/PressStart2P-Regular.ttf"))
     {
         throw std::runtime_error{"Kan inte öppna: resources/fonts/PressStart2P-Regular.ttf"};
     }
-
-    add("Start Game", [this]() {return new Game_state{"resources/data/maps/", seed};});
-    add("Quit", [this]() {quit_requested = true; return nullptr;});
 }
 
 void Menu_state::handle(sf::Event const& event)
@@ -39,7 +35,6 @@ void Menu_state::handle(sf::Event const& event)
     }
 }
 
-// inget uppdateras i Menu_state
 void Menu_state::update(float dt)
 {}
 
@@ -77,7 +72,20 @@ State* Menu_state::get_next_state()
 
 bool Menu_state::is_finished() const
 {
-    return quit_requested && (selected == entries.size() - 1);
+    return finished;
+}
+
+void Menu_state::select(std::string const& label)
+{
+    for (unsigned int i{0}; i < entries.size(); i++)
+    {
+        if (entries.at(i).text.getString() == label)
+        {
+            selected = i;
+            return;
+        }
+    }
+    throw std::logic_error{"Menu_state::select: Invalid argument: '" + label + "'"};
 }
 
 void Menu_state::add(std::string const& text, Action action)

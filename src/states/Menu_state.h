@@ -10,7 +10,7 @@
 class Menu_state : public State
 {
 public:
-    Menu_state();
+    Menu_state(std::string const& name);
     ~Menu_state() = default;
 
     void handle(sf::Event const& event) override;
@@ -19,8 +19,16 @@ public:
     State* get_next_state() override;
     bool is_finished() const override;
 
-private:
+    void select(std::string const& label);
+
+protected:
     using Action = std::function<State*()>;
+    void add(std::string const& text, Action action);
+
+    bool finished;
+    sf::Font font;
+
+private:
     struct Entry
     {
         sf::Text text;
@@ -28,14 +36,7 @@ private:
     };
     std::vector<Entry> entries;
     unsigned int selected;
-
-    int seed;
     bool enter_pressed;
-    bool quit_requested;
-
-    sf::Font font;
-
-    void add(std::string const& text, Action action);
 };
 
 #endif

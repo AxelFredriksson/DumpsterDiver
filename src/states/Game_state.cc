@@ -1,6 +1,6 @@
 #include "Game_state.h"
-#include "Pause_state.h"
-#include "Game_over_state.h"
+#include "Menu_states/Pause_state.h"
+#include "Menu_states/Game_over_state.h"
 #include "../core/State.h"
 #include "../world/World.h"
 #include <SFML/Graphics.hpp>
