@@ -107,3 +107,14 @@ void Tile_Map::draw(sf::RenderWindow &window) const
         }
     }
 }
+
+void Tile_Map::set_block(int row, int col, Block* block)
+{
+    if (!is_inside(row, col))
+    {
+        throw std::out_of_range{"Vald ruta ligger utanför kartan."};
+    }
+    int i{index(row, col)};
+
+    tiles[i].block = block;
+}

@@ -54,19 +54,32 @@ void World::read_tile(char tile, int row, int col)
         break;
     case '.':
     case 'K':
+        add_block(row, col, Material::Carton);
+        break;
     case 'P':
+        add_block(row, col, Material::Plastic);
+        break; //plast
     case 'M':
+        add_block(row, col, Material::Metal);
+        break; //metall
     case '1':
     case '2':
     case '3':
     case '4':
     case '5':
+<<<<<<< HEAD
     case 'k':
     case 'b':
     case 'o':
     case 'C': //Fiende cockroach
     case 'D': //Fiende drunk student
     case 'F': // Ta ej bord så länge, txt filen med mappen innehåller F och det krashar om ej detta case finns
+=======
+    case 'k': //kaffe
+    case 'b': //öl
+    case 'o': //ost
+    case 'F':
+>>>>>>> ff6bceb (Fixat så att blocken ritas ut)
         break;
 
     default:
@@ -118,12 +131,15 @@ World::World(std::string const &file_name)
         player_texture{load_texture("resources/textures/player/mus.png")},
         player{player_texture, {100.f, 100.f}, read_player_stats()}
 {
+    carton_texture = load_texture("resources/textures/tiles/carton.png");
+    plastic_texture = load_texture("resources/textures/tiles/plastic.png");
+    metal_texture = load_texture("resources/textures/tiles/metal.png");
+    
     load_from_file(file_name);
     sky_texture.loadFromFile("resources/textures/surface/sky.png");
     
+    
     //Nedan kommer initsiering av player. Möjligen kan vi flytta detta som konstuktions medlem senare
-
-
 }
 
 World::~World()
@@ -169,11 +185,35 @@ void World::draw(sf::RenderWindow &window) const
     window.setView(camera);
     window.draw(sky);
     tile_map.draw(window);
+    for (Game_Object* object : objects)
+    {
+        object->draw(window);
+    }
+    
     player.draw(window);
 
     window.setView(prev_view);
+
+    
 }
 
 void World::check_collisions()
 {
+}
+
+void World::add_block(int row, int col, Material material)
+{
+    sf::Texture const* texture{&carton_texture};
+    if (material == Material::Plastic)
+    {
+        texture = &plastic_texture;
+    }
+    else if (material == Material::Metal)
+    {
+        texture = &metal_texture;
+    }
+
+    Block* block{new Block{*texture, tile_map.position_of(row, col), material}};
+    objects.push_back(block);
+    tile_map.set_block(row, col, block);
 }
