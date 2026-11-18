@@ -54,8 +54,44 @@ void Overlay::draw_stats(sf::RenderWindow& window, int score, float time) const
 }
 
 void Overlay::draw_backpack(sf::RenderWindow& window, Backpack const& backpack) const
-{}
+{
+
+}
 
 void Overlay::draw_toolbar(sf::RenderWindow& window, Toolbar const& toolbar) const
-{}
+{
+    int const n{5};
+    float const side{80.f}, gap{16.f}, margin{16.f};
+    sf::Vector2u window_size{window.getSize()};
+    
+    float const x0{(static_cast<float>(window_size.x) - (n*side + (n-1)*gap)) / 2};
+    float const y{static_cast<float>(window_size.y) - side - margin};
+
+    bool const selected{0};
+
+    for (int i{0}; i < n; i++)
+    {
+        float const x{x0 + i * (side + gap)};
+
+        sf::RectangleShape slot{{side, side}};
+        slot.setPosition(x, y);
+        slot.setFillColor(sf::Color{0, 0, 0, 180});
+        if (i == selected)
+        {
+            slot.setOutlineColor(sf::Color{255, 255, 0});
+            slot.setOutlineThickness(-4.f);
+        }
+        else
+        {
+            slot.setOutlineColor(sf::Color{180, 180, 180});
+            slot.setOutlineThickness(-2.f);
+
+        }
+        window.draw(slot);
+
+        sf::Text number{std::to_string(i+1), font, 16};
+        number.setPosition(x + 8.f, y + 8.f);
+        window.draw(number);
+    }
+}
 
