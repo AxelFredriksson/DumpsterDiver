@@ -17,6 +17,7 @@ public:
     void check_collisions();
     void center_camera_on(float y);
     void add_object(Game_Object* object);
+    Player const& get_player() const;
 
     explicit World(std::string const &file_name);
     World(World const &) = delete;

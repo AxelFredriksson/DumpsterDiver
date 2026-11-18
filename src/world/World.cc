@@ -84,6 +84,8 @@ void World::center_camera_on(float y)
 void World::add_object(Game_Object* object)
 {
     new_objects.push_back(object);
+}
+
 Player const& World::get_player() const
 {
     return player;
@@ -143,16 +145,14 @@ void World::update(float dt)
         object->update(dt);
     }
 
-    if (player != nullptr)
-    {
-        player->update(dt);
-    }
 
     //Dessa rader flyttar objekt från "väntelistan till riktiga listan"
     objects.insert(objects.end(), 
     new_objects.begin(), 
     new_objects.end());
     new_objects.clear();
+
+    //Player
     player.update(dt);
     camera.setCenter(camera.getCenter().x, player.get_position().y);
     
