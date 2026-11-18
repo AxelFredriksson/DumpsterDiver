@@ -66,6 +66,7 @@ void World::read_tile(char tile, int row, int col)
     case 'o':
     case 'C': //Fiende cockroach
     case 'D': //Fiende drunk student
+    case 'F': // Ta ej bord så länge, txt filen med mappen innehåller F och det krashar om ej detta case finns
         break;
 
     default:
