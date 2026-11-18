@@ -20,7 +20,7 @@ public:
     bool is_finished() const override;
 
     bool is_time_up() const;
-    void end_game();
+    void quit();
 
 private:
     World world;
@@ -29,6 +29,7 @@ private:
     int score;
     bool pause_requested;
     bool game_over;
+    bool finished;
 
     std::string get_file(std::string const& file_path, int seed) const;
 };

@@ -11,7 +11,7 @@
 
 Game_state::Game_state(std::string const& file_path, int seed)
     : State{"Game_state"}, world{get_file(file_path, seed)}, overlay{},
-      time_left{300.f}, score{0}, pause_requested{false}, game_over{false}
+      time_left{20.f}, score{0}, pause_requested{false}, game_over{false}, finished{false}
 {}
 
 void Game_state::handle(sf::Event const& event)
@@ -30,7 +30,7 @@ void Game_state::update(float dt)
     if (time_left <= 0)
     {
         time_left = 0;
-        end_game();
+        game_over = true;
     }
     world.update(dt);
 }
@@ -50,19 +50,19 @@ State* Game_state::get_next_state()
     }
     else if (game_over)
     {
-        return new Game_over_state(score);
+        return new Game_over_state(score, *this);
     }
     return nullptr;
 }
 
 bool Game_state::is_finished() const
 {
-    return game_over;
+    return finished;
 }
 
-void Game_state::end_game()
+void Game_state::quit()
 {
-    game_over = true;
+    finished = true;
 }
 
 std::string Game_state::get_file(std::string const& file_path, int seed) const

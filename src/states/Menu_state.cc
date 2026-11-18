@@ -40,8 +40,9 @@ void Menu_state::update(float dt)
 
 void Menu_state::draw(sf::RenderWindow& window)
 {
-    window.setView(window.getDefaultView());
     sf::Vector2u window_size{window.getSize()};
+    window.setView(sf::View{sf::FloatRect{0.f, 0.f, 
+        static_cast<float>(window_size.x), static_cast<float>(window_size.y)}});
     float y{static_cast<float>(window_size.y) / 3};
 
     for (unsigned int i{0}; i < entries.size(); i++)
@@ -91,5 +92,5 @@ void Menu_state::select(std::string const& label)
 
 void Menu_state::add(std::string const& text, Action action)
 {
-    entries.push_back({sf::Text{text, font, 50}, action});
+    entries.push_back({sf::Text{text, font, 64}, action});
 }
