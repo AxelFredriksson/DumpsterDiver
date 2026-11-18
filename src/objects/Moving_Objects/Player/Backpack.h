@@ -9,7 +9,7 @@ class Backpack
 public:
     Backpack();
 
-    
+    int get_capacity() const;
 
 private:
     int capacity;
