@@ -36,6 +36,7 @@ void Overlay::draw(sf::RenderWindow& window, Player const& player, int score, fl
     draw_stats(window, score, time);
     draw_toolbar(window, player.get_toolbar());
     draw_backpack(window, player.get_backpack());
+
 }
 
 void Overlay::draw_stats(sf::RenderWindow& window, int score, float time) const
@@ -55,7 +56,10 @@ void Overlay::draw_stats(sf::RenderWindow& window, int score, float time) const
 
 void Overlay::draw_backpack(sf::RenderWindow& window, Backpack const& backpack) const
 {
-
+    std::string backpack_string{"0/" + std::to_string(backpack.get_capacity())};
+    sf::Text text{backpack_string, font, 32};
+    text.setPosition(16.f, 16.f + 32.f + 16.f);
+    window.draw(text);
 }
 
 void Overlay::draw_toolbar(sf::RenderWindow& window, Toolbar const& toolbar) const
@@ -67,7 +71,7 @@ void Overlay::draw_toolbar(sf::RenderWindow& window, Toolbar const& toolbar) con
     float const x0{(static_cast<float>(window_size.x) - (n*side + (n-1)*gap)) / 2};
     float const y{static_cast<float>(window_size.y) - side - margin};
 
-    bool const selected{0};
+    int const selected{toolbar.get_selected()};
 
     for (int i{0}; i < n; i++)
     {
