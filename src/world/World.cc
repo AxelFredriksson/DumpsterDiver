@@ -67,19 +67,12 @@ void World::read_tile(char tile, int row, int col)
     case '3':
     case '4':
     case '5':
-<<<<<<< HEAD
     case 'k':
     case 'b':
     case 'o':
     case 'C': //Fiende cockroach
     case 'D': //Fiende drunk student
     case 'F': // Ta ej bord så länge, txt filen med mappen innehåller F och det krashar om ej detta case finns
-=======
-    case 'k': //kaffe
-    case 'b': //öl
-    case 'o': //ost
-    case 'F':
->>>>>>> ff6bceb (Fixat så att blocken ritas ut)
         break;
 
     default:
