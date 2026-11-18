@@ -34,8 +34,8 @@ void Overlay::draw(sf::RenderWindow& window, Player const& player, int score, fl
         static_cast<float>(window_size.x), static_cast<float>(window_size.y)}});
 
     draw_stats(window, score, time);
-    // draw_toolbar(window, player.get_toolbar());
-    // draw_backpack(window, player.get_backpack());
+    draw_toolbar(window, player.get_toolbar());
+    draw_backpack(window, player.get_backpack());
 }
 
 void Overlay::draw_stats(sf::RenderWindow& window, int score, float time) const

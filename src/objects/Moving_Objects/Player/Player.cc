@@ -113,3 +113,13 @@ int Player::get_lives() const
 {
     return lives;
 }
+
+Backpack const& Player::get_backpack() const
+{
+    return backpack;
+}
+
+Toolbar const& Player::get_toolbar() const
+{
+    return toolbar;
+}

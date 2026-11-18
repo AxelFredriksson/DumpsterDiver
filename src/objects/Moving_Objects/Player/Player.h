@@ -25,6 +25,9 @@ public:
     int get_lives() const;
     sf::Vector2f get_position();
 
+    Backpack const& get_backpack() const;
+    Toolbar const& get_toolbar() const;
+
 private:
     void read_input(float dt);
 
