@@ -6,7 +6,7 @@
 Player::Player(sf::Texture const& texture, sf::Vector2f position, Player_Stats const& stats)
         : Moving_Object{texture, position, stats},
             walk_speed{stats.walk_speed}, climb_speed{stats.climb_speed},
-            lives{stats.lives}, buff_time{stats.buff_time}, backpack{}, toolbar{}
+            lives{stats.lives}, buff_time{stats.buff_time}, money{0}, backpack{}, toolbar{}
 {
     sprite.setOrigin(8.f, 8.f);
     sprite.setScale(1.f, 1.f);
@@ -122,4 +122,43 @@ Backpack const& Player::get_backpack() const
 Toolbar const& Player::get_toolbar() const
 {
     return toolbar;
+}
+
+int Player::get_money() const
+{
+    return money;
+}
+
+void Player::add_money(int amount)
+{
+    if(amount > 0)
+    {
+        money += amount;
+    }
+}
+
+bool Player::spend(int amount)
+{
+    bool paid{false};
+
+    if (amount > 0 && amount <= money)
+    {
+        money -= amount;
+        paid = true;
+    }
+
+    return paid;
+}
+
+bool Player::pick_up(int value)
+{
+    return backpack.add_item(value);
+}
+
+int Player::sell_backpack()
+{
+    int earned{backpack.remove_all()};
+    money += earned;
+    return earned;
+
 }

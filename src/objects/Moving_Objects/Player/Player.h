@@ -28,6 +28,12 @@ public:
     Backpack const& get_backpack() const;
     Toolbar const& get_toolbar() const;
 
+    int get_money() const;
+    void add_money(int amount);
+    bool spend(int amount);
+    bool pick_up(int value);
+    int sell_backpack();
+
 private:
     void read_input(float dt);
 
@@ -35,6 +41,7 @@ private:
     float climb_speed;
     int lives;
     float buff_time;
+    int money;
 
     bool climbing{false};
     float climb_release_time{0.f};

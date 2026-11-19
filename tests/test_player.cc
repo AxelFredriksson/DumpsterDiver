@@ -119,3 +119,50 @@ TEST_CASE("Backpack: upgrade ger fler platser")
     backpack.upgrade(-3);
     CHECK(backpack.get_capacity() == 12);
 }
+
+TEST_CASE("Player: pengar")
+{
+    Player_Stats stats{};
+    Player player{make_texture(), {0.f, 0.f}, stats};
+
+    SECTION("börjar med noll")
+    {
+        CHECK(player.get_money() == 0);
+    }
+
+    SECTION("add_money lägger till, negativt ignoreras")
+    {
+        player.add_money(50);
+        CHECK(player.get_money() == 50);
+        player.add_money(-20);
+        CHECK(player.get_money() == 50);
+    }
+
+    SECTION("spend drar pengar om de räcker")
+    {
+        player.add_money(30);
+        CHECK(player.spend(20));
+        CHECK(player.get_money() == 10);
+        CHECK_FALSE(player.spend(20));
+        CHECK(player.get_money() == 10);
+        CHECK_FALSE(player.spend(-5));
+        CHECK(player.get_money() == 10);
+    }
+}
+
+TEST_CASE("Player: plocka upp och sälja")
+{
+    Player_Stats stats{};
+    Player player{make_texture(), {0.f, 0.f}, stats};
+
+    CHECK(player.pick_up(5));
+    CHECK(player.pick_up(15));
+    CHECK(player.get_backpack().get_count() == 2);
+
+    CHECK(player.sell_backpack() == 20);
+    CHECK(player.get_money() == 20);
+    CHECK(player.get_backpack().get_count() == 0);
+
+    CHECK(player.sell_backpack() == 0);
+    CHECK(player.get_money() == 20);
+}
