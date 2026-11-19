@@ -80,3 +80,42 @@ TEST_CASE("add_life")
         CHECK(player.get_lives() == 2);
     }
 }
+
+TEST_CASE("Backpack: ny ryggsäck är tom med plats för 10")
+{
+    Backpack backpack{};
+    CHECK(backpack.get_count() == 0);
+    CHECK(backpack.get_capacity() == 10);
+    CHECK_FALSE(backpack.is_full());
+}
+
+TEST_CASE("Backpack: add_item och full ryggsäck")
+{
+    Backpack backpack{};
+    for (int i{0}; i < 10; ++i)
+    {
+        CHECK(backpack.add_item(10));
+    }
+    CHECK(backpack.is_full());
+    CHECK_FALSE(backpack.add_item(10));
+    CHECK(backpack.get_count() == 10);
+}
+
+TEST_CASE("Backpack: remove_all returnerar totalt värde och tömmer")
+{
+    Backpack backpack{};
+    backpack.add_item(5);
+    backpack.add_item(20);
+    CHECK(backpack.remove_all() == 25);
+    CHECK(backpack.get_count() == 0);
+    CHECK(backpack.remove_all() == 0);
+}
+
+TEST_CASE("Backpack: upgrade ger fler platser")
+{
+    Backpack backpack{};
+    backpack.upgrade(2);
+    CHECK(backpack.get_capacity() == 12);
+    backpack.upgrade(-3);
+    CHECK(backpack.get_capacity() == 12);
+}
