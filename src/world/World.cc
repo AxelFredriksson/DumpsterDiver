@@ -4,6 +4,8 @@
 #include "World.h"
 #include "../objects/Game_Object.h"
 #include "../objects/Moving_Objects/Player/Player.h"
+#include "src/objects/Static_objects/Building/building.h"
+#include "src/objects/Static_objects/Building/Shop/shop.h"
 
 void World::load_from_file(std::string const &file_name)
 {
@@ -98,6 +100,24 @@ Player const& World::get_player() const
     return player;
 }
 
+Player& World::get_player()
+{
+    return player;
+}
+
+Building* World::building_at_player()
+{
+    sf::FloatRect player_bounds{player.get_bounds()};
+
+    for (Building* b : buildings)
+    {
+        if (b->get_bounds().intersects(player_bounds))
+        {
+            return b;
+        }
+    }
+    return nullptr;
+}
 
 static sf::Texture load_texture(std::string const& filename)
 {
@@ -129,9 +149,9 @@ World::World(std::string const &file_name)
     metal_texture = load_texture("resources/textures/tiles/metal.png");
     
     load_from_file(file_name);
-    sky_texture.loadFromFile("resources/textures/surface/sky.png");
+    sky_texture = load_texture("resources/textures/surface/sky.png");
     
-    
+    add_buildings();
     //Nedan kommer initsiering av player. Möjligen kan vi flytta detta som konstuktions medlem senare
 }
 
@@ -209,4 +229,13 @@ void World::add_block(int row, int col, Material material)
     Block* block{new Block{*texture, tile_map.position_of(row, col), material}};
     objects.push_back(block);
     tile_map.set_block(row, col, block);
+}
+
+void World::add_buildings()
+{
+    shop_texture = load_texture("resources/textures/surface/shop.png");
+    Shop* shop{new Shop{shop_texture, {8.f, -48.f}}};
+
+    objects.push_back(shop);
+    buildings.push_back(shop);
 }

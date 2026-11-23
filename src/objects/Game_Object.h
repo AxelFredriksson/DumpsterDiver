@@ -10,6 +10,7 @@ public:
 
     virtual void update(float dt) = 0;
     void draw(sf::RenderWindow& window) const;
+    sf::FloatRect get_bounds() const;
 
 protected:
     sf::Sprite sprite;
