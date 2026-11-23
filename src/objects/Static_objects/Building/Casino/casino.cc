@@ -13,7 +13,7 @@ void Casino::on_collision(Player&)
 
 }
 
-std::unique_ptr<State> Casino::open_menu(Player&)
+State* Casino::open_menu(Player& player, State& background)
 {
     return nullptr;
 }

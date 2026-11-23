@@ -80,3 +80,89 @@ TEST_CASE("add_life")
         CHECK(player.get_lives() == 2);
     }
 }
+
+TEST_CASE("Backpack: ny ryggsäck är tom med plats för 10")
+{
+    Backpack backpack{};
+    CHECK(backpack.get_count() == 0);
+    CHECK(backpack.get_capacity() == 10);
+    CHECK_FALSE(backpack.is_full());
+}
+
+TEST_CASE("Backpack: add_item och full ryggsäck")
+{
+    Backpack backpack{};
+    for (int i{0}; i < 10; ++i)
+    {
+        CHECK(backpack.add_item(10));
+    }
+    CHECK(backpack.is_full());
+    CHECK_FALSE(backpack.add_item(10));
+    CHECK(backpack.get_count() == 10);
+}
+
+TEST_CASE("Backpack: remove_all returnerar totalt värde och tömmer")
+{
+    Backpack backpack{};
+    backpack.add_item(5);
+    backpack.add_item(20);
+    CHECK(backpack.remove_all() == 25);
+    CHECK(backpack.get_count() == 0);
+    CHECK(backpack.remove_all() == 0);
+}
+
+TEST_CASE("Backpack: upgrade ger fler platser")
+{
+    Backpack backpack{};
+    backpack.upgrade(2);
+    CHECK(backpack.get_capacity() == 12);
+    backpack.upgrade(-3);
+    CHECK(backpack.get_capacity() == 12);
+}
+
+TEST_CASE("Player: pengar")
+{
+    Player_Stats stats{};
+    Player player{make_texture(), {0.f, 0.f}, stats};
+
+    SECTION("börjar med noll")
+    {
+        CHECK(player.get_money() == 0);
+    }
+
+    SECTION("add_money lägger till, negativt ignoreras")
+    {
+        player.add_money(50);
+        CHECK(player.get_money() == 50);
+        player.add_money(-20);
+        CHECK(player.get_money() == 50);
+    }
+
+    SECTION("spend drar pengar om de räcker")
+    {
+        player.add_money(30);
+        CHECK(player.spend(20));
+        CHECK(player.get_money() == 10);
+        CHECK_FALSE(player.spend(20));
+        CHECK(player.get_money() == 10);
+        CHECK_FALSE(player.spend(-5));
+        CHECK(player.get_money() == 10);
+    }
+}
+
+TEST_CASE("Player: plocka upp och sälja")
+{
+    Player_Stats stats{};
+    Player player{make_texture(), {0.f, 0.f}, stats};
+
+    CHECK(player.pick_up(5));
+    CHECK(player.pick_up(15));
+    CHECK(player.get_backpack().get_count() == 2);
+
+    CHECK(player.sell_backpack() == 20);
+    CHECK(player.get_money() == 20);
+    CHECK(player.get_backpack().get_count() == 0);
+
+    CHECK(player.sell_backpack() == 0);
+    CHECK(player.get_money() == 20);
+}

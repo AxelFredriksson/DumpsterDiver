@@ -2,6 +2,8 @@
 #define SHOP_H
 #include <vector>
 #include "../building.h"
+#include "src/core/State.h"
+#include "src/objects/Moving_Objects/Player/Player.h"
 
 class Shop : public Building
 {
@@ -10,10 +12,10 @@ class Shop : public Building
     using Building::Building;
 
     void on_collision(Player& player) override;
-    std::unique_ptr<State> open_menu(Player& player) override;
+    State* open_menu(Player& player, State& background) override;
 
     void sell(Player& player);
-    void buy_upgrade(Player& player);
+    void upgrade_backpack(Player& player);
 
     private:
     std::vector<int> prices{};

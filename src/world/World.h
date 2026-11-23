@@ -6,6 +6,8 @@
 #include <SFML/Graphics.hpp>
 #include "Tile_Map.h"
 #include "../objects/Moving_Objects/Player/Player.h"
+#include "../objects/Static_objects/Block/block.h"
+#include "src/objects/Static_objects/Building/building.h"
 
 class Game_Object;
 
@@ -16,7 +18,10 @@ public:
     void draw(sf::RenderWindow &window) const;
     void check_collisions();
     void center_camera_on(float y);
+    void add_object(Game_Object* object);
     Player const& get_player() const;
+    Player& get_player();
+    Building* building_at_player();
 
     explicit World(std::string const &file_name);
     World(World const &) = delete;
@@ -30,15 +35,24 @@ private:
     static constexpr float sky_height{96};
 
     std::vector<Game_Object *> objects{};
+    std::vector<Game_Object*> new_objects{};
+    std::vector<Building*> buildings{}; // äger inte, pekar bara för att kunna hitta enkelt
     sf::Texture player_texture;
     Player player;
     Tile_Map tile_map{};
     sf::View camera{};
     sf::Texture sky_texture {};
+    sf::Texture shop_texture{};
 
+    sf::Texture carton_texture {};
+    sf::Texture plastic_texture {};
+    sf::Texture metal_texture {};
+    
+    void add_block(int row, int col, Material material);
     void load_from_file(std::string const &file_name);
     void read_row(std::string const &line, int row);
     void read_tile(char tile, int row, int col);
+    void add_buildings();
 };
 
 #endif

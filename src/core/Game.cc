@@ -53,6 +53,7 @@ void Game::run(sf::RenderWindow& window)
     push_state(base_menu);
 
     sf::Clock clock{};
+
     while (window.isOpen())
     {
         sf::Event event{};
@@ -68,10 +69,16 @@ void Game::run(sf::RenderWindow& window)
             }
         }
 
-        update(clock.restart().asSeconds());
+        float dt{clock.restart().asSeconds()};
+        if (dt > 0.05f) {dt = 0.05f;} // begränsa frameraten, 20fps, så att gubben inte blir för snabb
+        update(dt);
 
-        if (states.empty()) {window.close();}
-
+        if (states.empty()) 
+        {
+            window.close();
+            continue;
+        }
+        
         window.clear();
         states.top()->draw(window);
         window.display();

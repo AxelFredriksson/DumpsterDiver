@@ -8,6 +8,11 @@ Pause_state::Pause_state(Game_state& paused_game)
     add("Quit", [this]() {quit(); return nullptr;});
 }
 
+void Pause_state::draw(sf::RenderWindow& window)
+{
+    draw_over(window, paused_game);
+}
+
 void Pause_state::resume()
 {
     finished = true;
@@ -16,5 +21,5 @@ void Pause_state::resume()
 void Pause_state::quit()
 {
     finished = true;
-    paused_game.end_game();
+    paused_game.quit();
 }

@@ -14,12 +14,6 @@ int main()
     };
     window.setFramerateLimit(60);
 
-    sf::Font font{};
-    if (!font.loadFromFile("resources/fonts/PressStart2P-Regular.ttf"))
-    {
-        throw std::runtime_error("Kan inte öppna filen: resources/fonts/PressStart2P-Regular.ttf");
-    }
-
     sf::Texture texture{};
     if (!texture.loadFromFile("resources/textures/player/mus.png"))
     {
@@ -27,7 +21,7 @@ int main()
     }
 
     Player player{texture, {0.f, 0.f}, Player_Stats{}};
-    Overlay overlay{font};
+    Overlay overlay{};
 
     int score{0};
     float time_left{300.f};

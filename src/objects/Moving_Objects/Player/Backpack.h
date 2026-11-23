@@ -9,11 +9,16 @@ class Backpack
 public:
     Backpack();
 
-    
+    int get_capacity() const;
+    bool add_item(int value);
+    int get_count() const;
+    bool is_full() const;
+    int remove_all();
+    void upgrade(int extra_slots);
 
 private:
     int capacity;
-    //vector<Valubles> items;
+    std::vector<int> items;
     
 };
 

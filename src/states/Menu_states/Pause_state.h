@@ -9,6 +9,7 @@ class Pause_state : public Menu_state
 public:
     Pause_state(Game_state& game_state);
 
+    void draw(sf::RenderWindow& window) override;
     void resume();
     void quit();
 

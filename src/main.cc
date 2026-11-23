@@ -11,6 +11,7 @@ int main()
         sf::VideoMode{SCREEN_WIDTH, SCREEN_HEIGHT},
         "Test"
     };
+    window.setFramerateLimit(60);
     
     main_game.run(window);
 }

@@ -4,6 +4,8 @@
 #include "World.h"
 #include "../objects/Game_Object.h"
 #include "../objects/Moving_Objects/Player/Player.h"
+#include "src/objects/Static_objects/Building/building.h"
+#include "src/objects/Static_objects/Building/Shop/shop.h"
 
 void World::load_from_file(std::string const &file_name)
 {
@@ -54,8 +56,14 @@ void World::read_tile(char tile, int row, int col)
         break;
     case '.':
     case 'K':
+        add_block(row, col, Material::Carton);
+        break;
     case 'P':
+        add_block(row, col, Material::Plastic);
+        break; //plast
     case 'M':
+        add_block(row, col, Material::Metal);
+        break; //metall
     case '1':
     case '2':
     case '3':
@@ -64,7 +72,9 @@ void World::read_tile(char tile, int row, int col)
     case 'k':
     case 'b':
     case 'o':
-    case 'F':
+    case 'C': //Fiende cockroach
+    case 'D': //Fiende drunk student
+    case 'F': // Ta ej bord så länge, txt filen med mappen innehåller F och det krashar om ej detta case finns
         break;
 
     default:
@@ -80,11 +90,34 @@ void World::center_camera_on(float y)
     camera.setCenter(sf::Vector2f(static_cast<float>((Tile_Map::grid_width) * (Tile_Map::tile_size) / 2), center));
 }
 
+void World::add_object(Game_Object* object)
+{
+    new_objects.push_back(object);
+}
+
 Player const& World::get_player() const
 {
     return player;
 }
 
+Player& World::get_player()
+{
+    return player;
+}
+
+Building* World::building_at_player()
+{
+    sf::FloatRect player_bounds{player.get_bounds()};
+
+    for (Building* b : buildings)
+    {
+        if (b->get_bounds().intersects(player_bounds))
+        {
+            return b;
+        }
+    }
+    return nullptr;
+}
 
 static sf::Texture load_texture(std::string const& filename)
 {
@@ -111,12 +144,15 @@ World::World(std::string const &file_name)
         player_texture{load_texture("resources/textures/player/mus.png")},
         player{player_texture, {100.f, 100.f}, read_player_stats()}
 {
-    load_from_file(file_name);
-    sky_texture.loadFromFile("resources/textures/surface/sky.png");
+    carton_texture = load_texture("resources/textures/tiles/carton.png");
+    plastic_texture = load_texture("resources/textures/tiles/plastic.png");
+    metal_texture = load_texture("resources/textures/tiles/metal.png");
     
+    load_from_file(file_name);
+    sky_texture = load_texture("resources/textures/surface/sky.png");
+    
+    add_buildings();
     //Nedan kommer initsiering av player. Möjligen kan vi flytta detta som konstuktions medlem senare
-
-
 }
 
 World::~World()
@@ -124,6 +160,11 @@ World::~World()
     for (Game_Object *object : objects)
     {
         delete object;
+    }
+
+    for (Game_Object *new_objects : new_objects)
+    {
+        delete new_objects;
     }
 }
 
@@ -134,6 +175,14 @@ void World::update(float dt)
         object->update(dt);
     }
 
+
+    //Dessa rader flyttar objekt från "väntelistan till riktiga listan"
+    objects.insert(objects.end(), 
+    new_objects.begin(), 
+    new_objects.end());
+    new_objects.clear();
+
+    //Player
     player.update(dt);
     camera.setCenter(camera.getCenter().x, player.get_position().y);
     
@@ -149,11 +198,44 @@ void World::draw(sf::RenderWindow &window) const
     window.setView(camera);
     window.draw(sky);
     tile_map.draw(window);
+    for (Game_Object* object : objects)
+    {
+        object->draw(window);
+    }
+    
     player.draw(window);
 
     window.setView(prev_view);
+
+    
 }
 
 void World::check_collisions()
 {
+}
+
+void World::add_block(int row, int col, Material material)
+{
+    sf::Texture const* texture{&carton_texture};
+    if (material == Material::Plastic)
+    {
+        texture = &plastic_texture;
+    }
+    else if (material == Material::Metal)
+    {
+        texture = &metal_texture;
+    }
+
+    Block* block{new Block{*texture, tile_map.position_of(row, col), material}};
+    objects.push_back(block);
+    tile_map.set_block(row, col, block);
+}
+
+void World::add_buildings()
+{
+    shop_texture = load_texture("resources/textures/surface/shop.png");
+    Shop* shop{new Shop{shop_texture, {8.f, -48.f}}};
+
+    objects.push_back(shop);
+    buildings.push_back(shop);
 }
