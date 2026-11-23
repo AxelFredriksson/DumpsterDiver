@@ -8,6 +8,7 @@ class Toolbar
 public:
     Toolbar();
 
+    int get_selected() const;
 
 private:
     int selected;

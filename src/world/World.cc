@@ -54,8 +54,14 @@ void World::read_tile(char tile, int row, int col)
         break;
     case '.':
     case 'K':
+        add_block(row, col, Material::Carton);
+        break;
     case 'P':
+        add_block(row, col, Material::Plastic);
+        break; //plast
     case 'M':
+        add_block(row, col, Material::Metal);
+        break; //metall
     case '1':
     case '2':
     case '3':
@@ -66,6 +72,7 @@ void World::read_tile(char tile, int row, int col)
     case 'o':
     case 'C': //Fiende cockroach
     case 'D': //Fiende drunk student
+    case 'F': // Ta ej bord så länge, txt filen med mappen innehåller F och det krashar om ej detta case finns
         break;
 
     default:
@@ -86,12 +93,46 @@ void World::add_object(Game_Object* object)
     new_objects.push_back(object);
 }
 
-World::World(std::string const &file_name)
-    : camera{sf::FloatRect{0.f, -sky_height, static_cast<float>((Tile_Map::grid_width) * (Tile_Map::tile_size)), view_height}}
+Player const& World::get_player() const
 {
+    return player;
+}
+
+
+static sf::Texture load_texture(std::string const& filename)
+{
+    sf::Texture texture;
+    if (!texture.loadFromFile(filename))
+        throw std::runtime_error{"Kunde inte ladda " + filename};
+    return texture;
+}
+
+static Player_Stats read_player_stats()
+{
+    // tillfälligt innan riktig inläsning från fil
+    Player_Stats stats{};
+    stats.gravity = 100.f;    
+    stats.uses_gravity = true;     
+    stats.walk_speed = 150.f;
+    stats.climb_speed = 75.f;
+    stats.lives = 3;
+    return stats;
+}
+
+World::World(std::string const &file_name)
+    : camera{sf::FloatRect{0.f, -sky_height, static_cast<float>((Tile_Map::grid_width) * (Tile_Map::tile_size)), view_height}},
+        player_texture{load_texture("resources/textures/player/mus.png")},
+        player{player_texture, {100.f, 100.f}, read_player_stats()}
+{
+    carton_texture = load_texture("resources/textures/tiles/carton.png");
+    plastic_texture = load_texture("resources/textures/tiles/plastic.png");
+    metal_texture = load_texture("resources/textures/tiles/metal.png");
+    
     load_from_file(file_name);
     sky_texture.loadFromFile("resources/textures/surface/sky.png");
-
+    
+    
+    //Nedan kommer initsiering av player. Möjligen kan vi flytta detta som konstuktions medlem senare
 }
 
 World::~World()
@@ -100,7 +141,6 @@ World::~World()
     {
         delete object;
     }
-    delete player;
 
     for (Game_Object *object : new_objects)
     {
@@ -115,28 +155,58 @@ void World::update(float dt)
         object->update(dt);
     }
 
-    if (player != nullptr)
-    {
-        player->update(dt);
-    }
 
     //Dessa rader flyttar objekt från "väntelistan till riktiga listan"
     objects.insert(objects.end(), 
     new_objects.begin(), 
     new_objects.end());
     new_objects.clear();
+
+    //Player
+    player.update(dt);
+    camera.setCenter(camera.getCenter().x, player.get_position().y);
+    
 }
+
 
 void World::draw(sf::RenderWindow &window) const
 {
+    sf::View prev_view{window.getView()};
+
     sf::Sprite sky {sky_texture};
     sky.setPosition(sf::Vector2f(0.f, -sky_height));
     window.setView(camera);
     window.draw(sky);
     tile_map.draw(window);
+    for (Game_Object* object : objects)
+    {
+        object->draw(window);
+    }
+    
+    player.draw(window);
 
+    window.setView(prev_view);
+
+    
 }
 
 void World::check_collisions()
 {
+}
+
+void World::add_block(int row, int col, Material material)
+{
+    sf::Texture const* texture{&carton_texture};
+    if (material == Material::Plastic)
+    {
+        texture = &plastic_texture;
+    }
+    else if (material == Material::Metal)
+    {
+        texture = &metal_texture;
+    }
+
+    Block* block{new Block{*texture, tile_map.position_of(row, col), material}};
+    objects.push_back(block);
+    tile_map.set_block(row, col, block);
 }

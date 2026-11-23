@@ -5,9 +5,10 @@
 #include <string>
 #include <SFML/Graphics.hpp>
 #include "Tile_Map.h"
+#include "../objects/Moving_Objects/Player/Player.h"
+#include "../objects/Static_objects/Block/block.h"
 
 class Game_Object;
-class Player;
 
 class World
 {
@@ -17,6 +18,7 @@ public:
     void check_collisions();
     void center_camera_on(float y);
     void add_object(Game_Object* object);
+    Player const& get_player() const;
 
     explicit World(std::string const &file_name);
     World(World const &) = delete;
@@ -31,11 +33,17 @@ private:
 
     std::vector<Game_Object *> objects{};
     std::vector<Game_Object*> new_objects{};
-    Player *player{};
+    sf::Texture player_texture;
+    Player player;
     Tile_Map tile_map{};
     sf::View camera{};
     sf::Texture sky_texture {};
 
+    sf::Texture carton_texture {};
+    sf::Texture plastic_texture {};
+    sf::Texture metal_texture {};
+    
+    void add_block(int row, int col, Material material);
     void load_from_file(std::string const &file_name);
     void read_row(std::string const &line, int row);
     void read_tile(char tile, int row, int col);

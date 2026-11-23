@@ -120,7 +120,7 @@ TEST_CASE("Game_state")
     SECTION("update")
     {
         Game_state* gs1{new Game_state{file_path, 1}};
-        gs1->update(299.f);
+        gs1->update(19.f);
         CHECK_FALSE( gs1->is_finished() );
         gs1->update(2.f);
         CHECK( gs1->is_finished() );
@@ -250,7 +250,8 @@ TEST_CASE("Game_over_state")
 {
     SECTION("Handle")
     {
-        Game_over_state* gos1{new Game_over_state{100}};
+        Game_state gs{file_path, 1};
+        Game_over_state* gos1{new Game_over_state{100, gs}};
 
         SECTION("Enter")
         {

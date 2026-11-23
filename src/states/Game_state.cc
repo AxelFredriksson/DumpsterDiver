@@ -1,6 +1,7 @@
 #include "Game_state.h"
 #include "Menu_states/Pause_state.h"
 #include "Menu_states/Game_over_state.h"
+#include "src/UI/Overlay.h"
 #include "../core/State.h"
 #include "../world/World.h"
 #include <SFML/Graphics.hpp>
@@ -9,16 +10,9 @@
 #include <cmath>
 
 Game_state::Game_state(std::string const& file_path, int seed)
-    : State{"Game_state"}, world{get_file(file_path, seed)}, time_left{300.f}, score{0},
-      pause_requested{false}, game_over{false}, font{}, text{}
-{
-    if (!font.loadFromFile("resources/fonts/PressStart2P-Regular.ttf"))
-    {
-        throw std::runtime_error("Kan inte öppna: resources/fonts/PressStart2P-Regular.ttf");
-    }
-
-    text.setFont(font);
-}
+    : State{"Game_state"}, world{get_file(file_path, seed)}, overlay{},
+      time_left{20.f}, score{0}, pause_requested{false}, game_over{false}, finished{false}
+{}
 
 void Game_state::handle(sf::Event const& event)
 {
@@ -36,7 +30,7 @@ void Game_state::update(float dt)
     if (time_left <= 0)
     {
         time_left = 0;
-        end_game();
+        game_over = true;
     }
     world.update(dt);
 }
@@ -44,9 +38,7 @@ void Game_state::update(float dt)
 void Game_state::draw(sf::RenderWindow& window)
 {
     world.draw(window);
-    int seconds_left{static_cast<int>(std::ceil(time_left))};
-    text.setString("Score: " + std::to_string(score) + "\nTime: " +  std::to_string(seconds_left));
-    window.draw(text);
+    overlay.draw(window, world.get_player(), score, time_left);
 }
 
 State* Game_state::get_next_state()
@@ -58,19 +50,19 @@ State* Game_state::get_next_state()
     }
     else if (game_over)
     {
-        return new Game_over_state(score);
+        return new Game_over_state(score, *this);
     }
     return nullptr;
 }
 
 bool Game_state::is_finished() const
 {
-    return game_over;
+    return finished;
 }
 
-void Game_state::end_game()
+void Game_state::quit()
 {
-    game_over = true;
+    finished = true;
 }
 
 std::string Game_state::get_file(std::string const& file_path, int seed) const
