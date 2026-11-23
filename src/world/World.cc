@@ -102,9 +102,9 @@ World::~World()
     }
     delete player;
 
-    for (Game_Object *new_objects : new_objects)
+    for (Game_Object *object : new_objects)
     {
-        delete new_objects;
+        delete object;
     }
 }
 
