@@ -10,13 +10,7 @@ Pause_state::Pause_state(Game_state& paused_game)
 
 void Pause_state::draw(sf::RenderWindow& window)
 {
-    sf::Vector2u window_size{window.getSize()};
-    sf::RectangleShape background{{static_cast<float>(window_size.x), static_cast<float>(window_size.y)}};
-    background.setFillColor(sf::Color{0, 0, 0, 180});
-    paused_game.draw(window);
-    window.draw(background);
-
-    Menu_state::draw(window);
+    draw_over(window, paused_game);
 }
 
 void Pause_state::resume()

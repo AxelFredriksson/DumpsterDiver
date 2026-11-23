@@ -94,3 +94,16 @@ void Menu_state::add(std::string const& text, Action action)
 {
     entries.push_back({sf::Text{text, font, 64}, action});
 }
+
+void Menu_state::draw_over(sf::RenderWindow& window, State& background)
+{
+    background.draw(window);
+
+    window.setView(window.getDefaultView());
+    sf::Vector2u window_size{window.getSize()};
+    sf::RectangleShape dim{{static_cast<float>(window_size.x), static_cast<float>(window_size.y)}};
+    dim.setFillColor(sf::Color{0, 0, 0, 180});
+    window.draw(dim);
+
+    Menu_state::draw(window);
+}

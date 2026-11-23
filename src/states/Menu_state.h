@@ -24,6 +24,7 @@ public:
 protected:
     using Action = std::function<State*()>;
     void add(std::string const& text, Action action);
+    void draw_over(sf::RenderWindow& window, State& background);
 
     bool finished;
     sf::Font font;
