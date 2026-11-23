@@ -139,10 +139,11 @@ static Player_Stats read_player_stats()
     return stats;
 }
 
-World::World(std::string const &file_name)
+World::World(std::string const &file_name, Game_Stats const& stats)
     : camera{sf::FloatRect{0.f, -sky_height, static_cast<float>((Tile_Map::grid_width) * (Tile_Map::tile_size)), view_height}},
+        stats{stats}, 
         player_texture{load_texture("resources/textures/player/mus.png")},
-        player{player_texture, {100.f, 100.f}, read_player_stats()}
+        player{player_texture, {100.f, 100.f}, stats.player}
 {
     carton_texture = load_texture("resources/textures/tiles/carton.png");
     plastic_texture = load_texture("resources/textures/tiles/plastic.png");
