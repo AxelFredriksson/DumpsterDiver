@@ -13,6 +13,7 @@ struct Player_Stats : Moving_Stats
     int lives{3};
     float buff_time{0.f};
     sf::Vector2f start_pos{100.f,100.f};
+    int backpack_capacity{10};
 };
 
 class Player : public Moving_Object
