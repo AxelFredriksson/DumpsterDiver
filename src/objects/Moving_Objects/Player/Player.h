@@ -12,6 +12,7 @@ struct Player_Stats : Moving_Stats
     float climb_speed{75.f};
     int lives{3};
     float buff_time{0.f};
+    sf::Vector2f start_pos{100.f,100.f};
 };
 
 class Player : public Moving_Object
