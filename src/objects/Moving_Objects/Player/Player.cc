@@ -84,7 +84,7 @@ void Player::update(float dt)
     move(dt);
 }
 
-sf::Vector2f Player::get_position()
+sf::Vector2f Player::get_position() const
 {
     return sprite.getPosition();
 }
