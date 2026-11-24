@@ -5,7 +5,7 @@
 
 Player::Player(sf::Texture const& texture, sf::Vector2f position, Player_Stats const& stats)
         : Moving_Object{texture, position, stats},
-            walk_speed{stats.walk_speed}, climb_speed{stats.climb_speed},
+            walk_speed{stats.walk_speed}, climb_speed{stats.climb_speed}, jump_speed{stats.jump_speed},
             lives{stats.lives}, buff_time{stats.buff_time}, money{0}, backpack{stats.backpack_capacity}, toolbar{}
 {
     sprite.setOrigin(8.f, 8.f);
@@ -21,6 +21,7 @@ void Player::read_input(float dt)
     bool d{sf::Keyboard::isKeyPressed(sf::Keyboard::D)};
     bool w{sf::Keyboard::isKeyPressed(sf::Keyboard::W)};
     bool s{sf::Keyboard::isKeyPressed(sf::Keyboard::S)};
+    bool space{sf::Keyboard::isKeyPressed(sf::Keyboard::Space)};
 
     if(a)
     {
@@ -36,11 +37,17 @@ void Player::read_input(float dt)
         sprite.setScale(1.f, 1.f);
     }
 
-    if(w)
+    if(w && get_position().y >= 0.f)
     {
         direction.y = -1.f;
         climbing = true;
         climb_release_time = climb_time;
+    }
+
+    if(space && velocity.y == 0)
+    {
+        direction.y = -1.f;
+        velocity.y = -jump_speed;
     }
 
     if(s)

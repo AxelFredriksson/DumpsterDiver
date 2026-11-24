@@ -2,10 +2,11 @@
 
 game           round_time    20
 
-player         gravity       100
+player         gravity       120
 player         uses_gravity  1
-player         walk_speed    150
-player         climb_speed   75
+player         walk_speed    80
+player         climb_speed   65
+player         jump_speed    70
 player         lives         3
 player         buff_time     15
 player         start_pos     100 -8

@@ -10,6 +10,7 @@ struct Player_Stats : Moving_Stats
 {
     float walk_speed{150.f};
     float climb_speed{75.f};
+    float jump_speed{60.f};
     int lives{3};
     float buff_time{0.f};
     sf::Vector2f start_pos{100.f,100.f};
@@ -42,6 +43,7 @@ private:
 
     float walk_speed;
     float climb_speed;
+    float jump_speed;
     int lives;
     float buff_time;
     int money;
