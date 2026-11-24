@@ -7,6 +7,8 @@
 #include "Tile_Map.h"
 #include "../objects/Moving_Objects/Player/Player.h"
 #include "../objects/Static_objects/Block/block.h"
+#include "../objects/Static_objects/Building/building.h"
+#include "../data/Game_Stats.h"
 
 class Game_Object;
 
@@ -19,8 +21,10 @@ public:
     void center_camera_on(float y);
     void add_object(Game_Object* object);
     Player const& get_player() const;
+    Player& get_player();
+    Building* building_at_player();
 
-    explicit World(std::string const &file_name);
+    World(std::string const &file_name, Game_Stats const& stats);
     World(World const &) = delete;
     World &operator=(World const &) = delete;
     World(World &&) = delete;
@@ -28,16 +32,23 @@ public:
     ~World();
 
 private:
+    static constexpr float view_width{static_cast<float>(Tile_Map::grid_width * Tile_Map::tile_size)};  
     static constexpr float view_height{180};
     static constexpr float sky_height{96};
 
     std::vector<Game_Object *> objects{};
     std::vector<Game_Object*> new_objects{};
+    std::vector<Building*> buildings{}; // äger inte, pekar bara för att kunna hitta enkelt
+    
+    Game_Stats stats;
+    
     sf::Texture player_texture;
     Player player;
     Tile_Map tile_map{};
     sf::View camera{};
     sf::Texture sky_texture {};
+    sf::Texture shop_texture{};
+    sf::Texture casino_texture{};
 
     sf::Texture carton_texture {};
     sf::Texture plastic_texture {};
@@ -47,6 +58,7 @@ private:
     void load_from_file(std::string const &file_name);
     void read_row(std::string const &line, int row);
     void read_tile(char tile, int row, int col);
+    void add_buildings();
 };
 
 #endif

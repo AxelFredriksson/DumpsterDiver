@@ -1,25 +1,33 @@
 #include "Game_state.h"
 #include "Menu_states/Pause_state.h"
 #include "Menu_states/Game_over_state.h"
-#include "src/UI/Overlay.h"
+#include "../UI/Overlay.h"
 #include "../core/State.h"
 #include "../world/World.h"
+#include "../data/Game_Stats.h"
 #include <SFML/Graphics.hpp>
 #include <string>
 #include <stdexcept>
 #include <cmath>
 
 Game_state::Game_state(std::string const& file_path, int seed)
-    : State{"Game_state"}, world{get_file(file_path, seed)}, overlay{},
-      time_left{20.f}, score{0}, pause_requested{false}, game_over{false}, finished{false}
+    : State{"Game_state"}, world{get_file(file_path, seed), game_stats()}, overlay{},
+      time_left{game_stats().game.round_time}, score{0}, pause_requested{false}, interact_requested{false},
+      game_over{false}, finished{false}
 {}
 
 void Game_state::handle(sf::Event const& event)
 {
-    if (event.type == sf::Event::KeyPressed
-        && event.key.code == sf::Keyboard::Escape)
+    if (event.type == sf::Event::KeyPressed)
     {
-        pause_requested = true;
+        if (event.key.code == sf::Keyboard::Escape)
+        {
+            pause_requested = true;
+        }
+        else if (event.key.code == sf::Keyboard::E)
+        {
+            interact_requested = true;
+        }
     }
 }
 
@@ -43,14 +51,22 @@ void Game_state::draw(sf::RenderWindow& window)
 
 State* Game_state::get_next_state()
 {
+    if (game_over)
+    {
+        return new Game_over_state(score, *this);
+    }
     if (pause_requested) 
     {
         pause_requested = false;
         return new Pause_state(*this);
     }
-    else if (game_over)
+    if (interact_requested)
     {
-        return new Game_over_state(score, *this);
+        interact_requested = false;
+        if (Building* building{world.building_at_player()})
+        {
+            return building->open_menu(world.get_player(), *this);
+        }
     }
     return nullptr;
 }

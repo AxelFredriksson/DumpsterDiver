@@ -1,23 +1,24 @@
-#include <iostream>
 #include "shop.h"
 #include "../../../../core/State.h"
+#include "../../../../states/Shop_state.h"
+#include "../../../Moving_Objects/Player/Player.h"
 
-void Shop::on_collision(Player&)
+void Shop::on_collision(Player& player)
 {
 
 }
 
-std::unique_ptr<State> Shop::open_menu(Player&)
+State* Shop::open_menu(Player& player, State& background)
 {
-    return nullptr;
+    return new Shop_state{*this, player, background};
 }
 
-void Shop::sell(Player&)
+void Shop::sell(Player& player)
 {
 
 }
 
-void Shop::buy_upgrade(Player&)
+void Shop::upgrade_backpack(Player& player)
 {
 
 }
