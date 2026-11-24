@@ -57,6 +57,8 @@ private:
     void read_row(std::string const &line, int row);
     void read_tile(char tile, int row, int col);
     void add_buildings();
+
+    void move_and_collide(Moving_Object& object, float dt);
 };
 
 #endif

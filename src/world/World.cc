@@ -185,6 +185,7 @@ void World::update(float dt)
 
     //Player
     player.update(dt);
+    move_and_collide(player, dt);
     camera.setCenter(camera.getCenter().x, player.get_position().y);
     
 }
@@ -239,4 +240,11 @@ void World::add_buildings()
 
     objects.push_back(shop);
     buildings.push_back(shop);
+}
+
+void World::move_and_collide(Moving_Object& object, float dt)
+{
+    object.move_x(dt);
+    object.move_y(dt);
+
 }

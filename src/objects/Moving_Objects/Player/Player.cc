@@ -81,7 +81,6 @@ void Player::read_input(float dt)
 void Player::update(float dt)
 {
     read_input(dt);
-    move(dt);
 }
 
 sf::Vector2f Player::get_position() const
@@ -162,3 +161,5 @@ int Player::sell_backpack()
     return earned;
 
 }
+
+
