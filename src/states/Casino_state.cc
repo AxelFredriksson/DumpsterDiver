@@ -4,9 +4,9 @@
 #include "../objects/Static_objects/Building/Casino/casino.h"
 
 Casino_state::Casino_state(Casino& c, Player& p, State& b)
-    : Menu_state{"Shop_state"}, casino{c}, player{p}, background{b}
+    : Menu_state{"Casino_state"}, casino{c}, player{p}, background{b}
 {
-    add("Bet", [this]() { int result{casino.bet(1)}; return nullptr; });
+    add("Bet 10", [this]() { casino.play(player, 10); return nullptr; });
     add("Exit", [this]() { finished=true; return nullptr; });
 }
 
