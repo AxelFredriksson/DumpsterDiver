@@ -25,7 +25,7 @@ public:
     void take_damage(int damage);
     void add_life();
     int get_lives() const;
-    sf::Vector2f get_position();
+    sf::Vector2f get_position() const;
 
     Backpack const& get_backpack() const;
     Toolbar const& get_toolbar() const;

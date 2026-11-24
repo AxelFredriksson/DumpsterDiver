@@ -13,6 +13,7 @@ public:
     State* open_menu(Player& player, State& background) override;
 
     int bet(int amount);
+    int play(Player& player, int amount);
 
 private:
     bool roll();
