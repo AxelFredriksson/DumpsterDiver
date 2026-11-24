@@ -189,7 +189,15 @@ void World::update(float dt)
     //Player
     player.update(dt);
     move_and_collide(player, dt);
-    camera.setCenter(camera.getCenter().x, player.get_position().y);
+    if(player.get_position().y <= 0.f)
+    {
+        camera.setCenter(camera.getCenter().x, 0.f);
+    }
+    else
+    {
+        camera.setCenter(camera.getCenter().x, player.get_position().y);
+    }
+    
     
 }
 
