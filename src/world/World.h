@@ -74,6 +74,10 @@ private:
     void resolve_y(Moving_Object& object);
     void resolve_x(Moving_Object& object);
     float epsilon{0.01};
+
+    //Dig grejer
+    void dig_at_player();
+    void remove_block(int row, int col);
 };
 
 #endif

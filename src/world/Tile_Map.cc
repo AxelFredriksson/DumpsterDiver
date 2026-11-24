@@ -118,3 +118,15 @@ void Tile_Map::set_block(int row, int col, Block* block)
 
     tiles[i].block = block;
 }
+
+// För dig-logik 
+// Kollar vilket block som finns på en viss plats, returnerar det
+Block* Tile_Map::block_at(int row, int col) const
+{
+    if(!is_inside(row, col))
+    {
+        return nullptr;
+    }
+    return tiles[index(row, col)].block;
+    
+}
