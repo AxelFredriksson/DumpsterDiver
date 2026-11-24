@@ -32,6 +32,7 @@ public:
     ~World();
 
 private:
+    static constexpr float view_width{static_cast<float>(Tile_Map::grid_width * Tile_Map::tile_size)};  
     static constexpr float view_height{180};
     static constexpr float sky_height{96};
 
@@ -47,6 +48,7 @@ private:
     sf::View camera{};
     sf::Texture sky_texture {};
     sf::Texture shop_texture{};
+    sf::Texture casino_texture{};
 
     sf::Texture carton_texture {};
     sf::Texture plastic_texture {};
