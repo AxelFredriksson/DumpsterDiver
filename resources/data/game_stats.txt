@@ -8,3 +8,5 @@ player         walk_speed    150
 player         climb_speed   75
 player         lives         3
 player         buff_time     15
+player         start_pos     100 -8
+player         backpack_capacity    10

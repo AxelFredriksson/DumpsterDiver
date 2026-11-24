@@ -1,7 +1,7 @@
 #include "Game_state.h"
 #include "Menu_states/Pause_state.h"
 #include "Menu_states/Game_over_state.h"
-#include "src/UI/Overlay.h"
+#include "../UI/Overlay.h"
 #include "../core/State.h"
 #include "../world/World.h"
 #include "../data/Game_Stats.h"

@@ -1,7 +1,7 @@
 #include "Shop_state.h"
-#include "src/core/State.h"
-#include "src/objects/Moving_Objects/Player/Player.h"
-#include "src/objects/Static_objects/Building/Shop/shop.h"
+#include "../core/State.h"
+#include "../objects/Moving_Objects/Player/Player.h"
+#include "../objects/Static_objects/Building/Shop/shop.h"
 
 Shop_state::Shop_state(Shop& s, Player& p, State& b)
     : Menu_state{"Shop_state"}, shop{s}, player{p}, background{b}

@@ -3,7 +3,7 @@
 
 #include "../core/State.h"
 #include "../world/World.h"
-#include "src/UI/Overlay.h"
+#include "../UI/Overlay.h"
 #include <SFML/Graphics.hpp>
 #include <string>
 

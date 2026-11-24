@@ -4,8 +4,9 @@
 #include "World.h"
 #include "../objects/Game_Object.h"
 #include "../objects/Moving_Objects/Player/Player.h"
-#include "src/objects/Static_objects/Building/building.h"
-#include "src/objects/Static_objects/Building/Shop/shop.h"
+#include "../objects/Static_objects/Building/building.h"
+#include "../objects/Static_objects/Building/Shop/shop.h"
+#include "../objects/Static_objects/Building/Casino/casino.h"
 
 
 void World::load_from_file(std::string const &file_name)
@@ -142,10 +143,10 @@ static Player_Stats read_player_stats()
 
 
 World::World(std::string const &file_name, Game_Stats const& stats)
-    : camera{sf::FloatRect{0.f, -sky_height, static_cast<float>((Tile_Map::grid_width) * (Tile_Map::tile_size)), view_height}},
+    : camera{sf::FloatRect{0.f, -sky_height, view_width, view_height}},
         stats{stats}, 
         player_texture{load_texture("resources/textures/player/mus.png")},
-        player{player_texture, {100.f, -8.f}, stats.player}
+        player{player_texture, stats.player.start_pos, stats.player}
 {
     carton_texture = load_texture("resources/textures/tiles/carton.png");
     plastic_texture = load_texture("resources/textures/tiles/plastic.png");
@@ -210,8 +211,6 @@ void World::draw(sf::RenderWindow &window) const
     player.draw(window);
 
     window.setView(prev_view);
-
-    
 }
 
 void World::check_collisions()
@@ -238,10 +237,19 @@ void World::add_block(int row, int col, Material material)
 void World::add_buildings()
 {
     shop_texture = load_texture("resources/textures/surface/shop.png");
-    Shop* shop{new Shop{shop_texture, {8.f, -48.f}}};
+    casino_texture = load_texture("resources/textures/surface/casino.png");
+
+    float const margin{8.f};
+    sf::Vector2f shop_size{shop_texture.getSize()};
+    sf::Vector2f casino_size{casino_texture.getSize()};
+
+    Shop* shop{new Shop{shop_texture, {margin, -shop_size.y}}};
+    Casino* casino{new Casino{casino_texture, {view_width - casino_size.x - margin, -casino_size.y}}};
 
     objects.push_back(shop);
+    objects.push_back(casino);
     buildings.push_back(shop);
+    buildings.push_back(casino);
 }
 
 void World::move_and_collide(Moving_Object& object, float dt)

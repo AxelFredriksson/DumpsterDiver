@@ -12,6 +12,8 @@ struct Player_Stats : Moving_Stats
     float climb_speed{75.f};
     int lives{3};
     float buff_time{0.f};
+    sf::Vector2f start_pos{100.f,100.f};
+    int backpack_capacity{10};
 };
 
 class Player : public Moving_Object
@@ -33,6 +35,7 @@ public:
     bool spend(int amount);
     bool pick_up(int value);
     int sell_backpack();
+    void upgrade_backpack(int extra_slots);
 
 private:
     void read_input(float dt);
