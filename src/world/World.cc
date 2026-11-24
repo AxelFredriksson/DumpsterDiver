@@ -189,7 +189,16 @@ void World::update(float dt)
     //Player
     player.update(dt);
     move_and_collide(player, dt);
-    camera.setCenter(camera.getCenter().x, player.get_position().y);
+    if(player.dig_request()) {dig_at_player();}
+    if(player.get_position().y <= 0.f)
+    {
+        camera.setCenter(camera.getCenter().x, 0.f);
+    }
+    else
+    {
+        camera.setCenter(camera.getCenter().x, player.get_position().y);
+    }
+    
     
 }
 
@@ -349,4 +358,34 @@ void World::resolve_x(Moving_Object& object)
             }
         }
     }
+}
+
+//Dig grejer
+
+void World::dig_at_player()
+{
+    sf::FloatRect const bounds{player.get_bounds()};
+    sf::Vector2f const center{bounds.left + bounds.width / 2.f,
+                              bounds.top + bounds.height / 2.f};
+    sf::Vector2f const direction{player.get_direction()};
+    sf::Vector2f const target{center.x + direction.x * (bounds.width / 2.f + 1.f),
+                              center.y + direction.y * (bounds.height / 2.f + 1.f)};
+    sf::Vector2i const tile{tile_map.tile_at(target)};
+
+    Block* block{tile_map.block_at(tile.y, tile.x)};
+
+    if(block == nullptr) {return;}
+
+    block->hit(player.get_dig_damage());
+    if(block->is_broken()) {remove_block(tile.y, tile.x);}
+
+}
+
+void World::remove_block(int row, int col)
+{
+    Block* block{tile_map.block_at(row, col)};
+    if (block == nullptr) {return;}
+    tile_map.set_block(row, col, nullptr);
+    objects.erase(std::remove(objects.begin(), objects.end(), block), objects.end());
+    delete block;
 }

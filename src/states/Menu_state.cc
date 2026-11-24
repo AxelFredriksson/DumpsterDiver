@@ -98,12 +98,52 @@ void Menu_state::add(std::string const& text, Action action)
 void Menu_state::draw_over(sf::RenderWindow& window, State& background)
 {
     background.draw(window);
+    draw_dim(window);
+    Menu_state::draw(window);
+}
 
+unsigned int Menu_state::selected_index() const
+{
+    return selected;
+}
+
+unsigned int Menu_state::num_entries() const
+{
+    return entries.size();
+}
+
+std::string Menu_state::entry_string(int i) const
+{
+    return entries.at(i).text.getString();
+}
+
+void Menu_state::draw_dim(sf::RenderWindow& window) const
+{
     window.setView(window.getDefaultView());
     sf::Vector2u window_size{window.getSize()};
     sf::RectangleShape dim{{static_cast<float>(window_size.x), static_cast<float>(window_size.y)}};
     dim.setFillColor(sf::Color{0, 0, 0, 180});
     window.draw(dim);
+}
 
-    Menu_state::draw(window);
+void Menu_state::draw_panel(sf::RenderWindow& window, sf::FloatRect area, sf::Color fill_color, sf::Color border_color) const
+{
+    float const border_size(4.f);
+
+    sf::RectangleShape border{{area.width + 2*border_size, area.height + 2*border_size}};
+    border.setPosition(area.left - border_size, area.top - border_size);
+    border.setFillColor(border_color);
+    sf::RectangleShape fill{{area.width, area.height}};
+    fill.setPosition(area.left, area.top);
+    fill.setFillColor(fill_color);
+
+    window.draw(border);
+    window.draw(fill);
+}
+    
+sf::Text Menu_state::make_text(std::string const& str, unsigned int size, sf::Color color) const
+{
+    sf::Text text{str, font, size};
+    text.setFillColor(color);
+    return text;
 }

@@ -9,12 +9,12 @@ Player::Player(sf::Texture const& texture, sf::Vector2f position, Player_Stats c
             lives{stats.lives}, buff_time{stats.buff_time}, money{0}, backpack{stats.backpack_capacity}, toolbar{}
 {
     sprite.setOrigin(8.f, 8.f);
-    sprite.setScale(1.f, 1.f);
+    sprite.setScale(0.8f, 0.8f);
 }
 
 void Player::read_input(float dt)
 {
-    direction = {0.f, 0.f};
+    //direction = {0.f, 0.f};
     velocity.x = 0.f;
     
     bool a{sf::Keyboard::isKeyPressed(sf::Keyboard::A)};
@@ -22,24 +22,29 @@ void Player::read_input(float dt)
     bool w{sf::Keyboard::isKeyPressed(sf::Keyboard::W)};
     bool s{sf::Keyboard::isKeyPressed(sf::Keyboard::S)};
     bool space{sf::Keyboard::isKeyPressed(sf::Keyboard::Space)};
+    bool g{sf::Keyboard::isKeyPressed(sf::Keyboard::G)};
 
+    //Generella styningen av spelaren
     if(a)
     {
         direction.x = -1.f;
+        direction.y = 0.f;
         velocity.x = -walk_speed;
-        sprite.setScale(-1.f, 1.f);
+        sprite.setScale(-0.8f, 0.8f);
     }
 
     if(d)
     {
         direction.x = 1.f;
+        direction.y = 0.f;
         velocity.x = walk_speed;
-        sprite.setScale(1.f, 1.f);
+        sprite.setScale(0.8f, 0.8f);
     }
 
     if(w && get_position().y >= 0.f)
     {
         direction.y = -1.f;
+        direction.x = 0.f;
         climbing = true;
         climb_release_time = climb_time;
     }
@@ -47,19 +52,21 @@ void Player::read_input(float dt)
     if(space && velocity.y == 0)
     {
         direction.y = -1.f;
+        direction.x = 0.f;
         velocity.y = -jump_speed;
     }
 
     if(s)
     {
         direction.y = 1.f;
+        direction.x = 0.f;
         climbing = false;
     }
 
     if(climbing)
     {
         uses_gravity = false;
-        sprite.setScale(1.f, 1.f);
+        sprite.setScale(0.8f, 0.8f);
         sprite.setRotation(-90.f);
         climb_release_time -= dt;
         
@@ -82,6 +89,21 @@ void Player::read_input(float dt)
         uses_gravity = true;
         sprite.setRotation(0.f);
     }
+    // Gräv logik
+
+    if(dig_cooldown_time > 0.f)
+    {
+        dig_cooldown_time -= dt;
+    }
+
+    if(g && dig_cooldown_time <= 0.f)
+    {
+        diging = true;
+        dig_cooldown_time = dig_time;
+    }
+
+
+
 }
 
 
@@ -172,4 +194,23 @@ int Player::sell_backpack()
 void Player::upgrade_backpack(int extra_slots)
 {
     backpack.upgrade(extra_slots);
+}
+
+//Dig funktioner
+
+bool Player::dig_request()
+{
+    bool const requested{diging};
+    diging = false;
+    return requested;
+}
+
+sf::Vector2f Player::get_direction() const
+{
+    return direction;
+}
+
+int Player::get_dig_damage() const
+{
+    return dig_damage;
 }

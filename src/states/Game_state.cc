@@ -46,7 +46,7 @@ void Game_state::update(float dt)
 void Game_state::draw(sf::RenderWindow& window)
 {
     world.draw(window);
-    overlay.draw(window, world.get_player(), score, time_left);
+    overlay.draw(window, world.get_player(), world.get_player().get_money(), time_left);
 }
 
 State* Game_state::get_next_state()
