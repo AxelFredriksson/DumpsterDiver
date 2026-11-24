@@ -12,6 +12,15 @@
 
 class Game_Object;
 
+struct Tile_Range
+{
+    int first_row;
+    int last_row;
+    int first_col;
+    int last_col;
+};
+
+
 class World
 {
 public:
@@ -59,6 +68,10 @@ private:
     void add_buildings();
 
     void move_and_collide(Moving_Object& object, float dt);
+    Tile_Range tiles_covered(sf::FloatRect const& bounds) const;
+    void resolve_y(Moving_Object& object);
+    void resolve_x(Moving_Object& object);
+    float epsilon{0.01};
 };
 
 #endif
