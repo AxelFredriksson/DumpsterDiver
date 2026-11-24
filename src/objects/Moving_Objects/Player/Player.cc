@@ -9,12 +9,12 @@ Player::Player(sf::Texture const& texture, sf::Vector2f position, Player_Stats c
             lives{stats.lives}, buff_time{stats.buff_time}, money{0}, backpack{stats.backpack_capacity}, toolbar{}
 {
     sprite.setOrigin(8.f, 8.f);
-    sprite.setScale(1.f, 1.f);
+    sprite.setScale(0.8f, 0.8f);
 }
 
 void Player::read_input(float dt)
 {
-    direction = {0.f, 0.f};
+    //direction = {0.f, 0.f};
     velocity.x = 0.f;
     
     bool a{sf::Keyboard::isKeyPressed(sf::Keyboard::A)};
@@ -28,20 +28,23 @@ void Player::read_input(float dt)
     if(a)
     {
         direction.x = -1.f;
+        direction.y = 0.f;
         velocity.x = -walk_speed;
-        sprite.setScale(-1.f, 1.f);
+        sprite.setScale(-0.8f, 0.8f);
     }
 
     if(d)
     {
         direction.x = 1.f;
+        direction.y = 0.f;
         velocity.x = walk_speed;
-        sprite.setScale(1.f, 1.f);
+        sprite.setScale(0.8f, 0.8f);
     }
 
     if(w && get_position().y >= 0.f)
     {
         direction.y = -1.f;
+        direction.x = 0.f;
         climbing = true;
         climb_release_time = climb_time;
     }
@@ -49,19 +52,21 @@ void Player::read_input(float dt)
     if(space && velocity.y == 0)
     {
         direction.y = -1.f;
+        direction.x = 0.f;
         velocity.y = -jump_speed;
     }
 
     if(s)
     {
         direction.y = 1.f;
+        direction.x = 0.f;
         climbing = false;
     }
 
     if(climbing)
     {
         uses_gravity = false;
-        sprite.setScale(1.f, 1.f);
+        sprite.setScale(0.8f, 0.8f);
         sprite.setRotation(-90.f);
         climb_release_time -= dt;
         
@@ -91,7 +96,7 @@ void Player::read_input(float dt)
         dig_cooldown_time -= dt;
     }
 
-    if(g && dig_cooldown_time <= 0.f && direction.x != 0.f)
+    if(g && dig_cooldown_time <= 0.f)
     {
         diging = true;
         dig_cooldown_time = dig_time;
