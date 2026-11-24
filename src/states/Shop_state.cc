@@ -25,5 +25,30 @@ void Shop_state::handle(sf::Event const& event)
 
 void Shop_state::draw(sf::RenderWindow& window)
 {
-    draw_over(window, background);
+    background.draw(window); // rita spelet
+    draw_dim(window); // rita dimmad bakgrund
+
+    window.setView(window.getDefaultView());
+    sf::Vector2f win_size{window.getSize()};
+    sf::Vector2f panel_size{win_size.x*0.7f, win_size.y*0.7f};
+    sf::Color gold{239, 191, 4};
+    sf::Color blue{0, 0, 128};
+
+    sf::FloatRect panel{
+        (win_size.x - panel_size.x) / 2,
+        (win_size.y - panel_size.y) / 2,
+        panel_size.x, panel_size.y,
+    };
+    draw_panel(window, panel, blue, gold); // rita shop-rutan
+    
+    // "SHOP"
+    sf::Text shop_text{make_text("SHOP", 32, gold)};    
+    shop_text.setPosition(panel.left + 16.f, panel.top + 16.f);
+    window.draw(shop_text);
+
+    // Pengar
+    sf::Text balance_text{make_text(std::to_string(player.get_money()), 32, gold)};
+    sf::FloatRect t_size{balance_text.getLocalBounds()};    
+    balance_text.setPosition(panel.left + panel.width - t_size.width - 16.f, panel.top + 16.f);
+    window.draw(balance_text);
 }
