@@ -38,6 +38,10 @@ public:
     int sell_backpack();
     void upgrade_backpack(int extra_slots);
 
+    bool dig_request();
+    sf::Vector2f get_direction() const;
+    int get_dig_damage() const;
+
 private:
     void read_input(float dt);
 
@@ -51,6 +55,11 @@ private:
     bool climbing{false};
     float climb_release_time{0.f};
     float climb_time{0.5f};
+
+    bool diging{false};
+    float dig_cooldown_time{0.f};
+    float dig_time{0.5f};
+    int dig_damage{1};
 
     Backpack backpack;
     Toolbar toolbar;
