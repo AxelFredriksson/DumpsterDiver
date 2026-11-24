@@ -11,9 +11,7 @@ Casino::Casino(sf::Texture const& texture, sf::Vector2f position, float win_chan
 
 
 void Casino::on_collision(Player&)
-{
-
-}
+{}
 
 State* Casino::open_menu(Player& player, State& background)
 {

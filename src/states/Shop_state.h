@@ -23,7 +23,7 @@ private:
     State& background;
 
     std::vector<int> prices;
-    void add_item(std::string const& label, int string, Action action);
+    void add_row(std::string const& label, int price, Action action);
 };
 
 #endif
