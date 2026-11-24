@@ -26,6 +26,14 @@ protected:
     void add(std::string const& text, Action action);
     void draw_over(sf::RenderWindow& window, State& background);
 
+    unsigned int selected_index() const;
+    unsigned int num_entries() const;
+    std::string entry_string(int i) const;
+
+    void draw_dim(sf::RenderWindow& window) const;
+    void draw_panel(sf::RenderWindow& window, sf::FloatRect area, sf::Color fill, sf::Color border) const;
+    sf::Text make_text(std::string const& str, unsigned int size, sf::Color color) const;
+
     bool finished;
     sf::Font font;
 
