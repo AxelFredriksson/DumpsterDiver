@@ -1,17 +1,18 @@
 #include "Game_state.h"
 #include "Menu_states/Pause_state.h"
 #include "Menu_states/Game_over_state.h"
-#include "src/UI/Overlay.h"
+#include "../UI/Overlay.h"
 #include "../core/State.h"
 #include "../world/World.h"
+#include "../data/Game_Stats.h"
 #include <SFML/Graphics.hpp>
 #include <string>
 #include <stdexcept>
 #include <cmath>
 
 Game_state::Game_state(std::string const& file_path, int seed)
-    : State{"Game_state"}, world{get_file(file_path, seed)}, overlay{},
-      time_left{20.f}, score{0}, pause_requested{false}, interact_requested{false},
+    : State{"Game_state"}, world{get_file(file_path, seed), game_stats()}, overlay{},
+      time_left{game_stats().game.round_time}, score{0}, pause_requested{false}, interact_requested{false},
       game_over{false}, finished{false}
 {}
 

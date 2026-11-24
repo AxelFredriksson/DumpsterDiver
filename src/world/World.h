@@ -7,7 +7,8 @@
 #include "Tile_Map.h"
 #include "../objects/Moving_Objects/Player/Player.h"
 #include "../objects/Static_objects/Block/block.h"
-#include "src/objects/Static_objects/Building/building.h"
+#include "../objects/Static_objects/Building/building.h"
+#include "../data/Game_Stats.h"
 
 class Game_Object;
 
@@ -23,7 +24,7 @@ public:
     Player& get_player();
     Building* building_at_player();
 
-    explicit World(std::string const &file_name);
+    World(std::string const &file_name, Game_Stats const& stats);
     World(World const &) = delete;
     World &operator=(World const &) = delete;
     World(World &&) = delete;
@@ -37,6 +38,9 @@ private:
     std::vector<Game_Object *> objects{};
     std::vector<Game_Object*> new_objects{};
     std::vector<Building*> buildings{}; // äger inte, pekar bara för att kunna hitta enkelt
+    
+    Game_Stats stats;
+    
     sf::Texture player_texture;
     Player player;
     Tile_Map tile_map{};

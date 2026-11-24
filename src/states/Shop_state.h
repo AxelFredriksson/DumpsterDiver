@@ -2,7 +2,7 @@
 #define SHOP_STATE_H
 
 #include "Menu_state.h"
-#include "src/core/State.h"
+#include "../core/State.h"
 #include <SFML/Graphics.hpp>
 
 class Shop;
