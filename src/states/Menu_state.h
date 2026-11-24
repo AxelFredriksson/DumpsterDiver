@@ -27,8 +27,8 @@ protected:
     void draw_over(sf::RenderWindow& window, State& background);
 
     unsigned int selected_index() const;
-    int num_entries() const;
-    std::string const& entry_string(int i) const;
+    unsigned int num_entries() const;
+    std::string entry_string(int i) const;
 
     void draw_dim(sf::RenderWindow& window) const;
     void draw_panel(sf::RenderWindow& window, sf::FloatRect area, sf::Color fill, sf::Color border) const;

@@ -107,12 +107,12 @@ unsigned int Menu_state::selected_index() const
     return selected;
 }
 
-int Menu_state::num_entries() const
+unsigned int Menu_state::num_entries() const
 {
     return entries.size();
 }
 
-std::string const& Menu_state::entry_string(int i) const
+std::string Menu_state::entry_string(int i) const
 {
     return entries.at(i).text.getString();
 }
