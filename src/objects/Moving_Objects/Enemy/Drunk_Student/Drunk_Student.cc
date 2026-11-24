@@ -38,5 +38,5 @@ void Drunk_Student::update(float dt)
 
 void Drunk_Student::throw_bottle()
 {
-
+    
 }
