@@ -34,6 +34,7 @@ public:
     bool spend(int amount);
     bool pick_up(int value);
     int sell_backpack();
+    void upgrade_backpack(int extra_slots);
 
 private:
     void read_input(float dt);

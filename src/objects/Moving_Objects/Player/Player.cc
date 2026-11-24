@@ -162,3 +162,8 @@ int Player::sell_backpack()
     return earned;
 
 }
+
+void Player::upgrade_backpack(int extra_slots)
+{
+    backpack.upgrade(extra_slots);
+}

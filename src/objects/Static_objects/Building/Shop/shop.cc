@@ -15,10 +15,16 @@ State* Shop::open_menu(Player& player, State& background)
 
 void Shop::sell(Player& player)
 {
-
+    player.sell_backpack();
 }
 
 void Shop::upgrade_backpack(Player& player)
 {
+    int price{50};
+    int extra_slots{5};
 
+    if (player.spend(price))
+    {
+        player.upgrade_backpack(extra_slots);
+    }
 }
