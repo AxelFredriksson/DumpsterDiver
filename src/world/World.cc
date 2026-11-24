@@ -4,8 +4,8 @@
 #include "World.h"
 #include "../objects/Game_Object.h"
 #include "../objects/Moving_Objects/Player/Player.h"
-#include "src/objects/Static_objects/Building/building.h"
-#include "src/objects/Static_objects/Building/Shop/shop.h"
+#include "../objects/Static_objects/Building/building.h"
+#include "../objects/Static_objects/Building/Shop/shop.h"
 
 void World::load_from_file(std::string const &file_name)
 {

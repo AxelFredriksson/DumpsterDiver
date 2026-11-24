@@ -1,7 +1,7 @@
 #include "Overlay.h"
-#include "src/objects/Moving_Objects/Player/Player.h"
-#include "src/objects/Moving_Objects/Player/Backpack.h"
-#include "src/objects/Moving_Objects/Player/Toolbar.h"
+#include "../objects/Moving_Objects/Player/Player.h"
+#include "../objects/Moving_Objects/Player/Backpack.h"
+#include "../objects/Moving_Objects/Player/Toolbar.h"
 #include <SFML/Graphics.hpp>
 #include <string>
 #include <cmath>

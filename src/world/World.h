@@ -7,7 +7,7 @@
 #include "Tile_Map.h"
 #include "../objects/Moving_Objects/Player/Player.h"
 #include "../objects/Static_objects/Block/block.h"
-#include "src/objects/Static_objects/Building/building.h"
+#include "../objects/Static_objects/Building/building.h"
 #include "../data/Game_Stats.h"
 
 class Game_Object;

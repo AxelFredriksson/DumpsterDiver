@@ -2,8 +2,8 @@
 #define SHOP_H
 #include <vector>
 #include "../building.h"
-#include "src/core/State.h"
-#include "src/objects/Moving_Objects/Player/Player.h"
+#include "../../../../core/State.h"
+#include "../../../Moving_Objects/Player/Player.h"
 
 class Shop : public Building
 {

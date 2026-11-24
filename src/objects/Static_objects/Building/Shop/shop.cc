@@ -1,7 +1,7 @@
 #include "shop.h"
-#include "src/core/State.h"
-#include "src/states/Shop_state.h"
-#include "src/objects/Moving_Objects/Player/Player.h"
+#include "../../../../core/State.h"
+#include "../../../../states/Shop_state.h"
+#include "../../../Moving_Objects/Player/Player.h"
 
 void Shop::on_collision(Player& player)
 {
