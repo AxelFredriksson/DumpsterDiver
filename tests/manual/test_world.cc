@@ -29,7 +29,7 @@ int main()
     sf::Clock clock;
     float camera_y {0};
 
-    World world{"resources/maps/test.txt"};
+    World world{"resources/data/maps/map1.txt"};
 
 
     while( window.isOpen())
