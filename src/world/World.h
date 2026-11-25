@@ -59,6 +59,10 @@ private:
     sf::Texture shop_texture{};
     sf::Texture casino_texture{};
 
+    sf::Texture cockroach_texture;
+    sf::Texture drunk_student_texture;
+    sf::Texture bottle_texture;
+
     sf::Texture carton_texture {};
     sf::Texture plastic_texture {};
     sf::Texture metal_texture {};
@@ -68,6 +72,9 @@ private:
     void read_row(std::string const &line, int row);
     void read_tile(char tile, int row, int col);
     void add_buildings();
+
+    void add_cockroach(int row, int col);
+    void add_drunk_student(int row, int col);
 
     void move_and_collide(Moving_Object& object, float dt);
     Tile_Range tiles_covered(sf::FloatRect const& bounds) const;
