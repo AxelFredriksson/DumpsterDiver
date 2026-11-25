@@ -13,6 +13,8 @@ struct Tile
 {
   Background_type background_type {Background_type::empty};
   Block* block {nullptr};
+  float light {0};
+
 
 };
 
@@ -36,6 +38,8 @@ class Tile_Map
     void set_block(int row, int col, Block* block);
     bool is_solid(int row, int col) const;
     void draw(sf::RenderWindow& window) const;
+    void update_light();
+    float light_at(int row, int col) const;
 
     Block* block_at(int row, int col) const;
     
@@ -50,6 +54,12 @@ class Tile_Map
     sf::Texture background_texture {};
 
     int index(int row, int col) const;
+    float light_cost(int row, int col) const;
+    float brightest_neighbour(int row, int col) const;
+
+    // Kostnaden för ljusinsläpp per block - mindre ger mer ljusinsläpp till blocket. ( 1 - float ) = tot ljusinsläpp 
+    static constexpr float air {0.1}; 
+    static constexpr float block {0.35};
 
 
 
