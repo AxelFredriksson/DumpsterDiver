@@ -159,7 +159,7 @@ World::World(std::string const &file_name, Game_Stats const& stats)
     metal_texture = load_texture("resources/textures/tiles/metal.png");
     cockroach_texture = load_texture("resources/textures/enemy/cockroach_2.png");
     drunk_student_texture = load_texture("resources/textures/enemy/drunk_student.png");
-    bottle_texture = load_texture("resources/textures/enemy/bottle.png")
+    bottle_texture = load_texture("resources/textures/enemy/bottle.png");
     
     load_from_file(file_name);
     sky_texture = load_texture("resources/textures/surface/sky.png");
