@@ -11,6 +11,9 @@ player         lives         3
 player         buff_time     15
 player         start_pos     100 -8
 player         backpack_capacity    10
+player         climb_time    0.5
+player         dig_time      0.5
+player         dig_damage    1
 
 cockroach      uses_gravity  1
 cockroach      gravity       120

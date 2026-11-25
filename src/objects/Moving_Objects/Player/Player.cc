@@ -6,7 +6,9 @@
 Player::Player(sf::Texture const& texture, sf::Vector2f position, Player_Stats const& stats)
         : Moving_Object{texture, position, stats},
             walk_speed{stats.walk_speed}, climb_speed{stats.climb_speed}, jump_speed{stats.jump_speed},
-            lives{stats.lives}, buff_time{stats.buff_time}, money{0}, backpack{stats.backpack_capacity}, toolbar{}
+            lives{stats.lives}, buff_time{stats.buff_time}, money{0},
+            climb_time{stats.climb_time}, dig_time{stats.dig_time}, dig_damage{stats.dig_damage},
+            backpack{stats.backpack_capacity}, toolbar{}
 {
     sprite.setOrigin(8.f, 8.f);
     sprite.setScale(0.8f, 0.8f);

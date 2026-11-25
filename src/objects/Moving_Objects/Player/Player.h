@@ -15,6 +15,9 @@ struct Player_Stats : Moving_Stats
     float buff_time{0.f};
     sf::Vector2f start_pos{100.f,100.f};
     int backpack_capacity{10};
+    float climb_time{0.5f};
+    float dig_time{0.5f};
+    int dig_damage{1};
 };
 
 class Player : public Moving_Object
@@ -54,12 +57,12 @@ private:
 
     bool climbing{false};
     float climb_release_time{0.f};
-    float climb_time{0.5f};
+    float climb_time;
 
     bool diging{false};
     float dig_cooldown_time{0.f};
-    float dig_time{0.5f};
-    int dig_damage{1};
+    float dig_time;
+    int dig_damage;
 
     Backpack backpack;
     Toolbar toolbar;
