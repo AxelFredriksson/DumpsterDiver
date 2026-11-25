@@ -40,25 +40,18 @@ void Menu_state::update(float dt)
 
 void Menu_state::draw(sf::RenderWindow& window)
 {
-    sf::Vector2u window_size{window.getSize()};
-    window.setView(sf::View{sf::FloatRect{0.f, 0.f, 
-        static_cast<float>(window_size.x), static_cast<float>(window_size.y)}});
-    float y{static_cast<float>(window_size.y) / 3};
+    sf::Vector2f win_size{window.getSize()};
+    window.setView(sf::View{sf::FloatRect{0.f, 0.f, win_size.x, win_size.y}});
+    float const n{static_cast<float>(entries.size())};
+    float const total{n * entry_text_size + (n-1) * entry_gap};
+    float const y0{(win_size.y - total) / 2};
 
     for (unsigned int i{0}; i < entries.size(); i++)
     {
+        float const y{y0 + (entry_gap + entry_text_size) * i};
         Entry e{entries.at(i)};
-        sf::FloatRect bounds{e.text.getLocalBounds()};
-        e.text.setPosition((window_size.x - bounds.width) / 2, y);
-
-        y += bounds.height * 2.f;
-
-        e.text.setFillColor(sf::Color::White);
-        if (i == selected)
-        {
-            e.text.setFillColor(sf::Color::Green);
-        }
-        window.draw(e.text);
+        draw_text(window, e.label, entry_text_size, i == selected ? green : sf::Color::White,
+                  {win_size.x / 2, y}, {0.5f, 0.f});
     }
 }
 
@@ -81,7 +74,7 @@ void Menu_state::select(std::string const& label)
 {
     for (unsigned int i{0}; i < entries.size(); i++)
     {
-        if (entries.at(i).text.getString() == label)
+        if (entries.at(i).label == label)
         {
             selected = i;
             return;
@@ -92,7 +85,7 @@ void Menu_state::select(std::string const& label)
 
 void Menu_state::add(std::string const& text, Action action)
 {
-    entries.push_back({sf::Text{text, font, 64}, action});
+    entries.push_back({text, action});
 }
 
 void Menu_state::draw_over(sf::RenderWindow& window, State& background)
@@ -114,7 +107,7 @@ unsigned int Menu_state::num_entries() const
 
 std::string Menu_state::entry_string(int i) const
 {
-    return entries.at(i).text.getString();
+    return entries.at(i).label;
 }
 
 void Menu_state::draw_dim(sf::RenderWindow& window) const

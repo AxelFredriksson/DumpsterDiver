@@ -43,11 +43,15 @@ protected:
     sf::Color const gold{239, 191, 4};
     sf::Color const grey{125, 125, 125};
     sf::Color const shade{0, 0, 0, 80};
+    sf::Color const green{12, 220, 42};
+
+    float const entry_text_size{64.f};
+    float const entry_gap{24.f};
 
 private:
     struct Entry
     {
-        sf::Text text;
+        std::string label;
         Action action;
     };
     std::vector<Entry> entries;
