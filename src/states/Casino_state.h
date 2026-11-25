@@ -14,12 +14,22 @@ public:
     Casino_state(Casino& casino, Player& player, State& background);
 
     void handle(sf::Event const& event) override;
+    void update(float dt) override;
     void draw(sf::RenderWindow& window) override;
 
 private:
     Casino& casino;
     Player& player;
     State& background;
+    int bet_amount;
+
+    bool spinning;
+    float spin_timer;
+    std::string result_text;
+    float spin_time;
+    int pending_payout;
+    bool won;
+    sf::Texture coin_texture;
 };
 
 #endif

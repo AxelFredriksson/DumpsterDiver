@@ -4,13 +4,14 @@ Cockroach::Cockroach(sf::Texture const& texture, sf::Vector2f position, Cockroac
     : Enemy {texture, position, stats}, cockroach_velocity {stats.cockroach_velocity}
     {
         sprite.setOrigin(8.f, 8.f);
-        sprite.setScale(0.05f, 0.05f);
+        sprite.setScale(1.f, 1.f);
+        uses_gravity = true;
     }
 
 
 void Cockroach::update(float dt)
 {
-    if(sprite.getPosition().x == 160.f)
+    /*if(sprite.getPosition().x == 160.f)
     {
         velocity.x = cockroach_velocity;
         sprite.setScale(0.05f, 0.05f);
@@ -25,7 +26,7 @@ void Cockroach::update(float dt)
     {
         velocity.x = -cockroach_velocity;
         sprite.setScale(-0.05f, 0.05f);
-    }
+    }*/
     
-    move(dt);
+    move_and_collide(dt);
 }

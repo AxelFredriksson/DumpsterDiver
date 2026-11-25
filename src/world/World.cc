@@ -7,6 +7,8 @@
 #include "../objects/Static_objects/Building/building.h"
 #include "../objects/Static_objects/Building/Shop/shop.h"
 #include "../objects/Static_objects/Building/Casino/casino.h"
+#include "../objects/Moving_Objects/Enemy/Cockroach/Cockroach.h"
+#include "../objects/Moving_Objects/Enemy/Drunk_Student/Drunk_Student.h"
 
 
 void World::load_from_file(std::string const &file_name)
@@ -66,6 +68,12 @@ void World::read_tile(char tile, int row, int col)
     case 'M':
         add_block(row, col, Material::Metal);
         break; //metall
+    case 'C':
+        add_cockroach(row, col);
+        break;
+    case 'D':
+        add_drunk_student(row, col);
+        break;
     case '1':
     case '2':
     case '3':
@@ -74,8 +82,6 @@ void World::read_tile(char tile, int row, int col)
     case 'k':
     case 'b':
     case 'o':
-    case 'C': //Fiende cockroach
-    case 'D': //Fiende drunk student
     case 'F': // Ta ej bord så länge, txt filen med mappen innehåller F och det krashar om ej detta case finns
         break;
 
@@ -151,6 +157,9 @@ World::World(std::string const &file_name, Game_Stats const& stats)
     carton_texture = load_texture("resources/textures/tiles/carton.png");
     plastic_texture = load_texture("resources/textures/tiles/plastic.png");
     metal_texture = load_texture("resources/textures/tiles/metal.png");
+    cockroach_texture = load_texture("resources/textures/enemy/cockroach_2.png");
+    drunk_student_texture = load_texture("resources/textures/enemy/drunk_student.png");
+    bottle_texture = load_texture("resources/textures/enemy/bottle.png");
     
     load_from_file(file_name);
     sky_texture = load_texture("resources/textures/surface/sky.png");
@@ -166,9 +175,9 @@ World::~World()
         delete object;
     }
 
-    for (Game_Object *new_objects : new_objects)
+    for (Game_Object *object : new_objects)
     {
-        delete new_objects;
+        delete object;
     }
 }
 
@@ -259,6 +268,20 @@ void World::add_buildings()
     objects.push_back(casino);
     buildings.push_back(shop);
     buildings.push_back(casino);
+}
+
+void World::add_cockroach(int row, int col)
+{
+    sf::Vector2f position{tile_map.position_of(row, col) + sf::Vector2f{8.f, 8.f}};
+    objects.push_back(new Cockroach{cockroach_texture, position, 
+                            Cockroach_Stats{}});
+}
+
+void World::add_drunk_student(int row, int col)
+{
+    sf::Vector2f position{tile_map.position_of(row, col) + sf::Vector2f{8.f, 8.f}};
+    objects.push_back(new Drunk_Student{drunk_student_texture, position,
+                        Drunk_Student_Stats{}, *this, bottle_texture});
 }
 
 void World::move_and_collide(Moving_Object& object, float dt)

@@ -11,9 +11,7 @@ Casino::Casino(sf::Texture const& texture, sf::Vector2f position, float win_chan
 
 
 void Casino::on_collision(Player&)
-{
-
-}
+{}
 
 State* Casino::open_menu(Player& player, State& background)
 {
@@ -35,12 +33,7 @@ int Casino::bet(int amount)
 int Casino::play(Player& player, int amount)
 {
     int winnings{0};
-
-    if (player.spend(amount))
-    {
-        winnings = bet(amount);
-        player.add_money(winnings);
-    }
+    if (player.spend(amount)) { winnings = bet(amount); }
 
     return winnings;
 }
