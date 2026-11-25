@@ -110,14 +110,14 @@ std::string Menu_state::entry_string(int i) const
     return entries.at(i).label;
 }
 
-void Menu_state::draw_dim(sf::RenderWindow& window) const
+void Menu_state::draw_dim(sf::RenderWindow& window, int opacity) const
 {
     sf::Vector2f size{window.getSize()};
     window.setView(sf::View{sf::FloatRect{0.f, 0.f, size.x, size.y}});
 
     sf::Vector2u window_size{window.getSize()};
     sf::RectangleShape dim{{static_cast<float>(window_size.x), static_cast<float>(window_size.y)}};
-    dim.setFillColor(sf::Color{0, 0, 0, 180});
+    dim.setFillColor(sf::Color{0, 0, 0, opacity});
     window.draw(dim);
 }
 

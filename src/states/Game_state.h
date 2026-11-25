@@ -3,7 +3,7 @@
 
 #include "../core/State.h"
 #include "../world/World.h"
-#include "../UI/Overlay.h"
+#include "../UI/Game_overlay.h"
 #include <SFML/Graphics.hpp>
 #include <string>
 
@@ -24,7 +24,7 @@ public:
 
 private:
     World world;
-    Overlay overlay;
+    Game_overlay game_overlay;
     float time_left;
     int score;
     bool pause_requested;

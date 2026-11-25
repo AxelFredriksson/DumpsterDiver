@@ -1,5 +1,5 @@
-#ifndef OVERLAY_H
-#define OVERLAY_H
+#ifndef GAME_OVERLAY_H
+#define GAME_OVERLAY_H
 
 #include "../objects/Moving_Objects/Player/Player.h"
 #include "../objects/Moving_Objects/Player/Backpack.h"
@@ -7,11 +7,11 @@
 #include <SFML/Graphics.hpp>
 #include <string>
 
-class Overlay
+class Game_overlay
 {
 public:
-    Overlay();
-    ~Overlay() = default;
+    Game_overlay();
+    ~Game_overlay() = default;
 
     std::string format_time(float seconds) const;
     void draw(sf::RenderWindow& window, Player const& player, 

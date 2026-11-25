@@ -1,4 +1,4 @@
-#include "Overlay.h"
+#include "Game_overlay.h"
 #include "../objects/Moving_Objects/Player/Player.h"
 #include "../objects/Moving_Objects/Player/Backpack.h"
 #include "../objects/Moving_Objects/Player/Toolbar.h"
@@ -8,7 +8,7 @@
 #include <sstream>
 #include <iomanip>
 
-Overlay::Overlay()
+Game_overlay::Game_overlay()
     : font{}
 {
     if (!font.loadFromFile("resources/fonts/PressStart2P-Regular.ttf"))
@@ -17,7 +17,7 @@ Overlay::Overlay()
     }
 }
 
-std::string Overlay::format_time(float seconds) const
+std::string Game_overlay::format_time(float seconds) const
 {
     int total{static_cast<int>(std::ceil(seconds))};
 
@@ -27,7 +27,7 @@ std::string Overlay::format_time(float seconds) const
     return oss.str();
 }
 
-void Overlay::draw(sf::RenderWindow& window, Player const& player, int score, float time) const
+void Game_overlay::draw(sf::RenderWindow& window, Player const& player, int score, float time) const
 {
     sf::Vector2u window_size{window.getSize()};
     window.setView(sf::View{sf::FloatRect{0.f, 0.f, 
@@ -39,7 +39,7 @@ void Overlay::draw(sf::RenderWindow& window, Player const& player, int score, fl
 
 }
 
-void Overlay::draw_stats(sf::RenderWindow& window, int score, float time) const
+void Game_overlay::draw_stats(sf::RenderWindow& window, int score, float time) const
 {
     sf::Text time_text{format_time(time), font, 32};
     sf::Text score_text{"Score: " + std::to_string(score), font, 32};
@@ -54,7 +54,7 @@ void Overlay::draw_stats(sf::RenderWindow& window, int score, float time) const
     window.draw(time_text);
 }
 
-void Overlay::draw_backpack(sf::RenderWindow& window, Backpack const& backpack) const
+void Game_overlay::draw_backpack(sf::RenderWindow& window, Backpack const& backpack) const
 {
     std::string backpack_string{std::to_string(backpack.get_count()) + "/" + std::to_string(backpack.get_capacity())};
     sf::Text text{backpack_string, font, 32};
@@ -62,7 +62,7 @@ void Overlay::draw_backpack(sf::RenderWindow& window, Backpack const& backpack) 
     window.draw(text);
 }
 
-void Overlay::draw_toolbar(sf::RenderWindow& window, Toolbar const& toolbar) const
+void Game_overlay::draw_toolbar(sf::RenderWindow& window, Toolbar const& toolbar) const
 {
     int const n{5};
     float const side{80.f}, gap{16.f}, margin{16.f};
