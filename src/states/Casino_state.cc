@@ -99,49 +99,38 @@ void Casino_state::update(float dt)
 
 void Casino_state::draw(sf::RenderWindow& window)
 {
-    sf::Color gold{239, 191, 4};
-    sf::Color purple{62, 0, 62};
     sf::FloatRect content{draw_frame(window, background, "CASINO", player.get_money(), purple, gold)};
 
     float y{content.top};
     float mid{content.left + content.width / 2.f};
 
-    sf::Text bet_text{make_text("YOUR BET", 16, sf::Color{125, 125, 125})};
-    sf::FloatRect bounds{bet_text.getLocalBounds()};
-    bet_text.setOrigin(bounds.left + bounds.width / 2.f, bounds.top);
-    bet_text.setPosition(mid, y);
-    window.draw(bet_text);
+    y = draw_betbox(window, mid, y);
+    y = draw_coin(window, mid, y);
+    draw_result(window, mid, y);
+    draw_buttons(window, mid, content.top + content.height);
+}
+
+int Casino_state::draw_betbox(sf::RenderWindow& window, float mid, float y) const
+{
+    draw_text(window, "YOUR BET", 16, grey, {mid, y}, {0.5f, 0.f});
     y += 16.f + margin;
 
-    // del som visar bettet
-    sf::Vector2f const box_size{320.f, 80.f};
     sf::RectangleShape bet_background{box_size};
-    bet_background.setFillColor(sf::Color{0, 0, 0, 80});
-    bounds = bet_background.getLocalBounds();
+    bet_background.setFillColor(shade);
+    sf::FloatRect bounds{bet_background.getLocalBounds()};
     bet_background.setOrigin(bounds.left + bounds.width / 2.f, bounds.top);
     bet_background.setPosition(mid, y);
     window.draw(bet_background);
 
-    sf::Text bet{make_text(std::to_string(bet_amount), 48, sf::Color(255, 255, 255))};
-    bounds = bet.getLocalBounds();
-    bet.setOrigin(bounds.left + bounds.width/2.f, bounds.top + bounds.height/2.f);
-    bet.setPosition(mid, y + box_size.y/2.f);
-    window.draw(bet);
-
-    sf::Text arrow_l{make_text("<", 32, gold)};
-    bounds = arrow_l.getLocalBounds();
-    arrow_l.setOrigin(bounds.left, bounds.top + bounds.height / 2.f);
-    arrow_l.setPosition(mid - box_size.x/2.f + margin, y + box_size.y/2.f);
-    window.draw(arrow_l);
-
-    sf::Text arrow_r{make_text(">", 32, gold)};
-    bounds = arrow_r.getLocalBounds();
-    arrow_r.setOrigin(bounds.left + bounds.width, bounds.top + bounds.height / 2.f);
-    arrow_r.setPosition(mid + box_size.x/2.f - margin, y + box_size.y/2.f);
-    window.draw(arrow_r);
+    draw_text(window, std::to_string(bet_amount), 48, sf::Color::White, {mid, y + box_size.y / 2.f}, {0.5f, 0.5f});
+    draw_text(window, "<", 32, gold, {mid - box_size.x / 2.f + margin, y + box_size.y / 2.f}, {0.f, 0.5f});
+    draw_text(window, ">", 32, gold, {mid + box_size.x / 2.f - margin, y + box_size.y / 2.f}, {1.f, 0.5f});
     y += box_size.y + margin;
+    return y;
+}
 
-    // myntet
+int Casino_state::draw_coin(sf::RenderWindow& window, float mid, float y) const
+{
     float const coin_scale{6.f};
     float const coin_size{16.f * coin_scale};
     sf::Sprite coin{coin_texture};
@@ -162,43 +151,37 @@ void Casino_state::draw(sf::RenderWindow& window)
     coin.setColor(scale_x >= 0.f ? sf::Color::White : sf::Color{150, 60, 60});
     window.draw(coin);
     y += coin_size + margin;
+    return y;
+}
 
+void Casino_state::draw_result(sf::RenderWindow& window, float mid, float y) const
+{
     // resultattexten
     if (!spinning && !result_text.empty())
     {
-        sf::Text result{make_text(result_text, 24, won ? sf::Color{110, 210, 110} : sf::Color{230, 80, 80})};
-        bounds = result.getLocalBounds();
-        result.setOrigin(bounds.left + bounds.width / 2, bounds.top);
-        result.setPosition(mid, y);
-        window.draw(result);
+        draw_text(window, result_text, 24, 
+                  won ? sf::Color{110, 210, 100} : sf::Color{230, 80, 80},
+                  {mid, y}, {0.5f, 0.f});
     }
+}
 
+void Casino_state::draw_buttons(sf::RenderWindow& window, float mid, float bottom) const
+{
     // genvägar för bet
-    float const gap{16.f};
-    sf::Vector2f const button_size{112.f, 48.f};
-    float const total{5.f * button_size.x + 4.f * gap};
+    float const n{static_cast<float>(button_labels.size())};
+    float const total{n * button_size.x + (n - 1) * button_gap};
     float const x0{mid - total / 2.f};
-    y = content.top + content.height - button_size.y;
-    sf::Color const c1{0, 0, 0, 80};
-    sf::Color const c2{124, 0, 124};
-    std::vector<std::string> button_labels{"+10", "+50", "+100", "x2", "MAX"};
+    float const y{bottom - button_size.y};
+    sf::Color light_purple{124, 0, 124};
+
     for (unsigned int i{0}; i < 5; i++)
     {
-        float x{x0 + i * (button_size.x + gap)};
+        float x{x0 + i * (button_size.x + button_gap)};
         bool selected{last_selected == static_cast<int>(i) && flash_timer > 0.f};
         sf::FloatRect area{x, y, button_size.x, button_size.y};
-        draw_panel(window, area, c1, selected ? gold : c2, -4.f);
+        draw_panel(window, area, shade, selected ? gold : light_purple, -4.f);
 
-        sf::Text button_label{make_text(button_labels.at(i), 16, sf::Color{255, 255, 255})};
-        sf::FloatRect label_bounds{button_label.getLocalBounds()};
-        button_label.setOrigin(label_bounds.left + label_bounds.width / 2, label_bounds.top + label_bounds.height / 2);
-        button_label.setPosition(x + button_size.x / 2, y + button_size.y / 2);
-        window.draw(button_label);
-
-        sf::Text num_label{make_text(std::to_string(i+1), 16, sf::Color{125, 125, 125})};
-        label_bounds = num_label.getLocalBounds();
-        num_label.setOrigin(label_bounds.left + label_bounds.width / 2, label_bounds.top);
-        num_label.setPosition(x + button_size.x / 2, y - label_bounds.height - 8.f);
-        window.draw(num_label);
+        draw_text(window, button_labels.at(i), 16, sf::Color::White, {x + button_size.x / 2, y + button_size.y / 2}, {0.5f, 0.5f});
+        draw_text(window, std::to_string(i + 1), 16, grey, {x + button_size.x / 2, y - 8.f}, {0.5f, 1.f});
     }
 }
