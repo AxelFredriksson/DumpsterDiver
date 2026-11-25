@@ -24,6 +24,10 @@ private:
 
     std::vector<int> prices;
     void add_row(std::string const& label, int price, Action action);
+
+    sf::Color blue{0, 0, 128};
+    float const row_height{56.f};
+    unsigned int const text_size{24};
 };
 
 #endif
