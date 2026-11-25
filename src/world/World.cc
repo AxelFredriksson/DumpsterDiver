@@ -58,7 +58,7 @@ void World::read_tile(char tile, int row, int col)
     case 'G':
         tile_map.set_ladder(row, col);
         break;
-    case '.':
+
     case 'K':
         add_block(row, col, Material::Carton);
         break;
@@ -76,6 +76,7 @@ void World::read_tile(char tile, int row, int col)
         break;
     case '1':
     case '2':
+    case '.':
     case '3':
     case '4':
     case '5':
@@ -162,6 +163,7 @@ World::World(std::string const &file_name, Game_Stats const& stats)
     bottle_texture = load_texture("resources/textures/enemy/bottle.png");
     
     load_from_file(file_name);
+    tile_map.update_light();
     sky_texture = load_texture("resources/textures/surface/sky.png");
     
     add_buildings();
@@ -419,4 +421,5 @@ void World::remove_block(int row, int col)
     tile_map.set_block(row, col, nullptr);
     objects.erase(std::remove(objects.begin(), objects.end(), block), objects.end());
     delete block;
+    tile_map.update_light();
 }
