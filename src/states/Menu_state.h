@@ -30,7 +30,7 @@ protected:
     unsigned int num_entries() const;
     std::string entry_string(int i) const;
 
-    void draw_dim(sf::RenderWindow& window) const;
+    void draw_dim(sf::RenderWindow& window, int opacity = 180) const;
     void draw_panel(sf::RenderWindow& window, sf::FloatRect area, sf::Color fill, sf::Color border, float border_size) const;
     sf::FloatRect draw_frame(sf::RenderWindow& window, State& background, std::string const& title, int money, sf::Color fill, sf::Color accent);
     sf::Text make_text(std::string const& str, unsigned int size, sf::Color color) const;
