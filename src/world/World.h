@@ -11,6 +11,7 @@
 #include "../data/Game_Stats.h"
 
 class Game_Object;
+class Enemy;
 
 struct Tile_Range
 {
@@ -48,7 +49,8 @@ private:
     std::vector<Game_Object *> objects{};
     std::vector<Game_Object*> new_objects{};
     std::vector<Building*> buildings{}; // äger inte, pekar bara för att kunna hitta enkelt
-    
+    std::vector<Enemy*> enemies{}; //pekar bara
+
     Game_Stats stats;
     
     sf::Texture player_texture;

@@ -188,6 +188,11 @@ void World::update(float dt)
         object->update(dt);
     }
 
+    for (Enemy* enemy : enemies)
+    {
+        move_and_collide(*enemy, dt);
+    }
+
 
     //Dessa rader flyttar objekt från "väntelistan till riktiga listan"
     objects.insert(objects.end(), 
@@ -273,8 +278,11 @@ void World::add_buildings()
 void World::add_cockroach(int row, int col)
 {
     sf::Vector2f position{tile_map.position_of(row, col) + sf::Vector2f{8.f, 8.f}};
-    objects.push_back(new Cockroach{cockroach_texture, position, 
-                            Cockroach_Stats{}});
+    Cockroach* cockroach{new Cockroach{cockroach_texture, position,
+                            Cockroach_Stats{}}};
+                            
+    objects.push_back(cockroach);
+    enemies.push_back(cockroach);
 }
 
 void World::add_drunk_student(int row, int col)
