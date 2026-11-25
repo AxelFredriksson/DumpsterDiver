@@ -288,8 +288,11 @@ void World::add_cockroach(int row, int col)
 void World::add_drunk_student(int row, int col)
 {
     sf::Vector2f position{tile_map.position_of(row, col) + sf::Vector2f{8.f, 8.f}};
-    objects.push_back(new Drunk_Student{drunk_student_texture, position,
-                        Drunk_Student_Stats{}, *this, bottle_texture});
+    Drunk_Student* drunk_student{new Drunk_Student{drunk_student_texture, position,
+                        Drunk_Student_Stats{}, *this, bottle_texture}};
+
+    objects.push_back(drunk_student);
+    enemies.push_back(drunk_student);
 }
 
 void World::move_and_collide(Moving_Object& object, float dt)
