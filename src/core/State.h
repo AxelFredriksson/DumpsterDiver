@@ -16,6 +16,7 @@ public:
     virtual void draw(sf::RenderWindow& window) = 0;
     virtual State* get_next_state() = 0;
     virtual bool is_finished() const = 0;
+    virtual bool update_in_background(float dt);
     
     std::string get_name() const;
 
