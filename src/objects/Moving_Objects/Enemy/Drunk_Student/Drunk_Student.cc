@@ -14,7 +14,7 @@ Drunk_Student::Drunk_Student(sf::Texture const& texture,
             bottle_texture {bottle_texture}
     {
         sprite.setOrigin(8.f, 8.f);
-        sprite.setScale(0.05f, 0.05f);
+        sprite.setScale(1.f, 1.f);
     }
 
 void Drunk_Student::update(float dt)
