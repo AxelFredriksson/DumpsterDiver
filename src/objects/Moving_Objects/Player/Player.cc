@@ -62,14 +62,16 @@ void Player::read_input(float dt)
     {
         direction.y = 1.f;
         direction.x = 0.f;
-        climbing = false;
+        sprite.setRotation(112.5f * sprite.getScale().x);
+        //climbing = false;
     }
+    else {sprite.setRotation(0.f);}
 
     if(climbing)
     {
         uses_gravity = false;
-        sprite.setScale(0.8f, 0.8f);
-        sprite.setRotation(-90.f);
+        //sprite.setScale(0.8f, 0.8f);
+        sprite.setRotation(-112.5f * sprite.getScale().x);
         climb_release_time -= dt;
         
         if(w)
@@ -83,25 +85,28 @@ void Player::read_input(float dt)
         if(climb_release_time < 0)
         {
             climbing = false;
+            sprite.setRotation(0.f);
         }
         
     }
     else
     {
         uses_gravity = true;
-        sprite.setRotation(0.f);
+        
     }
     // Gräv logik
 
     if(dig_cooldown_time > 0.f)
     {
         dig_cooldown_time -= dt;
+        sprite.setRotation(sprite.getRotation() + 2.f);
     }
 
     if(g && dig_cooldown_time <= 0.f)
     {
         diging = true;
         dig_cooldown_time = dig_time;
+        sprite.setRotation(sprite.getRotation() - 2.f);
     }
 
 
