@@ -6,7 +6,6 @@
 Shop_state::Shop_state(Shop& s, Player& p, State& b)
     : Menu_state{"Shop_state"}, shop{s}, player{p}, background{b}, prices{}
 {
-
     add_row("Sell", 0, [this]() { shop.sell(player); return nullptr; });
 
     std::vector<Shop::Item> const& items{shop.get_items()};
@@ -15,8 +14,6 @@ Shop_state::Shop_state(Shop& s, Player& p, State& b)
         Shop::Item const& item{items.at(i)}; 
         add_row(item.label, item.price, [this, i](){ shop.buy(i, player); return nullptr; });
     }
-
-    add_row("Exit", 0, [this](){ finished = true; return nullptr; });
 }
 
 void Shop_state::handle(sf::Event const& event)
