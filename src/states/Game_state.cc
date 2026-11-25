@@ -1,7 +1,7 @@
 #include "Game_state.h"
 #include "Menu_states/Pause_state.h"
 #include "Menu_states/Game_over_state.h"
-#include "../UI/Overlay.h"
+#include "../UI/Game_overlay.h"
 #include "../core/State.h"
 #include "../world/World.h"
 #include "../data/Game_Stats.h"
@@ -11,7 +11,7 @@
 #include <cmath>
 
 Game_state::Game_state(std::string const& file_path, int seed)
-    : State{"Game_state"}, world{get_file(file_path, seed), game_stats()}, overlay{},
+    : State{"Game_state"}, world{get_file(file_path, seed), game_stats()}, game_overlay{},
       time_left{game_stats().game.round_time}, score{0}, pause_requested{false}, interact_requested{false},
       game_over{false}, finished{false}
 {}
@@ -40,7 +40,7 @@ void Game_state::update(float dt)
 void Game_state::draw(sf::RenderWindow& window)
 {
     world.draw(window);
-    overlay.draw(window, world.get_player(), world.get_player().get_money(), time_left);
+    game_overlay.draw(window, world.get_player(), world.get_player().get_money(), time_left);
 }
 
 State* Game_state::get_next_state()
