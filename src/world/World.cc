@@ -282,7 +282,8 @@ void World::add_cockroach(int row, int col)
                             Cockroach_Stats{}}};
                             
     objects.push_back(cockroach);
-    enemies.push_back(cockroach);:
+    enemies.push_back(cockroach);
+}
 
 void World::add_drunk_student(int row, int col)
 {

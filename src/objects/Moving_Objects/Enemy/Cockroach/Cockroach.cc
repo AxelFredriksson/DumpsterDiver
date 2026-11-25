@@ -18,5 +18,5 @@ void Cockroach::update(float dt)
     }
 
     velocity.x = direction.x * cockroach_velocity;
-    sprite.setScale{direction.x, 1.f};
+    sprite.setScale({direction.x, 1.f});
 }
