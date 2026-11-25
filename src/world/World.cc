@@ -135,18 +135,6 @@ static sf::Texture load_texture(std::string const& filename)
     return texture;
 }
 
-static Player_Stats read_player_stats()
-{
-    // tillfälligt innan riktig inläsning från fil
-    Player_Stats stats{};
-    stats.gravity = 100.f;    
-    stats.uses_gravity = true;     
-    stats.walk_speed = 150.f;
-    stats.climb_speed = 75.f;
-    stats.lives = 3;
-    return stats;
-}
-
 
 World::World(std::string const &file_name, Game_Stats const& stats)
     : camera{sf::FloatRect{0.f, -sky_height, view_width, view_height}},
@@ -278,8 +266,7 @@ void World::add_buildings()
 void World::add_cockroach(int row, int col)
 {
     sf::Vector2f position{tile_map.position_of(row, col) + sf::Vector2f{8.f, 8.f}};
-    Cockroach* cockroach{new Cockroach{cockroach_texture, position,
-                            Cockroach_Stats{}}};
+    Cockroach* cockroach{new Cockroach{cockroach_texture, position, stats.cockroach}};
                             
     objects.push_back(cockroach);
     enemies.push_back(cockroach);
@@ -289,7 +276,7 @@ void World::add_drunk_student(int row, int col)
 {
     sf::Vector2f position{tile_map.position_of(row, col) + sf::Vector2f{8.f, 8.f}};
     Drunk_Student* drunk_student{new Drunk_Student{drunk_student_texture, position,
-                        Drunk_Student_Stats{}, *this, bottle_texture}};
+                        stats.drunk_student, *this, bottle_texture}};
 
     objects.push_back(drunk_student);
     enemies.push_back(drunk_student);

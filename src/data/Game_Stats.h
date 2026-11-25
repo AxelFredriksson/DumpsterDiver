@@ -3,7 +3,8 @@
 
 #include <string>
 #include "../objects/Moving_Objects/Player/Player.h"
-#include "../objects/Moving_Objects/Enemy/Enemy.h"
+#include "../objects/Moving_Objects/Enemy/Cockroach/Cockroach.h"
+#include "../objects/Moving_Objects/Enemy/Drunk_Student/Drunk_Student.h"
 
 struct Game_Settings
 {
@@ -14,8 +15,8 @@ struct Game_Stats
 {
     Game_Settings game{};
     Player_Stats player{};
-    Enemy_Stats cockroach{};
-    Enemy_Stats drunk_student{};
+    Cockroach_Stats cockroach{};
+    Drunk_Student_Stats drunk_student{};
 };
 
 Game_Stats read_game_stats(std::string const& file_name);

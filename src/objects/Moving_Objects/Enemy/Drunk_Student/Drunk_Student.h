@@ -31,6 +31,8 @@ class Drunk_Student : public Enemy
     float throw_chance;
     float lifetime;
 
+    Bottle_Stats bottle_stats;
+
     World& world;
     sf::Texture const& bottle_texture;
 

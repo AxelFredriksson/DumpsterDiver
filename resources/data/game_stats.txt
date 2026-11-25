@@ -2,8 +2,8 @@
 
 game           round_time    300
 
-player         gravity       120
 player         uses_gravity  1
+player         gravity       120
 player         walk_speed    80
 player         climb_speed   65
 player         jump_speed    70
@@ -11,3 +11,22 @@ player         lives         3
 player         buff_time     15
 player         start_pos     100 -8
 player         backpack_capacity    10
+
+cockroach      uses_gravity  1
+cockroach      gravity       120
+cockroach      speed         10
+cockroach      damage        1
+cockroach      health        2
+
+drunk_student  uses_gravity  1
+drunk_student  gravity       120
+drunk_student  speed         40
+drunk_student  throw_chance  0.5
+drunk_student  lifetime      15
+drunk_student  damage        1
+drunk_student  health        2
+
+bottle         uses_gravity  1
+bottle         gravity       120
+bottle         damage        1
+bottle         lifetime      3
