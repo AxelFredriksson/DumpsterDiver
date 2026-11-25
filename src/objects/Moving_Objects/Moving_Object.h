@@ -19,6 +19,13 @@ public:
     Moving_Stats const& stats);
     
   void move(float dt);
+  void move_x(float dt);
+  void move_y(float dt);
+  void shift(sf::Vector2f offset);
+  void stop_x();
+  void stop_y();
+  sf::Vector2f get_velocity() const;
+  
 
 protected:
   sf::Vector2f velocity;

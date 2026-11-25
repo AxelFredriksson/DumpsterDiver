@@ -56,7 +56,7 @@ void Overlay::draw_stats(sf::RenderWindow& window, int score, float time) const
 
 void Overlay::draw_backpack(sf::RenderWindow& window, Backpack const& backpack) const
 {
-    std::string backpack_string{"0/" + std::to_string(backpack.get_capacity())};
+    std::string backpack_string{std::to_string(backpack.get_count()) + "/" + std::to_string(backpack.get_capacity())};
     sf::Text text{backpack_string, font, 32};
     text.setPosition(16.f, 16.f + 32.f + 16.f);
     window.draw(text);
