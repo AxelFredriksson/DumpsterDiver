@@ -127,21 +127,17 @@ void Menu_state::draw_dim(sf::RenderWindow& window) const
     window.draw(dim);
 }
 
-void Menu_state::draw_panel(sf::RenderWindow& window, sf::FloatRect area, sf::Color fill_color, sf::Color border_color) const
+void Menu_state::draw_panel(sf::RenderWindow& window, sf::FloatRect area, sf::Color fill_color, sf::Color border_color, float border_size) const
 {
-    float const border_size(4.f);
-
     sf::Vector2f size{window.getSize()};
     window.setView(sf::View{sf::FloatRect{0.f, 0.f, size.x, size.y}});
-    sf::RectangleShape border{{area.width + 2*border_size, area.height + 2*border_size}};
-    border.setPosition(area.left - border_size, area.top - border_size);
-    border.setFillColor(border_color);
-    sf::RectangleShape fill{{area.width, area.height}};
-    fill.setPosition(area.left, area.top);
-    fill.setFillColor(fill_color);
 
-    window.draw(border);
-    window.draw(fill);
+    sf::RectangleShape rect{{area.width, area.height}};
+    rect.setPosition(area.left, area.top);
+    rect.setFillColor(fill_color);
+    rect.setOutlineThickness(border_size);
+    rect.setOutlineColor(border_color);
+    window.draw(rect);
 }
 
 sf::FloatRect Menu_state::draw_frame(sf::RenderWindow& window, State& background, std::string const& title, int money, sf::Color fill, sf::Color accent)
@@ -159,9 +155,9 @@ sf::FloatRect Menu_state::draw_frame(sf::RenderWindow& window, State& background
         (win_size.y - panel_size.y) / 2,
         panel_size.x, panel_size.y,
     };
-    draw_panel(window, panel, fill, accent); // rita shop-rutan
+    draw_panel(window, panel, fill, accent, 4.f); // rita shop-rutan
 
-    // "SHOP"
+    // Titel
     sf::Text shop_text{make_text(title, 32, accent)};    
     shop_text.setPosition(panel.left + margin, panel.top + margin);
     window.draw(shop_text);
@@ -188,10 +184,20 @@ sf::FloatRect Menu_state::draw_frame(sf::RenderWindow& window, State& background
     };
 }
 
-    
 sf::Text Menu_state::make_text(std::string const& str, unsigned int size, sf::Color color) const
 {
     sf::Text text{str, font, size};
     text.setFillColor(color);
     return text;
+}
+
+void Menu_state::draw_text(sf::RenderWindow& window, std::string const& str, unsigned int size, 
+                           sf::Color color, sf::Vector2f pos, sf::Vector2f origin_offset) const
+{
+    sf::Text text{make_text(str, size, color)};
+    sf::FloatRect bounds{text.getLocalBounds()};
+    text.setOrigin(bounds.left + origin_offset.x * bounds.width,
+                   bounds.top + origin_offset.y * bounds.height);
+    text.setPosition(pos.x, pos.y);
+    window.draw(text);
 }

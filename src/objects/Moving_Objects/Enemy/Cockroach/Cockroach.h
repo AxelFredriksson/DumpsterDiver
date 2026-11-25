@@ -5,7 +5,7 @@
 
 struct Cockroach_Stats : Enemy_Stats
 {
-    float cockroach_velocity{100.f};
+    float cockroach_velocity{40.f};
 };
 
 class Cockroach : public Enemy
