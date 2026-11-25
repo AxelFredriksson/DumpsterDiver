@@ -83,7 +83,7 @@ TEST_CASE("add_life")
 
 TEST_CASE("Backpack: ny ryggsäck är tom med plats för 10")
 {
-    Backpack backpack{};
+    Backpack backpack{10};
     CHECK(backpack.get_count() == 0);
     CHECK(backpack.get_capacity() == 10);
     CHECK_FALSE(backpack.is_full());
@@ -91,7 +91,7 @@ TEST_CASE("Backpack: ny ryggsäck är tom med plats för 10")
 
 TEST_CASE("Backpack: add_item och full ryggsäck")
 {
-    Backpack backpack{};
+    Backpack backpack{10};
     for (int i{0}; i < 10; ++i)
     {
         CHECK(backpack.add_item(10));
@@ -103,7 +103,7 @@ TEST_CASE("Backpack: add_item och full ryggsäck")
 
 TEST_CASE("Backpack: remove_all returnerar totalt värde och tömmer")
 {
-    Backpack backpack{};
+    Backpack backpack{10};
     backpack.add_item(5);
     backpack.add_item(20);
     CHECK(backpack.remove_all() == 25);
@@ -113,7 +113,7 @@ TEST_CASE("Backpack: remove_all returnerar totalt värde och tömmer")
 
 TEST_CASE("Backpack: upgrade ger fler platser")
 {
-    Backpack backpack{};
+    Backpack backpack{10};
     backpack.upgrade(2);
     CHECK(backpack.get_capacity() == 12);
     backpack.upgrade(-3);

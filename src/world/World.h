@@ -12,6 +12,15 @@
 
 class Game_Object;
 
+struct Tile_Range
+{
+    int first_row;
+    int last_row;
+    int first_col;
+    int last_col;
+};
+
+
 class World
 {
 public:
@@ -59,6 +68,16 @@ private:
     void read_row(std::string const &line, int row);
     void read_tile(char tile, int row, int col);
     void add_buildings();
+
+    void move_and_collide(Moving_Object& object, float dt);
+    Tile_Range tiles_covered(sf::FloatRect const& bounds) const;
+    void resolve_y(Moving_Object& object);
+    void resolve_x(Moving_Object& object);
+    float epsilon{0.01};
+
+    //Dig grejer
+    void dig_at_player();
+    void remove_block(int row, int col);
 };
 
 #endif

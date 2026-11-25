@@ -98,12 +98,100 @@ void Menu_state::add(std::string const& text, Action action)
 void Menu_state::draw_over(sf::RenderWindow& window, State& background)
 {
     background.draw(window);
+    draw_dim(window);
+    Menu_state::draw(window);
+}
 
-    window.setView(window.getDefaultView());
+unsigned int Menu_state::selected_index() const
+{
+    return selected;
+}
+
+unsigned int Menu_state::num_entries() const
+{
+    return entries.size();
+}
+
+std::string Menu_state::entry_string(int i) const
+{
+    return entries.at(i).text.getString();
+}
+
+void Menu_state::draw_dim(sf::RenderWindow& window) const
+{
+    sf::Vector2f size{window.getSize()};
+    window.setView(sf::View{sf::FloatRect{0.f, 0.f, size.x, size.y}});
     sf::Vector2u window_size{window.getSize()};
     sf::RectangleShape dim{{static_cast<float>(window_size.x), static_cast<float>(window_size.y)}};
     dim.setFillColor(sf::Color{0, 0, 0, 180});
     window.draw(dim);
+}
 
-    Menu_state::draw(window);
+void Menu_state::draw_panel(sf::RenderWindow& window, sf::FloatRect area, sf::Color fill_color, sf::Color border_color) const
+{
+    float const border_size(4.f);
+
+    sf::Vector2f size{window.getSize()};
+    window.setView(sf::View{sf::FloatRect{0.f, 0.f, size.x, size.y}});
+    sf::RectangleShape border{{area.width + 2*border_size, area.height + 2*border_size}};
+    border.setPosition(area.left - border_size, area.top - border_size);
+    border.setFillColor(border_color);
+    sf::RectangleShape fill{{area.width, area.height}};
+    fill.setPosition(area.left, area.top);
+    fill.setFillColor(fill_color);
+
+    window.draw(border);
+    window.draw(fill);
+}
+
+sf::FloatRect Menu_state::draw_frame(sf::RenderWindow& window, State& background, std::string const& title, int money, sf::Color fill, sf::Color accent)
+{
+    background.draw(window); // rita spelet
+    draw_dim(window); // rita dimmad bakgrund
+
+    sf::Vector2f size{window.getSize()};
+    window.setView(sf::View{sf::FloatRect{0.f, 0.f, size.x, size.y}});
+    sf::Vector2f win_size{window.getSize()};
+    sf::Vector2f panel_size{win_size.x*0.7f, win_size.y*0.7f};
+
+    sf::FloatRect panel{
+        (win_size.x - panel_size.x) / 2,
+        (win_size.y - panel_size.y) / 2,
+        panel_size.x, panel_size.y,
+    };
+    draw_panel(window, panel, fill, accent); // rita shop-rutan
+
+    // "SHOP"
+    sf::Text shop_text{make_text(title, 32, accent)};    
+    shop_text.setPosition(panel.left + margin, panel.top + margin);
+    window.draw(shop_text);
+
+    // Pengar
+    sf::Text balance_text{make_text(std::to_string(money), 32, accent)};
+    sf::FloatRect t_size{balance_text.getLocalBounds()};    
+    balance_text.setPosition(panel.left + panel.width - t_size.width - t_size.left - margin, panel.top + margin);
+    window.draw(balance_text);
+
+    // avdelare
+    sf::RectangleShape div{{panel.width - 2*margin, 4.f}};
+    sf::FloatRect title_box{shop_text.getGlobalBounds()};
+    div.setFillColor(accent);
+    div.setPosition(panel.left + margin, title_box.top + title_box.height + margin);
+    window.draw(div);
+
+    float const content_top{title_box.top + title_box.height + margin + 4.f + margin};
+    return sf::FloatRect{
+        panel.left + margin,
+        content_top,
+        panel.width - 2*margin,
+        panel.top + panel.height - margin - content_top
+    };
+}
+
+    
+sf::Text Menu_state::make_text(std::string const& str, unsigned int size, sf::Color color) const
+{
+    sf::Text text{str, font, size};
+    text.setFillColor(color);
+    return text;
 }

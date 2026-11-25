@@ -1,6 +1,6 @@
 CXX	= g++
 CCFLAGS = -std=c++17 -Wall -Wextra -Weffc++ -Woverloaded-virtual -Wold-style-cast -MMD -MP -I.
-LDFLAGS = -lsfml-window -lsfml-graphics -lsfml-system
+LDFLAGS = -lsfml-window -lsfml-graphics -lsfml-audio -lsfml-system
 
 UNAME := $(shell uname)
 ifeq ($(UNAME), Darwin)

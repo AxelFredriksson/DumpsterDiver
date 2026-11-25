@@ -18,8 +18,8 @@ public:
     void draw(sf::RenderWindow& window) override;
     State* get_next_state() override;
     bool is_finished() const override;
+    bool update_in_background(float dt) override;
 
-    bool is_time_up() const;
     void quit();
 
 private:

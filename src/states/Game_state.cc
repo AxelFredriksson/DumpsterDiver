@@ -33,20 +33,14 @@ void Game_state::handle(sf::Event const& event)
 
 void Game_state::update(float dt)
 {
-    time_left -= dt;
-
-    if (time_left <= 0)
-    {
-        time_left = 0;
-        game_over = true;
-    }
+    update_in_background(dt);
     world.update(dt);
 }
 
 void Game_state::draw(sf::RenderWindow& window)
 {
     world.draw(window);
-    overlay.draw(window, world.get_player(), score, time_left);
+    overlay.draw(window, world.get_player(), world.get_player().get_money(), time_left);
 }
 
 State* Game_state::get_next_state()
@@ -74,6 +68,19 @@ State* Game_state::get_next_state()
 bool Game_state::is_finished() const
 {
     return finished;
+}
+
+bool Game_state::update_in_background(float dt) 
+{
+    time_left -= dt;
+
+    if (time_left <= 0)
+    {
+        time_left = 0;
+        game_over = true;
+        return false;
+    }
+    return true;
 }
 
 void Game_state::quit()

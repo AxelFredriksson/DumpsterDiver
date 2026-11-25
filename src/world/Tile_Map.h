@@ -36,6 +36,8 @@ class Tile_Map
     void set_block(int row, int col, Block* block);
     bool is_solid(int row, int col) const;
     void draw(sf::RenderWindow& window) const;
+
+    Block* block_at(int row, int col) const;
     
 
 

@@ -8,6 +8,7 @@
 #include "../objects/Static_objects/Building/Shop/shop.h"
 #include "../objects/Static_objects/Building/Casino/casino.h"
 
+
 void World::load_from_file(std::string const &file_name)
 {
     std::ifstream input{file_name};
@@ -140,11 +141,12 @@ static Player_Stats read_player_stats()
     return stats;
 }
 
+
 World::World(std::string const &file_name, Game_Stats const& stats)
     : camera{sf::FloatRect{0.f, -sky_height, view_width, view_height}},
         stats{stats}, 
         player_texture{load_texture("resources/textures/player/mus.png")},
-        player{player_texture, {100.f, 100.f}, stats.player}
+        player{player_texture, stats.player.start_pos, stats.player}
 {
     carton_texture = load_texture("resources/textures/tiles/carton.png");
     plastic_texture = load_texture("resources/textures/tiles/plastic.png");
@@ -186,7 +188,17 @@ void World::update(float dt)
 
     //Player
     player.update(dt);
-    camera.setCenter(camera.getCenter().x, player.get_position().y);
+    move_and_collide(player, dt);
+    if(player.dig_request()) {dig_at_player();}
+    if(player.get_position().y <= 0.f)
+    {
+        camera.setCenter(camera.getCenter().x, 0.f);
+    }
+    else
+    {
+        camera.setCenter(camera.getCenter().x, player.get_position().y);
+    }
+    
     
 }
 
@@ -247,4 +259,133 @@ void World::add_buildings()
     objects.push_back(casino);
     buildings.push_back(shop);
     buildings.push_back(casino);
+}
+
+void World::move_and_collide(Moving_Object& object, float dt)
+{
+    object.move_x(dt);
+    resolve_x(object);
+    object.move_y(dt);
+    resolve_y(object);
+    
+
+}
+
+Tile_Range World::tiles_covered(sf::FloatRect const& bounds) const
+{
+    float left{bounds.left};
+    float right{left + bounds.width};
+    float top{bounds.top};
+    float bottom{top + bounds.height};
+    sf::Vector2i first{tile_map.tile_at(sf::Vector2f{left, top})};
+    sf::Vector2i last{tile_map.tile_at(sf::Vector2f{right - epsilon, bottom - epsilon})};
+    Tile_Range range{};
+    range.first_row = first.y;
+    range.first_col = first.x;
+    range.last_row = last.y;
+    range.last_col = last.x;
+    return range;
+}
+
+void World::resolve_y(Moving_Object& object)
+{
+    sf::FloatRect bounds{object.get_bounds()};
+    Tile_Range range{tiles_covered(bounds)};
+    float velocity_y{object.get_velocity().y};
+    if(velocity_y > 0)
+    {
+        for(int col{range.first_col}; col <= range.last_col; ++col)
+        {
+            if(tile_map.is_solid(range.last_row, col))
+            {
+                float tile_top{tile_map.position_of(range.last_row, col).y};
+                float depth{(bounds.top + bounds.height) - tile_top};
+                object.shift(sf::Vector2f(0.f, -depth));
+                object.stop_y();
+                return;
+            }
+        }
+    }
+
+    else if(velocity_y < 0)
+    {
+        for(int col{range.first_col}; col <= range.last_col; ++col)
+        {
+            if(tile_map.is_solid(range.first_row, col))
+            {
+                float tile_bottom{tile_map.position_of(range.first_row, col).y + Tile_Map::tile_size};
+                float depth{(tile_bottom) - bounds.top};
+                object.shift(sf::Vector2f(0.f, depth));
+                object.stop_y();
+                return;
+            }
+        }
+    }
+}
+
+
+void World::resolve_x(Moving_Object& object)
+{
+    sf::FloatRect bounds{object.get_bounds()};
+    Tile_Range range{tiles_covered(bounds)};
+    float velocity_x{object.get_velocity().x};
+    if(velocity_x > 0)
+    {
+        for(int row{range.first_row}; row <= range.last_row; ++row)
+        {
+            if(tile_map.is_solid(row, range.last_col))
+            {
+                float tile_left{tile_map.position_of(row, range.last_col).x};
+                float depth{(bounds.left + bounds.width) - tile_left};
+                object.shift(sf::Vector2f(-depth, 0.f));
+                object.stop_x();
+                return;
+            }
+        }
+    }
+
+    else if(velocity_x < 0)
+    {
+        for(int row{range.first_row}; row <= range.last_row; ++row)
+        {
+            if(tile_map.is_solid(row, range.first_col))
+            {
+                float tile_right{tile_map.position_of(row, range.first_col).x + Tile_Map::tile_size};
+                float depth{(tile_right) - bounds.left};
+                object.shift(sf::Vector2f(depth, 0.f));
+                object.stop_x();
+                return;
+            }
+        }
+    }
+}
+
+//Dig grejer
+
+void World::dig_at_player()
+{
+    sf::FloatRect const bounds{player.get_bounds()};
+    sf::Vector2f const center{bounds.left + bounds.width / 2.f,
+                              bounds.top + bounds.height / 2.f};
+    sf::Vector2f const direction{player.get_direction()};
+    sf::Vector2f const target{center.x + direction.x * (bounds.width / 2.f + 1.f),
+                              center.y + direction.y * (bounds.height / 2.f + 1.f)};
+    sf::Vector2i const tile{tile_map.tile_at(target)};
+
+    Block* block{tile_map.block_at(tile.y, tile.x)};
+
+    if(block == nullptr) {return;}
+
+    block->hit(player.get_dig_damage());
+    if(block->is_broken()) {remove_block(tile.y, tile.x);}
+
+}
+
+void World::remove_block(int row, int col)
+{
+    Block* block{tile_map.block_at(row, col)};
+    if (block == nullptr) {return;}
+    tile_map.set_block(row, col, nullptr);
+    objects.erase(std::remove(objects.begin(), objects.end(), block), objects.end());
+    delete block;
 }

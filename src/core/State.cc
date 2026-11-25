@@ -11,6 +11,11 @@ std::string State::get_name() const
     return name;
 }
 
+bool State::update_in_background(float dt)
+{
+    return true;
+}
+
 std::ostream& operator<<(std::ostream& os, State const& s)
 {
     return os << s.get_name();

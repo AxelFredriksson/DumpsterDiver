@@ -10,8 +10,11 @@ struct Player_Stats : Moving_Stats
 {
     float walk_speed{150.f};
     float climb_speed{75.f};
+    float jump_speed{60.f};
     int lives{3};
     float buff_time{0.f};
+    sf::Vector2f start_pos{100.f,100.f};
+    int backpack_capacity{10};
 };
 
 class Player : public Moving_Object
@@ -23,7 +26,7 @@ public:
     void take_damage(int damage);
     void add_life();
     int get_lives() const;
-    sf::Vector2f get_position();
+    sf::Vector2f get_position() const;
 
     Backpack const& get_backpack() const;
     Toolbar const& get_toolbar() const;
@@ -33,12 +36,18 @@ public:
     bool spend(int amount);
     bool pick_up(int value);
     int sell_backpack();
+    void upgrade_backpack(int extra_slots);
+
+    bool dig_request();
+    sf::Vector2f get_direction() const;
+    int get_dig_damage() const;
 
 private:
     void read_input(float dt);
 
     float walk_speed;
     float climb_speed;
+    float jump_speed;
     int lives;
     float buff_time;
     int money;
@@ -46,6 +55,11 @@ private:
     bool climbing{false};
     float climb_release_time{0.f};
     float climb_time{0.5f};
+
+    bool diging{false};
+    float dig_cooldown_time{0.f};
+    float dig_time{0.5f};
+    int dig_damage{1};
 
     Backpack backpack;
     Toolbar toolbar;

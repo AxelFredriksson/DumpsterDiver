@@ -4,6 +4,7 @@
 #include "Menu_state.h"
 #include "../core/State.h"
 #include <SFML/Graphics.hpp>
+#include <vector>
 
 class Shop;
 class Player;
@@ -20,6 +21,9 @@ private:
     Shop& shop;
     Player& player;
     State& background;
+
+    std::vector<int> prices;
+    void add_row(std::string const& label, int price, Action action);
 };
 
 #endif

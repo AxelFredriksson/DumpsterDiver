@@ -7,7 +7,7 @@
 class Backpack
 {
 public:
-    Backpack();
+    explicit Backpack(int capacity);
 
     int get_capacity() const;
     bool add_item(int value);

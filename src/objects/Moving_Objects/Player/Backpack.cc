@@ -1,7 +1,7 @@
 #include "Backpack.h"
 
-Backpack::Backpack() 
-    : capacity{10}, items{}
+Backpack::Backpack(int capacity) 
+    : capacity{capacity}, items{}
 {}
 
 int Backpack::get_capacity() const
