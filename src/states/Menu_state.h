@@ -34,10 +34,15 @@ protected:
     void draw_panel(sf::RenderWindow& window, sf::FloatRect area, sf::Color fill, sf::Color border, float border_size) const;
     sf::FloatRect draw_frame(sf::RenderWindow& window, State& background, std::string const& title, int money, sf::Color fill, sf::Color accent);
     sf::Text make_text(std::string const& str, unsigned int size, sf::Color color) const;
-    float const margin{20.f};
+    void draw_text(sf::RenderWindow& window, std::string const& str, unsigned int size,
+                   sf::Color color, sf::Vector2f pos, sf::Vector2f origin_offset = {0.f, 0.f}) const;
+    float const margin{24.f};
 
     bool finished;
     sf::Font font;
+    sf::Color const gold{239, 191, 4};
+    sf::Color const grey{125, 125, 125};
+    sf::Color const shade{0, 0, 0, 80};
 
 private:
     struct Entry

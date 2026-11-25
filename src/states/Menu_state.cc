@@ -184,10 +184,20 @@ sf::FloatRect Menu_state::draw_frame(sf::RenderWindow& window, State& background
     };
 }
 
-    
 sf::Text Menu_state::make_text(std::string const& str, unsigned int size, sf::Color color) const
 {
     sf::Text text{str, font, size};
     text.setFillColor(color);
     return text;
+}
+
+void Menu_state::draw_text(sf::RenderWindow& window, std::string const& str, unsigned int size, 
+                           sf::Color color, sf::Vector2f pos, sf::Vector2f origin_offset) const
+{
+    sf::Text text{make_text(str, size, color)};
+    sf::FloatRect bounds{text.getLocalBounds()};
+    text.setOrigin(bounds.left + origin_offset.x * bounds.width,
+                   bounds.top + origin_offset.y * bounds.height);
+    text.setPosition(pos.x, pos.y);
+    window.draw(text);
 }
