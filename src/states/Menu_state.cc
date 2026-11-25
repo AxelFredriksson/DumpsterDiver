@@ -121,6 +121,7 @@ void Menu_state::draw_dim(sf::RenderWindow& window) const
 {
     sf::Vector2f size{window.getSize()};
     window.setView(sf::View{sf::FloatRect{0.f, 0.f, size.x, size.y}});
+
     sf::Vector2u window_size{window.getSize()};
     sf::RectangleShape dim{{static_cast<float>(window_size.x), static_cast<float>(window_size.y)}};
     dim.setFillColor(sf::Color{0, 0, 0, 180});
@@ -145,9 +146,8 @@ sf::FloatRect Menu_state::draw_frame(sf::RenderWindow& window, State& background
     background.draw(window); // rita spelet
     draw_dim(window); // rita dimmad bakgrund
 
-    sf::Vector2f size{window.getSize()};
-    window.setView(sf::View{sf::FloatRect{0.f, 0.f, size.x, size.y}});
     sf::Vector2f win_size{window.getSize()};
+    window.setView(sf::View{sf::FloatRect{0.f, 0.f, win_size.x, win_size.y}});
     sf::Vector2f panel_size{win_size.x*0.7f, win_size.y*0.7f};
 
     sf::FloatRect panel{
@@ -156,26 +156,19 @@ sf::FloatRect Menu_state::draw_frame(sf::RenderWindow& window, State& background
         panel_size.x, panel_size.y,
     };
     draw_panel(window, panel, fill, accent, 4.f); // rita shop-rutan
+    unsigned int const text_size{32};
 
-    // Titel
-    sf::Text shop_text{make_text(title, 32, accent)};    
-    shop_text.setPosition(panel.left + margin, panel.top + margin);
-    window.draw(shop_text);
-
-    // Pengar
-    sf::Text balance_text{make_text(std::to_string(money), 32, accent)};
-    sf::FloatRect t_size{balance_text.getLocalBounds()};    
-    balance_text.setPosition(panel.left + panel.width - t_size.width - t_size.left - margin, panel.top + margin);
-    window.draw(balance_text);
+    // titel och pengar
+    draw_text(window, title, text_size, accent, {panel.left + margin, panel.top + margin}, {0.f, 0.f});
+    draw_text(window, std::to_string(money), text_size, accent, {panel.left + panel.width - margin, panel.top + margin}, {1.f, 0.f});
 
     // avdelare
     sf::RectangleShape div{{panel.width - 2*margin, 4.f}};
-    sf::FloatRect title_box{shop_text.getGlobalBounds()};
     div.setFillColor(accent);
-    div.setPosition(panel.left + margin, title_box.top + title_box.height + margin);
+    div.setPosition(panel.left + margin, panel.top + margin + text_size + margin);
     window.draw(div);
 
-    float const content_top{title_box.top + title_box.height + margin + 4.f + margin};
+    float const content_top{panel.top + margin + text_size + margin + 4.f + margin};
     return sf::FloatRect{
         panel.left + margin,
         content_top,
