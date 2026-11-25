@@ -57,9 +57,9 @@ class Tile_Map
     float light_cost(int row, int col) const;
     float brightest_neighbour(int row, int col) const;
 
-    // Kostnaden för ljusinsläpp per block - mindre ger mer ljusinsläpp till blocket. ( 1 - float ) = tot ljusinsläpp 
-    static constexpr float air {0.1}; 
-    static constexpr float block {0.35};
+
+    static constexpr float air_light_cost {0.1f}; 
+    static constexpr float block_light_cost {0.35f};
 
 
 

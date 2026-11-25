@@ -1,6 +1,7 @@
 #include "Tile_Map.h"
 #include <cmath>
 #include <stdexcept>
+#include <algorithm>
 
 Tile_Map::Tile_Map()
     : tiles(grid_width * grid_height), ground_level{0}
@@ -129,4 +130,74 @@ Block* Tile_Map::block_at(int row, int col) const
     }
     return tiles[index(row, col)].block;
     
+}
+
+void Tile_Map::update_light()
+{
+    for (Tile& tile : tiles)
+    {
+        tile.light = 0.f;
+    }
+    bool changed_light {false};
+    do
+    {
+        changed_light = false;
+
+        for (int row{0}; row < grid_height; ++row)
+        {
+            for (int col{0}; col < grid_width; ++col)
+            {
+                float candidate {std::max( brightest_neighbour(row, col) - light_cost(row, col), 0.f)};
+
+                if (tiles[index(row, col)].light < candidate)
+                {
+                    tiles[index(row, col)].light = candidate;
+                    changed_light = true;
+                }
+            }
+        }
+
+    } while (changed_light);
+
+}
+
+float Tile_Map::light_at(int row, int col) const
+{
+    if (row < 0)
+    {
+        return 1.f;
+    }
+
+    else if (!is_inside(row, col))
+    {
+        return 0.f;
+    }
+
+    return tiles[index(row, col)].light;
+}
+
+float Tile_Map::light_cost(int row, int col) const
+{
+    if (is_solid(row, col))
+    {
+        return block_light_cost;
+    }
+
+    return air_light_cost;
+}
+
+float Tile_Map::brightest_neighbour(int row, int col) const
+{
+    float best_light {0.f};
+
+    best_light = std::max(best_light, light_at(row - 1, col));
+    best_light = std::max(best_light, light_at(row + 1, col));
+    best_light = std::max(best_light, light_at(row, col - 1));
+    best_light = std::max(best_light, light_at(row, col + 1));
+
+    return best_light;
+
+
+
+
 }
