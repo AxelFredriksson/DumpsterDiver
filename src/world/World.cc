@@ -308,7 +308,7 @@ Tile_Range World::tiles_covered(sf::FloatRect const& bounds) const
     float right{left + bounds.width};
     float top{bounds.top};
     float bottom{top + bounds.height};
-    sf::Vector2i first{tile_map.tile_at(sf::Vector2f{left, top})};
+    sf::Vector2i first{tile_map.tile_at(sf::Vector2f{left + epsilon, top + epsilon})};
     sf::Vector2i last{tile_map.tile_at(sf::Vector2f{right - epsilon, bottom - epsilon})};
     Tile_Range range{};
     range.first_row = first.y;
