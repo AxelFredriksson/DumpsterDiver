@@ -11,22 +11,12 @@ Cockroach::Cockroach(sf::Texture const& texture, sf::Vector2f position, Cockroac
 
 void Cockroach::update(float dt)
 {
-    /*if(sprite.getPosition().x == 160.f)
+    
+    if (velocity.x == 0)
     {
-        velocity.x = cockroach_velocity;
-        sprite.setScale(0.05f, 0.05f);
-    }
-    if(sprite.getPosition().x <= 20.f)
-    {
-        velocity.x = cockroach_velocity;
-        sprite.setScale(0.05f, 0.05f);
+        direction.x = -direction.x;
     }
 
-    if(sprite.getPosition().x >= 300.f)
-    {
-        velocity.x = -cockroach_velocity;
-        sprite.setScale(-0.05f, 0.05f);
-    }*/
-    
-    move_and_collide(dt);
+    velocity.x = direction.x * cockroach_velocity;
+    sprite.setScale{direction.x, 1.f};
 }
