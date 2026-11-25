@@ -30,6 +30,9 @@ private:
     int pending_payout;
     bool won;
     sf::Texture coin_texture;
+
+    int last_selected;
+    float flash_timer;
 };
 
 #endif
