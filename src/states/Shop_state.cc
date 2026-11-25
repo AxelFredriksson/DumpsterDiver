@@ -33,69 +33,43 @@ void Shop_state::handle(sf::Event const& event)
 
 void Shop_state::draw(sf::RenderWindow& window)
 {
-    background.draw(window); // rita spelet
-    draw_dim(window); // rita dimmad bakgrund
-
     window.setView(window.getDefaultView());
-    sf::Vector2f win_size{window.getSize()};
-    sf::Vector2f panel_size{win_size.x*0.7f, win_size.y*0.7f};
     sf::Color gold{239, 191, 4};
     sf::Color blue{0, 0, 128};
-
-    sf::FloatRect panel{
-        (win_size.x - panel_size.x) / 2,
-        (win_size.y - panel_size.y) / 2,
-        panel_size.x, panel_size.y,
-    };
-    draw_panel(window, panel, blue, gold); // rita shop-rutan
-    
-    float const margin{20.f};
-    // "SHOP"
-    sf::Text shop_text{make_text("SHOP", 32, gold)};    
-    shop_text.setPosition(panel.left + margin, panel.top + margin);
-    window.draw(shop_text);
-
-    // Pengar
-    sf::Text balance_text{make_text(std::to_string(player.get_money()), 32, gold)};
-    sf::FloatRect t_size{balance_text.getLocalBounds()};    
-    balance_text.setPosition(panel.left + panel.width - t_size.width - t_size.left - margin, panel.top + margin);
-    window.draw(balance_text);
-
-    // avdelare
-    sf::RectangleShape div{{panel.width - 2*margin, 4.f}};
-    sf::FloatRect title_box{shop_text.getGlobalBounds()};
-    div.setFillColor(gold);
-    div.setPosition(panel.left + margin, title_box.top + title_box.height + margin);
-    window.draw(div);
+    sf::FloatRect content{draw_frame(window, background, "SHOP", player.get_money(), blue, gold)};
 
     // alternativ
-    float y{div.getPosition().y + margin};
+    float y{content.top};
     float const row_height{56.f};
-    float const text_size{24.f};
+    unsigned int const text_size{24};
+    float const text_offset{(row_height - static_cast<float>(text_size)) / 2.f};
+
     for (unsigned int i{0}; i < num_entries(); i++)
     {
         bool const selected{i == selected_index()};
+        float const text_y{y + text_offset};
+
         if (selected)
         {
-            sf::RectangleShape highlight{{panel.width - 2*margin, row_height}};
-            highlight.setPosition(panel.left + margin, y);
+            sf::RectangleShape highlight{{content.width, row_height}};
+            highlight.setPosition(content.left, y);
             highlight.setFillColor(sf::Color{0, 0, 0, 180});
             window.draw(highlight);
 
             sf::Text arrow{make_text(">", text_size, gold)};
-            arrow.setPosition(panel.left + 2*margin, y + (row_height - text_size) / 2.f);
+            arrow.setPosition(content.left + margin, text_y);
             window.draw(arrow);
         }
 
         sf::Text label{make_text(entry_string(i), text_size, gold)};
-        label.setPosition(panel.left + 3*margin, y + (row_height - text_size) / 2.f);
+        label.setPosition(content.left + 3*margin, text_y);
         window.draw(label);
 
-        if (prices[i])
+        if (prices.at(i) > 0)
         {
             sf::Text price{make_text(std::to_string(prices[i]), text_size, gold)};
             sf::FloatRect price_bounds{price.getLocalBounds()};
-            price.setPosition(panel.left + panel.width - price_bounds.width - price_bounds.left - 2*margin, y + (row_height - text_size) / 2.f);
+            price.setPosition(content.left + content.width - price_bounds.width - price_bounds.left - margin, text_y);
             window.draw(price);
         }
 

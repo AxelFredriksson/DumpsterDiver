@@ -32,7 +32,9 @@ protected:
 
     void draw_dim(sf::RenderWindow& window) const;
     void draw_panel(sf::RenderWindow& window, sf::FloatRect area, sf::Color fill, sf::Color border) const;
+    sf::FloatRect draw_frame(sf::RenderWindow& window, State& background, std::string const& title, int money, sf::Color fill, sf::Color accent);
     sf::Text make_text(std::string const& str, unsigned int size, sf::Color color) const;
+    float const margin{20.f};
 
     bool finished;
     sf::Font font;

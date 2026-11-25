@@ -33,12 +33,7 @@ int Casino::bet(int amount)
 int Casino::play(Player& player, int amount)
 {
     int winnings{0};
-
-    if (player.spend(amount))
-    {
-        winnings = bet(amount);
-        player.add_money(winnings);
-    }
+    if (player.spend(amount)) { winnings = bet(amount); }
 
     return winnings;
 }
