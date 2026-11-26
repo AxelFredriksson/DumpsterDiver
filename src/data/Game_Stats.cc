@@ -82,6 +82,13 @@ static void read_block_stat(std::string const& key, std::istringstream& iss, Blo
     else {throw std::runtime_error{"Okänd egenskap för block: " + key};}
 }
 
+//Inläsning för valuables
+static void read_valuable_stat(std::string const& key, std::istringstream& iss, Valuable_Stats& s)
+{
+    if (key == "value") {iss >> s.value;}
+    else {throw std::runtime_error{"Okänd egenskap för valuable: " + key};}
+}
+
 
 //=============================================================================
 //Huvud funktionen som loopar över rader i game_stats.txt
@@ -113,6 +120,11 @@ Game_Stats read_game_stats(std::string const& file_name)
         else if (type == "carton") {read_block_stat(key, iss, stats.carton);}
         else if (type == "plastic") {read_block_stat(key, iss, stats.plastic);}
         else if (type == "metal") {read_block_stat(key, iss, stats.metal);}
+        else if (type == "cap") {read_valuable_stat(key, iss, stats.cap);}
+        else if (type == "can") {read_valuable_stat(key, iss, stats.can);}
+        else if (type == "coin") {read_valuable_stat(key, iss, stats.coin);}
+        else if (type == "watch") {read_valuable_stat(key, iss, stats.watch);}
+        else if (type == "diamond") {read_valuable_stat(key, iss, stats.diamond);}
         else 
         {
             throw std::runtime_error{"Ökänd typ " + type};

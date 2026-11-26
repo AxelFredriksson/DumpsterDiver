@@ -6,6 +6,7 @@
 #include "../objects/Moving_Objects/Enemy/Cockroach/Cockroach.h"
 #include "../objects/Moving_Objects/Enemy/Drunk_Student/Drunk_Student.h"
 #include "../objects/Static_objects/Block/block.h"
+#include "../objects/Static_objects/Valuable/valuable.h"
 
 struct Game_Settings
 {
@@ -21,6 +22,11 @@ struct Game_Stats
     Block_Stats carton{};
     Block_Stats plastic{};
     Block_Stats metal{};
+    Valuable_Stats cap{};
+    Valuable_Stats can{};
+    Valuable_Stats coin{};
+    Valuable_Stats watch{};
+    Valuable_Stats diamond{};
 };
 
 Game_Stats read_game_stats(std::string const& file_name);
