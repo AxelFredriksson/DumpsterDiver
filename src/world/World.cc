@@ -234,6 +234,7 @@ void World::draw(sf::RenderWindow &window) const
     }
     
     player.draw(window);
+    //draw_darkness(window);
 
     window.setView(prev_view);
 }
@@ -422,4 +423,23 @@ void World::remove_block(int row, int col)
     objects.erase(std::remove(objects.begin(), objects.end(), block), objects.end());
     delete block;
     tile_map.update_light();
+}
+
+void World::draw_darkness(sf::RenderWindow& window) const
+{
+    sf::RectangleShape shade {sf::Vector2f(static_cast<float>(Tile_Map::tile_size), static_cast<float>(Tile_Map::tile_size))};
+
+    for (int row{0}; row < Tile_Map::grid_height; ++row)
+    {
+        for (int col{0}; col < Tile_Map::grid_width; ++col)
+        {
+            float light {tile_map.light_at(row, col)};
+            sf::Uint8 alpha{static_cast<sf::Uint8>((1.f - light) * 255.f)};
+            shade.setPosition(tile_map.position_of(row, col));
+            shade.setFillColor(sf::Color(0,0,0,alpha));
+            window.draw(shade);
+
+        }
+    }
+
 }

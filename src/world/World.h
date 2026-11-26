@@ -84,6 +84,8 @@ private:
     void resolve_x(Moving_Object& object);
     float epsilon{0.01};
 
+    void draw_darkness(sf::RenderWindow& window) const;
+
     //Dig grejer
     void dig_at_player();
     void remove_block(int row, int col);
