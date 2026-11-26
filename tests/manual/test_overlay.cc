@@ -1,4 +1,4 @@
-#include "src/UI/Overlay.h"
+#include "src/UI/Game_overlay.h"
 #include "src/objects/Moving_Objects/Player/Player.h"
 #include <SFML/Graphics.hpp>
 #include <stdexcept>
@@ -21,7 +21,7 @@ int main()
     }
 
     Player player{texture, {0.f, 0.f}, Player_Stats{}};
-    Overlay overlay{};
+    Game_overlay game_overlay{};
 
     int score{0};
     float time_left{300.f};
@@ -54,7 +54,7 @@ int main()
 
         window.clear();
 
-        overlay.draw(window, player, score, time_left);
+        game_overlay.draw(window, player, score, time_left);
         window.display();
     }
 

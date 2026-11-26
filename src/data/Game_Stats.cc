@@ -4,22 +4,26 @@
 #include <sstream>
 #include <stdexcept>
 
+
+//Inläsning av settings
 static void read_game_settings(std::string const& key, std::istringstream& iss, Game_Settings& s)
 {
-    if(key == "round_time")
-    {
-        iss >> s.round_time;
-    }
-    else
-    {
-        throw std::runtime_error("Inläsning av round_time felaktik.");
-    }
+    if(key == "round_time") {iss >> s.round_time;}
+    else {throw std::runtime_error("Inläsning av round_time felaktik.");}
 }
 
+//Inläsning av moving objects nedan gemensamma egenskaper
+static bool read_moving_stat(std::string const& key, std::istringstream& iss, Moving_Stats& s)
+{
+    if (key == "gravity") {iss >> s.gravity; return true;}
+    if (key == "uses_gravity") {iss >> s.uses_gravity; return true;}
+    return false;
+}
+
+//Inläsnig för player
 static void read_player_stat(std::string const& key, std::istringstream& iss, Player_Stats& s)
 {
-    if (key == "gravity") {iss >> s.gravity;}
-    else if (key == "uses_gravity") {iss >> s.uses_gravity;}
+    if (read_moving_stat(key, iss, s)) {return;}
     else if (key == "walk_speed") {iss >> s.walk_speed;}
     else if (key == "climb_speed") {iss >> s.climb_speed;}
     else if (key == "jump_speed") {iss >> s.jump_speed;}
@@ -27,12 +31,60 @@ static void read_player_stat(std::string const& key, std::istringstream& iss, Pl
     else if (key == "buff_time") {iss >> s.buff_time;}
     else if (key == "start_pos") {iss >> s.start_pos.x >> s.start_pos.y;}
     else if (key == "backpack_capacity") {iss >> s.backpack_capacity;}
-    else
-    {
-        throw std::runtime_error{"Okänd egenskap för player: " + key};
-    }
+    else if (key == "climb_time") {iss >> s.climb_time;}
+    else if (key == "dig_time") {iss >> s.dig_time;}
+    else if (key == "dig_damage") {iss >> s.dig_damage;}
+    else {throw std::runtime_error{"Okänd egenskap för player: " + key};}
 }
 
+//Inläsning gemensam för enemies
+static bool read_enemy_stat(std::string const& key, std::istringstream& iss, Enemy_Stats& s)
+{
+    if (read_moving_stat(key, iss, s)) {return true;}
+    if (key == "damage") {iss >> s.enemy_damage; return true;}
+    if (key == "health") {iss >> s.enemy_health; return true;}
+    return false;
+}
+
+//Inläsning för cockroach
+static void read_cockroach_stat(std::string const& key, std::istringstream& iss, Cockroach_Stats& s)
+{
+    if (read_enemy_stat(key, iss, s)) {return;}
+    if (key == "speed") {iss >> s.cockroach_velocity;}
+    else {throw std::runtime_error{"Okänd egenskap för cockroach: " + key};}
+}
+
+//Inläsning för den fulla stundenten
+static void read_drunk_student_stat(std::string const& key, std::istringstream& iss, Drunk_Student_Stats& s)
+{
+    if (read_enemy_stat(key, iss, s)) {return;}
+    if (key == "speed") {iss >> s.drunk_student_velocity;}
+    else if (key == "throw_chance") {iss >> s.throw_chance;}
+    else if (key == "lifetime") {iss >> s.lifetime;}
+    else {throw std::runtime_error{"Okänd egenskap för drunk_student: " + key};}
+}
+
+//Inläsning för flaskan
+static void read_bottle_stat(std::string const& key, std::istringstream& iss, Bottle_Stats& s)
+{
+    if (read_moving_stat(key, iss, s)) {return;}
+    if (key == "damage") {iss >> s.damage;}
+    else if (key == "lifetime") {iss >> s.lifetime;}
+    else {throw std::runtime_error{"Okänd egenskap för bottle: " + key};}
+}
+
+//===============================================================================
+//Inläsning för statiska objekt
+//Inläsning för block
+static void read_block_stat(std::string const& key, std::istringstream& iss, Block_Stats& s)
+{
+    if (key == "health") {iss >> s.health;}
+    else {throw std::runtime_error{"Okänd egenskap för block: " + key};}
+}
+
+
+//=============================================================================
+//Huvud funktionen som loopar över rader i game_stats.txt
 Game_Stats read_game_stats(std::string const& file_name)
 {
     std::ifstream input{file_name};
@@ -55,6 +107,12 @@ Game_Stats read_game_stats(std::string const& file_name)
 
         if(type == "game"){read_game_settings(key, iss, stats.game);}
         else if(type == "player"){read_player_stat(key,iss, stats.player);}
+        else if (type == "cockroach") {read_cockroach_stat(key, iss, stats.cockroach);}
+        else if (type == "drunk_student") {read_drunk_student_stat(key, iss, stats.drunk_student);}
+        else if (type == "bottle") {read_bottle_stat(key, iss, stats.drunk_student.bottle);}
+        else if (type == "carton") {read_block_stat(key, iss, stats.carton);}
+        else if (type == "plastic") {read_block_stat(key, iss, stats.plastic);}
+        else if (type == "metal") {read_block_stat(key, iss, stats.metal);}
         else 
         {
             throw std::runtime_error{"Ökänd typ " + type};

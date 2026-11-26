@@ -9,7 +9,7 @@
 // hur han går fram och tillbaka och släpper flaskor.
 // Kör från projektets rotmapp: make manual_drunk_student && ./manual_drunk_student
 
-static std::string const map_file{"resources/maps/test.txt"};
+static std::string const map_file{"resources/data/maps/map1.txt"};
 
 // Returnerar y-koordinaten för mitten av raden där första 'D' står,
 // eller -1 om banfilen saknar 'D'.

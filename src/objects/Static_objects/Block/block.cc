@@ -1,25 +1,11 @@
 #include "block.h"
 
-Block::Block(sf::Texture const& texture, sf::Vector2f position, Material material)
+Block::Block(sf::Texture const& texture, sf::Vector2f position, Material material, Block_Stats const& stats)
     : Static_Object{texture, position}, material{material},
-    health{health_for(material)}
+    health{stats.health}
 
 {}
 
-
-
-
-
-int Block::health_for(Material material)
-{
-    switch (material)
-    {
-    case Material::Carton: return 1;
-    case Material::Plastic: return 2;
-    case Material::Metal: return 4;
-    }
-    return 1;
-}
 
 void Block::hit(int damage)
 {

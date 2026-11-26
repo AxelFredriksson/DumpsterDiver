@@ -8,8 +8,9 @@ class World; //Framåtdeklaration
 
 struct Drunk_Student_Stats : Enemy_Stats
 {
-    float drunk_student_velocity {100.f};
-    float throw_chance {3};
+    float drunk_student_velocity {40.f};
+    float throw_chance {0.5};
+    float lifetime {15.f};
     Bottle_Stats bottle{};
 };
 
@@ -21,12 +22,16 @@ class Drunk_Student : public Enemy
                     sf::Texture const& bottle_texture);
 
     void update(float dt) override;
+    bool on_map() const;
 
     private:
     void drop_bottle();
 
     float drunk_student_velocity;
     float throw_chance;
+    float lifetime;
+
+    Bottle_Stats bottle_stats;
 
     World& world;
     sf::Texture const& bottle_texture;

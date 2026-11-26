@@ -30,7 +30,7 @@ protected:
     unsigned int num_entries() const;
     std::string entry_string(int i) const;
 
-    void draw_dim(sf::RenderWindow& window) const;
+    void draw_dim(sf::RenderWindow& window, int opacity = 180) const;
     void draw_panel(sf::RenderWindow& window, sf::FloatRect area, sf::Color fill, sf::Color border, float border_size) const;
     sf::FloatRect draw_frame(sf::RenderWindow& window, State& background, std::string const& title, int money, sf::Color fill, sf::Color accent);
     sf::Text make_text(std::string const& str, unsigned int size, sf::Color color) const;
@@ -43,11 +43,15 @@ protected:
     sf::Color const gold{239, 191, 4};
     sf::Color const grey{125, 125, 125};
     sf::Color const shade{0, 0, 0, 80};
+    sf::Color const green{12, 220, 42};
+
+    float const entry_text_size{64.f};
+    float const entry_gap{24.f};
 
 private:
     struct Entry
     {
-        sf::Text text;
+        std::string label;
         Action action;
     };
     std::vector<Entry> entries;
