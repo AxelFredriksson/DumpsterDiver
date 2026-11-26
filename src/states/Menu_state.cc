@@ -117,7 +117,7 @@ void Menu_state::draw_dim(sf::RenderWindow& window, int opacity) const
 
     sf::Vector2u window_size{window.getSize()};
     sf::RectangleShape dim{{static_cast<float>(window_size.x), static_cast<float>(window_size.y)}};
-    dim.setFillColor(sf::Color{0, 0, 0, opacity});
+    dim.setFillColor(sf::Color{0, 0, 0, static_cast<sf::Uint8>(opacity)});
     window.draw(dim);
 }
 
