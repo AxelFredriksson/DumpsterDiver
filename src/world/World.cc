@@ -75,14 +75,24 @@ void World::read_tile(char tile, int row, int col)
         add_drunk_student(row, col);
         break;
     case '1':
+        add_valuable(row, col, Valuable_Type::Cap);
+        break;
     case '2':
-    case '.':
+        add_valuable(row, col, Valuable_Type::Can);
+        break;
     case '3':
+        add_valuable(row, col, Valuable_Type::Coin);
+        break;
     case '4':
+        add_valuable(row, col, Valuable_Type::Watch);
+        break;
     case '5':
+        add_valuable(row, col, Valuable_Type::Diamond);
+        break;
     case 'k':
     case 'b':
     case 'o':
+    case '.':
     case 'F': // Ta ej bord så länge, txt filen med mappen innehåller F och det krashar om ej detta case finns
         break;
 
@@ -149,6 +159,11 @@ World::World(std::string const &file_name, Game_Stats const& stats)
     cockroach_texture = load_texture("resources/textures/enemy/cockroach_2.png");
     drunk_student_texture = load_texture("resources/textures/enemy/drunk_student.png");
     bottle_texture = load_texture("resources/textures/enemy/bottle.png");
+    cap_texture = load_texture("resources/textures/items/cap.png");
+    can_texture = load_texture("resources/textures/items/can.png");
+    coin_texture = load_texture("resources/textures/items/coin.png");
+    watch_texture = load_texture("resources/textures/items/watch.png");
+    diamond_texture = load_texture("resources/textures/items/diamond.png");
     
     load_from_file(file_name);
     tile_map.update_light();
@@ -250,6 +265,41 @@ void World::add_block(int row, int col, Material material)
     Block* block{new Block{*texture, tile_map.position_of(row, col), material, *block_stats}};
     objects.push_back(block);
     tile_map.set_block(row, col, block);
+}
+
+void World::add_valuable(int row, int col, Valuable_Type type)
+{
+    sf::Texture const* texture{&cap_texture};
+    Valuable_Stats const* valuable_stats{&stats.cap};
+
+    if (type == Valuable_Type::Can)
+    {
+        texture = &can_texture;
+        valuable_stats = &stats.can;
+    }
+    else if (type == Valuable_Type::Cap)
+    {
+        texture = &cap_texture;
+        valuable_stats = &stats.cap;
+    }
+    else if (type == Valuable_Type::Coin)
+    {
+        texture = &coin_texture;
+        valuable_stats = &stats.coin;
+    }
+    else if (type == Valuable_Type::Watch)
+    {
+        texture = &watch_texture;
+        valuable_stats = &stats.watch;
+    }
+    else if (type == Valuable_Type::Diamond)
+    {
+        texture = &diamond_texture;
+        valuable_stats = &stats.diamond;
+    }
+
+    Valuable* valuable{new Valuable{*texture, tile_map.position_of(row, col), type, *valuable_stats}};
+    objects.push_back(valuable);
 }
 
 void World::add_buildings()

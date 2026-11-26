@@ -8,6 +8,7 @@
 #include "../objects/Moving_Objects/Player/Player.h"
 #include "../objects/Static_objects/Block/block.h"
 #include "../objects/Static_objects/Building/building.h"
+#include "../objects/Static_objects/Valuable/valuable.h"
 #include "../data/Game_Stats.h"
 
 class Game_Object;
@@ -68,12 +69,19 @@ private:
     sf::Texture carton_texture {};
     sf::Texture plastic_texture {};
     sf::Texture metal_texture {};
+
+    sf::Texture cap_texture{};
+    sf::Texture can_texture{};
+    sf::Texture coin_texture{};
+    sf::Texture watch_texture{};
+    sf::Texture diamond_texture{};
     
     void add_block(int row, int col, Material material);
     void load_from_file(std::string const &file_name);
     void read_row(std::string const &line, int row);
     void read_tile(char tile, int row, int col);
     void add_buildings();
+    void add_valuable(int row, int col, Valuable_Type type);
 
     void add_cockroach(int row, int col);
     void add_drunk_student(int row, int col);
