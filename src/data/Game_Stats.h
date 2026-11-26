@@ -5,6 +5,7 @@
 #include "../objects/Moving_Objects/Player/Player.h"
 #include "../objects/Moving_Objects/Enemy/Cockroach/Cockroach.h"
 #include "../objects/Moving_Objects/Enemy/Drunk_Student/Drunk_Student.h"
+#include "../objects/Static_objects/Block/block.h"
 
 struct Game_Settings
 {
@@ -17,6 +18,9 @@ struct Game_Stats
     Player_Stats player{};
     Cockroach_Stats cockroach{};
     Drunk_Student_Stats drunk_student{};
+    Block_Stats carton{};
+    Block_Stats plastic{};
+    Block_Stats metal{};
 };
 
 Game_Stats read_game_stats(std::string const& file_name);

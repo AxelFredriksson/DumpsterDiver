@@ -9,11 +9,17 @@ enum class Material
     Metal
 };
 
+struct Block_Stats
+{
+    int health{1};
+};
+
 
 class Block : public Static_Object
 {
 public:
-    Block(sf::Texture const& texture, sf::Vector2f position, Material material);
+    Block(sf::Texture const& texture, sf::Vector2f position, 
+            Material material, Block_Stats const& stats);
     
     void hit(int damage);
     bool is_broken() const;
@@ -21,7 +27,6 @@ public:
 
     Material get_material() const;
 protected:
-    static int health_for(Material material);
     Material material;
     int health;
 };

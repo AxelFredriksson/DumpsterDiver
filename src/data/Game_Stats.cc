@@ -73,6 +73,15 @@ static void read_bottle_stat(std::string const& key, std::istringstream& iss, Bo
     else {throw std::runtime_error{"Okänd egenskap för bottle: " + key};}
 }
 
+//===============================================================================
+//Inläsning för statiska objekt
+//Inläsning för block
+static void read_block_stat(std::string const& key, std::istringstream& iss, Block_Stats& s)
+{
+    if (key == "health") {iss >> s.health;}
+    else {throw std::runtime_error{"Okänd egenskap för block: " + key};}
+}
+
 
 //=============================================================================
 //Huvud funktionen som loopar över rader i game_stats.txt
@@ -101,6 +110,9 @@ Game_Stats read_game_stats(std::string const& file_name)
         else if (type == "cockroach") {read_cockroach_stat(key, iss, stats.cockroach);}
         else if (type == "drunk_student") {read_drunk_student_stat(key, iss, stats.drunk_student);}
         else if (type == "bottle") {read_bottle_stat(key, iss, stats.drunk_student.bottle);}
+        else if (type == "carton") {read_block_stat(key, iss, stats.carton);}
+        else if (type == "plastic") {read_block_stat(key, iss, stats.plastic);}
+        else if (type == "metal") {read_block_stat(key, iss, stats.metal);}
         else 
         {
             throw std::runtime_error{"Ökänd typ " + type};

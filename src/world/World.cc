@@ -231,16 +231,20 @@ void World::check_collisions()
 void World::add_block(int row, int col, Material material)
 {
     sf::Texture const* texture{&carton_texture};
+    Block_Stats const* block_stats{&stats.carton};
+
     if (material == Material::Plastic)
     {
         texture = &plastic_texture;
+        block_stats = &stats.plastic;
     }
     else if (material == Material::Metal)
     {
         texture = &metal_texture;
+        block_stats = &stats.metal;
     }
 
-    Block* block{new Block{*texture, tile_map.position_of(row, col), material}};
+    Block* block{new Block{*texture, tile_map.position_of(row, col), material, *block_stats}};
     objects.push_back(block);
     tile_map.set_block(row, col, block);
 }
