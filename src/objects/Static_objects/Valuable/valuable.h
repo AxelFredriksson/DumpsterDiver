@@ -26,11 +26,13 @@ public:
 
     int get_value() const;
     Valuable_Type get_type() const;
+    bool is_picked_up() const;
 
 protected:
 
     Valuable_Type type;
     int value;
+    bool picked_up;
 };
 
 #endif

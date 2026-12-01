@@ -37,3 +37,9 @@ bottle         lifetime      3
 carton         health        1
 plastic        health        2
 metal          health        4
+
+cap            value         1
+can            value         2
+coin           value         5
+watch          value         20
+diamond        value         50

@@ -53,6 +53,7 @@ private:
     std::vector<Game_Object*> new_objects{};
     std::vector<Building*> buildings{}; // äger inte, pekar bara för att kunna hitta enkelt
     std::vector<Enemy*> enemies{}; //pekar bara
+    std::vector<Valuable*> valuables{};
     
     Drunk_Student* drunk_student{nullptr};
     std::mt19937 random_engine{std::random_device{}()};
@@ -106,6 +107,8 @@ private:
     //Dig grejer
     void dig_at_player();
     void remove_block(int row, int col);
+
+    void collect_valuables();
 };
 
 #endif

@@ -209,6 +209,7 @@ void World::update(float dt)
     //Player
     player.update(dt);
     move_and_collide(player, dt);
+    collect_valuables();
     if(player.dig_request()) {dig_at_player();}
     if(player.get_position().y <= 0.f)
     {
@@ -301,6 +302,7 @@ void World::add_valuable(int row, int col, Valuable_Type type)
 
     Valuable* valuable{new Valuable{*texture, tile_map.position_of(row, col), type, *valuable_stats}};
     objects.push_back(valuable);
+    valuables.push_back(valuable);
 }
 
 void World::add_buildings()
@@ -499,6 +501,31 @@ void World::dig_at_player()
     block->hit(player.get_dig_damage());
     if(block->is_broken()) {remove_block(tile.y, tile.x);}
 
+}
+
+void World::collect_valuables()
+{
+    sf::FloatRect const player_bounds{player.get_bounds()};
+    std::vector<Valuable*> picked{};
+
+    for (Valuable* v : valuables)
+    {
+        if(v->get_bounds().intersects(player_bounds))
+        {
+            v->on_collision(player);
+            if(v->is_picked_up())
+            {
+                picked.push_back(v);
+            }
+        }
+    }
+
+    for(Valuable* v : picked)
+    {
+        valuables.erase(std::remove(valuables.begin(), valuables.end(), v), valuables.end());
+        objects.erase(std::remove(objects.begin(), objects.end(), v), objects.end());
+        delete v;
+    }
 }
 
 void World::remove_block(int row, int col)
