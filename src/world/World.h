@@ -11,6 +11,7 @@
 #include "../objects/Static_objects/Building/building.h"
 #include "../objects/Static_objects/Valuable/valuable.h"
 #include "../data/Game_Stats.h"
+#include "../objects/Static_objects/Powerup/powerup.h"
 
 class Game_Object;
 class Enemy;
@@ -54,6 +55,7 @@ private:
     std::vector<Building*> buildings{}; // äger inte, pekar bara för att kunna hitta enkelt
     std::vector<Enemy*> enemies{}; //pekar bara
     std::vector<Valuable*> valuables{};
+    std::vector<Powerup*> powerups{};
     
     Drunk_Student* drunk_student{nullptr};
     std::mt19937 random_engine{std::random_device{}()};
@@ -82,13 +84,18 @@ private:
     sf::Texture coin_texture{};
     sf::Texture watch_texture{};
     sf::Texture diamond_texture{};
-    
+
+    sf::Texture cheese_texture{};
+    sf::Texture beer_texture{};
+    sf::Texture coffee_texture{};
+
     void add_block(int row, int col, Material material);
     void load_from_file(std::string const &file_name);
     void read_row(std::string const &line, int row);
     void read_tile(char tile, int row, int col);
     void add_buildings();
     void add_valuable(int row, int col, Valuable_Type type);
+    void add_powerup(int row, int col, std::string type);
 
     void add_cockroach(int row, int col);
     //void add_drunk_student(int row, int col);

@@ -89,8 +89,14 @@ void World::read_tile(char tile, int row, int col)
         add_valuable(row, col, Valuable_Type::Diamond);
         break;
     case 'k':
+        add_powerup(row, col, "k");
+        break;
     case 'b':
+        add_powerup(row, col, "b");
+        break;
     case 'o':
+        add_powerup(row, col, "o");
+        break;
     case '.':
     case 'F': // Ta ej bord så länge, txt filen med mappen innehåller F och det krashar om ej detta case finns
         break;
@@ -163,6 +169,9 @@ World::World(std::string const &file_name, Game_Stats const& stats)
     coin_texture = load_texture("resources/textures/items/coin.png");
     watch_texture = load_texture("resources/textures/items/watch.png");
     diamond_texture = load_texture("resources/textures/items/diamond.png");
+    coffee_texture = load_texture("resources/textures/items/coffee.png");
+    cheese_texture = load_texture("resources/textures/items/cheese.png");
+    beer_texture = load_texture("resources/textures/items/beer.png");
     
     load_from_file(file_name);
     tile_map.update_light();
@@ -303,6 +312,39 @@ void World::add_valuable(int row, int col, Valuable_Type type)
     Valuable* valuable{new Valuable{*texture, tile_map.position_of(row, col), type, *valuable_stats}};
     objects.push_back(valuable);
     valuables.push_back(valuable);
+}
+
+void World::add_powerup(int row, int col, std::string type)
+{
+    sf::Texture const* texture{&coffee_texture};
+    Powerup_Stats const* powerup_stats{&stats.cheese}; 
+    if (type == "o")
+    {
+        texture = &cheese_texture;
+        powerup_stats = &stats.cheese;
+        Powerup* powerup{new Cheese{*texture, tile_map.position_of(row, col), *powerup_stats}};
+        objects.push_back(powerup);
+        powerups.push_back(powerup);
+        return;
+    }
+    else if (type == "k")
+    {
+        texture = &coffee_texture;
+        powerup_stats = &stats.coffee;
+        Powerup* powerup{new Coffee{*texture, tile_map.position_of(row, col), *powerup_stats}};
+        objects.push_back(powerup);
+        powerups.push_back(powerup);
+        return;
+    }
+    else if (type == "b")
+    {
+        texture = &beer_texture;
+        powerup_stats = &stats.beer;
+        Powerup* powerup{new Beer{*texture, tile_map.position_of(row, col), *powerup_stats}};
+        objects.push_back(powerup);
+        powerups.push_back(powerup);
+        return;
+    }
 }
 
 void World::add_buildings()
