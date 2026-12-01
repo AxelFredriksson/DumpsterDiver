@@ -11,7 +11,7 @@ Player::Player(sf::Texture const& texture, sf::Vector2f position, Player_Stats c
             backpack{stats.backpack_capacity}, toolbar{}
 {
     sprite.setOrigin(8.f, 8.f);
-    sprite.setScale(0.8f, 0.8f);
+    sprite.setScale(1.f, 1.f);
 }
 
 void Player::read_input(float dt)
@@ -32,7 +32,7 @@ void Player::read_input(float dt)
         direction.x = -1.f;
         direction.y = 0.f;
         velocity.x = -walk_speed;
-        sprite.setScale(-0.8f, 0.8f);
+        facing_left = true;
     }
 
     if(d)
@@ -40,7 +40,7 @@ void Player::read_input(float dt)
         direction.x = 1.f;
         direction.y = 0.f;
         velocity.x = walk_speed;
-        sprite.setScale(0.8f, 0.8f);
+        facing_left = false;
     }
 
     if(w && get_position().y >= 0.f)
@@ -62,16 +62,13 @@ void Player::read_input(float dt)
     {
         direction.y = 1.f;
         direction.x = 0.f;
-        sprite.setRotation(112.5f * sprite.getScale().x);
-        //climbing = false;
+        climbing = false;
     }
     else {sprite.setRotation(0.f);}
 
     if(climbing)
     {
         uses_gravity = false;
-        //sprite.setScale(0.8f, 0.8f);
-        sprite.setRotation(-112.5f * sprite.getScale().x);
         climb_release_time -= dt;
         
         if(w)
@@ -85,7 +82,6 @@ void Player::read_input(float dt)
         if(climb_release_time < 0)
         {
             climbing = false;
-            sprite.setRotation(0.f);
         }
         
     }
@@ -99,17 +95,14 @@ void Player::read_input(float dt)
     if(dig_cooldown_time > 0.f)
     {
         dig_cooldown_time -= dt;
-        sprite.setRotation(sprite.getRotation() + 2.f);
     }
 
     if(g && dig_cooldown_time <= 0.f)
     {
         diging = true;
         dig_cooldown_time = dig_time;
-        sprite.setRotation(sprite.getRotation() - 2.f);
+        dig_anim_timer = 4 * frame_duration;
     }
-
-
 
 }
 
@@ -117,11 +110,20 @@ void Player::read_input(float dt)
 void Player::update(float dt)
 {
     read_input(dt);
+    choose_animation();
+    animate(dt);
+    update_sprite();
 }
 
 sf::Vector2f Player::get_position() const
 {
     return sprite.getPosition();
+}
+
+sf::FloatRect Player::get_bounds() const
+{
+    sf::Vector2f const pos{sprite.getPosition()};
+    return sf::FloatRect{pos.x - 5.f, pos.y - 3.f, 10.f, 10.f};
 }
 
 
@@ -220,4 +222,93 @@ sf::Vector2f Player::get_direction() const
 int Player::get_dig_damage() const
 {
     return dig_damage;
+}
+
+
+//==================================
+//Animation av player
+int Player::frame_count(Animation a)
+{
+    if (a == Animation::climb || a == Animation::front)
+    {
+        return 2;
+    }
+    return 4;
+}
+
+void Player::choose_animation()
+{
+    Animation next{Animation::walk};
+
+    if (dig_anim_timer > 0.f)
+    {
+        if (direction.y > 0.f) next = Animation::dig_down;
+        else if (direction.y < 0.f) next = Animation::dig_up;
+        else next = Animation::dig_side;
+    }
+    else if (climbing)
+    {
+        next = Animation::climb;
+    }
+    else if (velocity.x == 0.f && direction.y > 0.f)
+    {
+        next = Animation::front;
+    }
+
+    if (next != animation)          // ny animation: börja om från första rutan
+    {
+        animation = next;
+        frame = 0;
+        frame_timer = 0.f;
+    }
+}
+
+void Player::animate(float dt)
+{
+    if (dig_anim_timer > 0.f)
+    {
+        dig_anim_timer -= dt;
+    }
+
+    bool moving{true};
+    if (animation == Animation::walk)
+    {
+        moving = velocity.x != 0.f;      // står still: ingen gånganimation
+    }
+    else if (animation == Animation::climb)
+    {
+        moving = velocity.y != 0.f;      // hänger still: ingen klätteranimation
+    }
+    else if (animation == Animation::front)
+    {
+        moving = false;
+    }
+
+    if (!moving)
+    {
+        frame = 0;
+        frame_timer = 0.f;
+        return;
+    }
+
+    frame_timer += dt;
+    if (frame_timer >= frame_duration)
+    {
+        frame_timer -= frame_duration;
+        frame = (frame + 1) % frame_count(animation);
+    }
+}
+
+void Player::update_sprite()
+{
+    int const row{static_cast<int>(animation)};
+    sf::IntRect rect{frame * frame_size, row * frame_size, frame_size, frame_size};
+
+    bool const side_view{animation == Animation::walk || animation == Animation::dig_side};
+    if (side_view && facing_left)
+    {
+        rect.left += rect.width;
+        rect.width = -rect.width;
+    }
+    sprite.setTextureRect(rect);
 }

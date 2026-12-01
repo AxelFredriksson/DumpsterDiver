@@ -150,7 +150,7 @@ static sf::Texture load_texture(std::string const& filename)
 World::World(std::string const &file_name, Game_Stats const& stats)
     : camera{sf::FloatRect{0.f, -sky_height, view_width, view_height}},
         stats{stats}, 
-        player_texture{load_texture("resources/textures/player/mus.png")},
+        player_texture{load_texture("resources/textures/player/mus_sheet.png")},
         player{player_texture, stats.player.start_pos, stats.player}
 {
     carton_texture = load_texture("resources/textures/tiles/carton.png");

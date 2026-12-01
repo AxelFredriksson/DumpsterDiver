@@ -45,6 +45,8 @@ public:
     sf::Vector2f get_direction() const;
     int get_dig_damage() const;
 
+    sf::FloatRect get_bounds() const override;
+
 private:
     void read_input(float dt);
 
@@ -66,6 +68,31 @@ private:
 
     Backpack backpack;
     Toolbar toolbar;
+
+    //Animation för player
+    enum class Animation
+    {
+    walk = 0,        // värdet = raden i bilden
+    climb = 2,
+    front = 3,
+    dig_side = 4,
+    dig_down = 5,
+    dig_up = 6
+    };
+
+    static constexpr int frame_size{16};
+    static constexpr float frame_duration{0.12f};   // sekunder per ruta
+
+    Animation animation{Animation::walk};
+    int frame{0};
+    float frame_timer{0.f};
+    float dig_anim_timer{0.f};
+    bool facing_left{false};
+
+    static int frame_count(Animation a);
+    void choose_animation();
+    void animate(float dt);
+    void update_sprite();
 
 };
 
