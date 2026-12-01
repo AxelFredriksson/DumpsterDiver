@@ -15,7 +15,6 @@ Drunk_Student::Drunk_Student(sf::Texture const& texture,
     {
         sprite.setOrigin(8.f, 8.f);
         sprite.setScale(1.f, 1.f);
-        uses_gravity = true;
     }
 
 void Drunk_Student::update(float dt)
