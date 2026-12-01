@@ -89,6 +89,11 @@ static void read_valuable_stat(std::string const& key, std::istringstream& iss, 
     else {throw std::runtime_error{"Okänd egenskap för valuable: " + key};}
 }
 
+static void read_powerup_stat(std::string const& key, std::istringstream& iss, Powerup_Stats& s)
+{
+    if (key == "duration") {iss >> s.duration;}
+    else {throw std::runtime_error{"Okänd egenskap för powerup: " + key};}
+}
 
 //=============================================================================
 //Huvud funktionen som loopar över rader i game_stats.txt
@@ -125,7 +130,10 @@ Game_Stats read_game_stats(std::string const& file_name)
         else if (type == "coin") {read_valuable_stat(key, iss, stats.coin);}
         else if (type == "watch") {read_valuable_stat(key, iss, stats.watch);}
         else if (type == "diamond") {read_valuable_stat(key, iss, stats.diamond);}
-        else 
+        else if (type == "coffee") {read_powerup_stat(key, iss, stats.coffee);}
+        else if (type == "cheese") {read_powerup_stat(key, iss, stats.cheese);}
+        else if (type == "beer") {read_powerup_stat(key, iss, stats.beer);}
+        else
         {
             throw std::runtime_error{"Ökänd typ " + type};
         }
@@ -145,3 +153,4 @@ Game_Stats const& game_stats()
     static Game_Stats const stats{read_game_stats("resources/data/game_stats.txt")};
     return stats;
 }
+

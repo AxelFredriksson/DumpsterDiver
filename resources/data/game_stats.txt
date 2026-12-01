@@ -43,3 +43,7 @@ can            value         2
 coin           value         5
 watch          value         20
 diamond        value         50
+
+cheese         duration      1
+beer           duration      15
+coffee         duration      15

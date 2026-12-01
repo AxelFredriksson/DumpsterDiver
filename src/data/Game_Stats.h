@@ -7,6 +7,7 @@
 #include "../objects/Moving_Objects/Enemy/Drunk_Student/Drunk_Student.h"
 #include "../objects/Static_objects/Block/block.h"
 #include "../objects/Static_objects/Valuable/valuable.h"
+#include "../objects/Static_objects/Powerup/powerup.h"
 
 struct Game_Settings
 {
@@ -27,7 +28,10 @@ struct Game_Stats
     Valuable_Stats coin{};
     Valuable_Stats watch{};
     Valuable_Stats diamond{};
-};
+    Powerup_Stats coffee{};
+    Powerup_Stats beer{};
+    Powerup_Stats cheese{};
+}; 
 
 Game_Stats read_game_stats(std::string const& file_name);
 Game_Stats const& game_stats();
