@@ -71,8 +71,7 @@ void World::read_tile(char tile, int row, int col)
     case 'C':
         add_cockroach(row, col);
         break;
-    case 'D':
-        add_drunk_student(row, col);
+   case 'D':
         break;
     case '1':
         add_valuable(row, col, Valuable_Type::Cap);
@@ -197,6 +196,8 @@ void World::update(float dt)
     {
         move_and_collide(*enemy, dt);
     }
+
+    update_drunk_student(dt);
 
 
     //Dessa rader flyttar objekt från "väntelistan till riktiga listan"
@@ -329,7 +330,7 @@ void World::add_cockroach(int row, int col)
     enemies.push_back(cockroach);
 }
 
-void World::add_drunk_student(int row, int col)
+/*void World::add_drunk_student(int row, int col)
 {
     sf::Vector2f position{tile_map.position_of(row, col) + sf::Vector2f{8.f, 8.f}};
     Drunk_Student* drunk_student{new Drunk_Student{drunk_student_texture, position,
@@ -337,7 +338,48 @@ void World::add_drunk_student(int row, int col)
 
     objects.push_back(drunk_student);
     enemies.push_back(drunk_student);
+}*/
+
+void World::spawn_drunk_student()
+{
+    sf::Vector2 position{tile_map.position_of(0, 0) + sf::Vector2{8.f, -8.f}};
+
+    drunk_student = new Drunk_Student{drunk_student_texture, position,
+                                     Drunk_Student_Stats{}, *this,
+                                     bottle_texture};
+
+    objects.push_back(drunk_student);
+    enemies.push_back(drunk_student);
 }
+
+void World::update_drunk_student(float dt)
+{
+      std::uniform_real_distribution<float> roll{0.f, 1.f};
+
+    if (drunk_student == nullptr)
+    {
+        if (roll(random_engine) < drunk_student_chance * dt)
+        {
+            spawn_drunk_student();
+        }
+    }
+    
+    else if (drunk_student->on_map())
+    {
+        remove_drunk_student();
+    }
+}
+
+void World::remove_drunk_student()
+{
+    objects.erase(std::remove(objects.begin(), objects.end(), drunk_student), objects.end());
+    enemies.erase(std::remove(enemies.begin(), enemies.end(), drunk_student), enemies.end());
+
+    delete drunk_student;
+
+    drunk_student = nullptr;
+}
+
 
 void World::move_and_collide(Moving_Object& object, float dt)
 {

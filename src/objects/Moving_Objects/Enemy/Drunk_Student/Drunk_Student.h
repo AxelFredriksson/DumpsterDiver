@@ -23,6 +23,7 @@ class Drunk_Student : public Enemy
 
     void update(float dt) override;
     bool on_map() const;
+    
 
     private:
     void drop_bottle();

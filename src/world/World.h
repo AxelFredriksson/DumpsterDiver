@@ -3,6 +3,7 @@
 
 #include <vector>
 #include <string>
+#include <random>
 #include <SFML/Graphics.hpp>
 #include "Tile_Map.h"
 #include "../objects/Moving_Objects/Player/Player.h"
@@ -13,6 +14,7 @@
 
 class Game_Object;
 class Enemy;
+class Drunk_Student;
 
 struct Tile_Range
 {
@@ -51,6 +53,10 @@ private:
     std::vector<Game_Object*> new_objects{};
     std::vector<Building*> buildings{}; // äger inte, pekar bara för att kunna hitta enkelt
     std::vector<Enemy*> enemies{}; //pekar bara
+    
+    Drunk_Student* drunk_student{nullptr};
+    std::mt19937 random_engine{std::random_device{}()};
+    static constexpr float drunk_student_chance{0.05f};
 
     Game_Stats stats;
     
@@ -84,7 +90,10 @@ private:
     void add_valuable(int row, int col, Valuable_Type type);
 
     void add_cockroach(int row, int col);
-    void add_drunk_student(int row, int col);
+    //void add_drunk_student(int row, int col);
+    void spawn_drunk_student();
+    void update_drunk_student(float dt);
+    void remove_drunk_student();
 
     void move_and_collide(Moving_Object& object, float dt);
     Tile_Range tiles_covered(sf::FloatRect const& bounds) const;
