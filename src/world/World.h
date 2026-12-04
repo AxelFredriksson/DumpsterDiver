@@ -3,15 +3,19 @@
 
 #include <vector>
 #include <string>
+#include <random>
 #include <SFML/Graphics.hpp>
 #include "Tile_Map.h"
 #include "../objects/Moving_Objects/Player/Player.h"
 #include "../objects/Static_objects/Block/block.h"
 #include "../objects/Static_objects/Building/building.h"
+#include "../objects/Static_objects/Valuable/valuable.h"
 #include "../data/Game_Stats.h"
+#include "../objects/Static_objects/Powerup/powerup.h"
 
 class Game_Object;
 class Enemy;
+class Drunk_Student;
 
 struct Tile_Range
 {
@@ -50,6 +54,12 @@ private:
     std::vector<Game_Object*> new_objects{};
     std::vector<Building*> buildings{}; // äger inte, pekar bara för att kunna hitta enkelt
     std::vector<Enemy*> enemies{}; //pekar bara
+    std::vector<Valuable*> valuables{};
+    std::vector<Powerup*> powerups{};
+    
+    Drunk_Student* drunk_student{nullptr};
+    std::mt19937 random_engine{std::random_device{}()};
+    static constexpr float drunk_student_chance{0.05f};
 
     Game_Stats stats;
     
@@ -68,15 +78,30 @@ private:
     sf::Texture carton_texture {};
     sf::Texture plastic_texture {};
     sf::Texture metal_texture {};
-    
+
+    sf::Texture cap_texture{};
+    sf::Texture can_texture{};
+    sf::Texture coin_texture{};
+    sf::Texture watch_texture{};
+    sf::Texture diamond_texture{};
+
+    sf::Texture cheese_texture{};
+    sf::Texture beer_texture{};
+    sf::Texture coffee_texture{};
+
     void add_block(int row, int col, Material material);
     void load_from_file(std::string const &file_name);
     void read_row(std::string const &line, int row);
     void read_tile(char tile, int row, int col);
     void add_buildings();
+    void add_valuable(int row, int col, Valuable_Type type);
+    void add_powerup(int row, int col, std::string type);
 
     void add_cockroach(int row, int col);
-    void add_drunk_student(int row, int col);
+    //void add_drunk_student(int row, int col);
+    void spawn_drunk_student();
+    void update_drunk_student(float dt);
+    void remove_drunk_student();
 
     void move_and_collide(Moving_Object& object, float dt);
     Tile_Range tiles_covered(sf::FloatRect const& bounds) const;
@@ -89,6 +114,8 @@ private:
     //Dig grejer
     void dig_at_player();
     void remove_block(int row, int col);
+
+    void collect_valuables();
 };
 
 #endif

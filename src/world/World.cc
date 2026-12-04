@@ -71,18 +71,33 @@ void World::read_tile(char tile, int row, int col)
     case 'C':
         add_cockroach(row, col);
         break;
-    case 'D':
-        add_drunk_student(row, col);
+   case 'D':
         break;
     case '1':
+        add_valuable(row, col, Valuable_Type::Cap);
+        break;
     case '2':
-    case '.':
+        add_valuable(row, col, Valuable_Type::Can);
+        break;
     case '3':
+        add_valuable(row, col, Valuable_Type::Coin);
+        break;
     case '4':
+        add_valuable(row, col, Valuable_Type::Watch);
+        break;
     case '5':
+        add_valuable(row, col, Valuable_Type::Diamond);
+        break;
     case 'k':
+        add_powerup(row, col, "k");
+        break;
     case 'b':
+        add_powerup(row, col, "b");
+        break;
     case 'o':
+        add_powerup(row, col, "o");
+        break;
+    case '.':
     case 'F': // Ta ej bord så länge, txt filen med mappen innehåller F och det krashar om ej detta case finns
         break;
 
@@ -140,7 +155,7 @@ static sf::Texture load_texture(std::string const& filename)
 World::World(std::string const &file_name, Game_Stats const& stats)
     : camera{sf::FloatRect{0.f, -sky_height, view_width, view_height}},
         stats{stats}, 
-        player_texture{load_texture("resources/textures/player/mus.png")},
+        player_texture{load_texture("resources/textures/player/mus_sheet.png")},
         player{player_texture, stats.player.start_pos, stats.player}
 {
     carton_texture = load_texture("resources/textures/tiles/carton.png");
@@ -149,6 +164,14 @@ World::World(std::string const &file_name, Game_Stats const& stats)
     cockroach_texture = load_texture("resources/textures/enemy/cockroach_2.png");
     drunk_student_texture = load_texture("resources/textures/enemy/drunk_student.png");
     bottle_texture = load_texture("resources/textures/enemy/bottle.png");
+    cap_texture = load_texture("resources/textures/items/cap.png");
+    can_texture = load_texture("resources/textures/items/can.png");
+    coin_texture = load_texture("resources/textures/items/coin.png");
+    watch_texture = load_texture("resources/textures/items/watch.png");
+    diamond_texture = load_texture("resources/textures/items/diamond.png");
+    coffee_texture = load_texture("resources/textures/items/coffee.png");
+    cheese_texture = load_texture("resources/textures/items/cheese.png");
+    beer_texture = load_texture("resources/textures/items/beer.png");
     
     load_from_file(file_name);
     tile_map.update_light();
@@ -183,6 +206,8 @@ void World::update(float dt)
         move_and_collide(*enemy, dt);
     }
 
+    update_drunk_student(dt);
+
 
     //Dessa rader flyttar objekt från "väntelistan till riktiga listan"
     objects.insert(objects.end(), 
@@ -193,6 +218,7 @@ void World::update(float dt)
     //Player
     player.update(dt);
     move_and_collide(player, dt);
+    collect_valuables();
     if(player.dig_request()) {dig_at_player();}
     if(player.get_position().y <= 0.f)
     {
@@ -252,6 +278,75 @@ void World::add_block(int row, int col, Material material)
     tile_map.set_block(row, col, block);
 }
 
+void World::add_valuable(int row, int col, Valuable_Type type)
+{
+    sf::Texture const* texture{&cap_texture};
+    Valuable_Stats const* valuable_stats{&stats.cap};
+
+    if (type == Valuable_Type::Can)
+    {
+        texture = &can_texture;
+        valuable_stats = &stats.can;
+    }
+    else if (type == Valuable_Type::Cap)
+    {
+        texture = &cap_texture;
+        valuable_stats = &stats.cap;
+    }
+    else if (type == Valuable_Type::Coin)
+    {
+        texture = &coin_texture;
+        valuable_stats = &stats.coin;
+    }
+    else if (type == Valuable_Type::Watch)
+    {
+        texture = &watch_texture;
+        valuable_stats = &stats.watch;
+    }
+    else if (type == Valuable_Type::Diamond)
+    {
+        texture = &diamond_texture;
+        valuable_stats = &stats.diamond;
+    }
+
+    Valuable* valuable{new Valuable{*texture, tile_map.position_of(row, col), type, *valuable_stats}};
+    objects.push_back(valuable);
+    valuables.push_back(valuable);
+}
+
+void World::add_powerup(int row, int col, std::string type)
+{
+    sf::Texture const* texture{&coffee_texture};
+    Powerup_Stats const* powerup_stats{&stats.cheese}; 
+    if (type == "o")
+    {
+        texture = &cheese_texture;
+        powerup_stats = &stats.cheese;
+        Powerup* powerup{new Cheese{*texture, tile_map.position_of(row, col), *powerup_stats}};
+        objects.push_back(powerup);
+        powerups.push_back(powerup);
+        return;
+    }
+    else if (type == "k")
+    {
+        texture = &coffee_texture;
+        powerup_stats = &stats.coffee;
+        Powerup* powerup{new Coffee{*texture, tile_map.position_of(row, col), *powerup_stats}};
+        objects.push_back(powerup);
+        powerups.push_back(powerup);
+        return;
+    }
+    else if (type == "b")
+    {
+        texture = &beer_texture;
+        powerup_stats = &stats.beer;
+        Powerup* powerup{new Beer{*texture, tile_map.position_of(row, col), *powerup_stats}};
+        objects.push_back(powerup);
+        powerups.push_back(powerup);
+        return;
+    }
+}
+
 void World::add_buildings()
 {
     shop_texture = load_texture("resources/textures/surface/shop.png");
@@ -279,7 +374,7 @@ void World::add_cockroach(int row, int col)
     enemies.push_back(cockroach);
 }
 
-void World::add_drunk_student(int row, int col)
+/*void World::add_drunk_student(int row, int col)
 {
     sf::Vector2f position{tile_map.position_of(row, col) + sf::Vector2f{8.f, 8.f}};
     Drunk_Student* drunk_student{new Drunk_Student{drunk_student_texture, position,
@@ -287,7 +382,48 @@ void World::add_drunk_student(int row, int col)
 
     objects.push_back(drunk_student);
     enemies.push_back(drunk_student);
+}*/
+
+void World::spawn_drunk_student()
+{
+    sf::Vector2 position{tile_map.position_of(0, 0) + sf::Vector2{8.f, -8.f}};
+
+    drunk_student = new Drunk_Student{drunk_student_texture, position,
+                                     Drunk_Student_Stats{}, *this,
+                                     bottle_texture};
+
+    objects.push_back(drunk_student);
+    enemies.push_back(drunk_student);
 }
+
+void World::update_drunk_student(float dt)
+{
+      std::uniform_real_distribution<float> roll{0.f, 1.f};
+
+    if (drunk_student == nullptr)
+    {
+        if (roll(random_engine) < drunk_student_chance * dt)
+        {
+            spawn_drunk_student();
+        }
+    }
+    
+    else if (drunk_student->on_map())
+    {
+        remove_drunk_student();
+    }
+}
+
+void World::remove_drunk_student()
+{
+    objects.erase(std::remove(objects.begin(), objects.end(), drunk_student), objects.end());
+    enemies.erase(std::remove(enemies.begin(), enemies.end(), drunk_student), enemies.end());
+
+    delete drunk_student;
+
+    drunk_student = nullptr;
+}
+
 
 void World::move_and_collide(Moving_Object& object, float dt)
 {
@@ -407,6 +543,31 @@ void World::dig_at_player()
     block->hit(player.get_dig_damage());
     if(block->is_broken()) {remove_block(tile.y, tile.x);}
 
+}
+
+void World::collect_valuables()
+{
+    sf::FloatRect const player_bounds{player.get_bounds()};
+    std::vector<Valuable*> picked{};
+
+    for (Valuable* v : valuables)
+    {
+        if(v->get_bounds().intersects(player_bounds))
+        {
+            v->on_collision(player);
+            if(v->is_picked_up())
+            {
+                picked.push_back(v);
+            }
+        }
+    }
+
+    for(Valuable* v : picked)
+    {
+        valuables.erase(std::remove(valuables.begin(), valuables.end(), v), valuables.end());
+        objects.erase(std::remove(objects.begin(), objects.end(), v), objects.end());
+        delete v;
+    }
 }
 
 void World::remove_block(int row, int col)

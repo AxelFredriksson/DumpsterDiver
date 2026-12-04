@@ -2,11 +2,17 @@
 #define POWERUP_H
 
 #include "../static_object.h"
+struct Powerup_Stats
+{
+    float duration{0.f};
+
+};
+
 
 class Powerup : public Static_Object
 {
 public:
-    Powerup(sf::Texture const& texture, sf::Vector2f position, float duration);
+    Powerup(sf::Texture const& texture, sf::Vector2f position, Powerup_Stats const& stats);
     virtual ~Powerup() = default;
 
     virtual void activate(Player& player) = 0;
@@ -21,21 +27,24 @@ protected:
 class Coffee : public Powerup
 {
 public: 
-    Coffee(sf::Texture const& texture, sf::Vector2f position);
+    using Powerup::Powerup;
+protected:
     void activate(Player& player) override;
 };
 
 class Beer : public Powerup
 {
 public: 
-    Beer(sf::Texture const& texture, sf::Vector2f position);
+    using Powerup::Powerup;
+protected:
     void activate(Player& player) override;
 };
 
 class Cheese : public Powerup
 {
 public: 
-    Cheese(sf::Texture const& texture, sf::Vector2f position);
+    using Powerup::Powerup;
+protected:
     void activate(Player& player) override;
 };
 

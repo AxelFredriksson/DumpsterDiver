@@ -21,8 +21,8 @@ cockroach      speed         10
 cockroach      damage        1
 cockroach      health        2
 
-drunk_student  uses_gravity  1
-drunk_student  gravity       120
+drunk_student  uses_gravity  0
+drunk_student  gravity       0
 drunk_student  speed         40
 drunk_student  throw_chance  0.5
 drunk_student  lifetime      15
@@ -37,3 +37,13 @@ bottle         lifetime      3
 carton         health        1
 plastic        health        2
 metal          health        4
+
+cap            value         1
+can            value         2
+coin           value         5
+watch          value         20
+diamond        value         50
+
+cheese         duration      1
+beer           duration      15
+coffee         duration      15
