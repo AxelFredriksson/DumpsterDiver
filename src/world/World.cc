@@ -222,7 +222,7 @@ void World::draw(sf::RenderWindow &window) const
     }
     
     player.draw(window);
-    //draw_darkness(window);
+    draw_darkness(window);
 
     window.setView(prev_view);
 }
