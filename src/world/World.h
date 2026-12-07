@@ -49,6 +49,7 @@ private:
     static constexpr float view_width{static_cast<float>(Tile_Map::grid_width * Tile_Map::tile_size)};  
     static constexpr float view_height{180};
     static constexpr float sky_height{96};
+    static constexpr float lantern_radius{4}; // motsvarar just nu 2 rutor. 
 
     std::vector<Game_Object *> objects{};
     std::vector<Game_Object*> new_objects{};
@@ -96,6 +97,8 @@ private:
     void add_buildings();
     void add_valuable(int row, int col, Valuable_Type type);
     void add_powerup(int row, int col, std::string type);
+
+    float lantern_light(int row, int col) const;
 
     void add_cockroach(int row, int col);
     //void add_drunk_student(int row, int col);

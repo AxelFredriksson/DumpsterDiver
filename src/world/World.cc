@@ -1,6 +1,7 @@
 #include <fstream>
 #include <stdexcept>
 #include <algorithm>
+#include <cmath>
 #include "World.h"
 #include "../objects/Game_Object.h"
 #include "../objects/Moving_Objects/Player/Player.h"
@@ -588,7 +589,7 @@ void World::draw_darkness(sf::RenderWindow& window) const
     {
         for (int col{0}; col < Tile_Map::grid_width; ++col)
         {
-            float light {tile_map.light_at(row, col)};
+            float light {std::max(tile_map.light_at(row, col), lantern_light(row, col))};
             sf::Uint8 alpha{static_cast<sf::Uint8>((1.f - light) * 255.f)};
             shade.setPosition(tile_map.position_of(row, col));
             shade.setFillColor(sf::Color(0,0,0,alpha));
@@ -596,5 +597,24 @@ void World::draw_darkness(sf::RenderWindow& window) const
 
         }
     }
+
+}
+
+
+
+float World::lantern_light(int row, int col) const
+{
+    sf::Vector2f tile_position{tile_map.position_of(row, col) + sf::Vector2f{8.f, 8.f}};
+    sf::Vector2f player_position{player.get_position()};
+
+    float dx {tile_position.x - player_position.x};
+    float dy {tile_position.y - player_position.y};
+
+    float light_distance {std::hypot(dx, dy) / Tile_Map::tile_size};
+
+
+    return std::max(0.f , 1 - light_distance / lantern_radius);
+
+
 
 }
