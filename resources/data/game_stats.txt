@@ -14,6 +14,7 @@ player         backpack_capacity    10
 player         climb_time    0.5
 player         dig_time      0.5
 player         dig_damage    1
+player         lantern_radius 4
 
 cockroach      uses_gravity  1
 cockroach      gravity       120

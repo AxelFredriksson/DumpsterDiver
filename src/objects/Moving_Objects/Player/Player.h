@@ -18,6 +18,7 @@ struct Player_Stats : Moving_Stats
     float climb_time{0.5f};
     float dig_time{0.5f};
     int dig_damage{1};
+    float lantern_radius{4};
 };
 
 class Player : public Moving_Object
@@ -47,6 +48,8 @@ public:
 
     sf::FloatRect get_bounds() const override;
 
+    float get_lantern_radius() const;
+
 private:
     void read_input(float dt);
 
@@ -65,6 +68,8 @@ private:
     float dig_cooldown_time{0.f};
     float dig_time;
     int dig_damage;
+    
+    float lantern_radius;
 
     Backpack backpack;
     Toolbar toolbar;

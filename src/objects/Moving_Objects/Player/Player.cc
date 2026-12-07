@@ -8,7 +8,7 @@ Player::Player(sf::Texture const& texture, sf::Vector2f position, Player_Stats c
             walk_speed{stats.walk_speed}, climb_speed{stats.climb_speed}, jump_speed{stats.jump_speed},
             lives{stats.lives}, buff_time{stats.buff_time}, money{0},
             climb_time{stats.climb_time}, dig_time{stats.dig_time}, dig_damage{stats.dig_damage},
-            backpack{stats.backpack_capacity}, toolbar{}
+            backpack{stats.backpack_capacity}, toolbar{}, lantern_radius{stats.lantern_radius}
 {
     sprite.setOrigin(8.f, 8.f);
     sprite.setScale(1.f, 1.f);
@@ -222,6 +222,11 @@ sf::Vector2f Player::get_direction() const
 int Player::get_dig_damage() const
 {
     return dig_damage;
+}
+
+float Player::get_lantern_radius() const
+{
+    return lantern_radius;
 }
 
 

@@ -613,7 +613,7 @@ float World::lantern_light(int row, int col) const
     float light_distance {std::hypot(dx, dy) / Tile_Map::tile_size};
 
 
-    return std::max(0.f , 1 - light_distance / lantern_radius);
+    return std::max(0.f , 1 - light_distance / player.get_lantern_radius());
 
 
 

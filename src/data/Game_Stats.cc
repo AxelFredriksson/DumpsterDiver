@@ -34,6 +34,7 @@ static void read_player_stat(std::string const& key, std::istringstream& iss, Pl
     else if (key == "climb_time") {iss >> s.climb_time;}
     else if (key == "dig_time") {iss >> s.dig_time;}
     else if (key == "dig_damage") {iss >> s.dig_damage;}
+    else if (key == "lantern_radius") {iss >> s.lantern_radius;}
     else {throw std::runtime_error{"Okänd egenskap för player: " + key};}
 }
 
