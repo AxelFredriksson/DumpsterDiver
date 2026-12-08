@@ -74,7 +74,7 @@ private:
     int dig_damage;
     
     float lantern_radius;
-
+    sf::Vector2f start_pos;
     Backpack backpack;
     Toolbar toolbar;
 
