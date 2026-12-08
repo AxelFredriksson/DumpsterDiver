@@ -5,11 +5,15 @@
 
 #include <vector>
 
-Shop::Shop(sf::Texture const& texture, sf::Vector2f position)
+Shop::Shop(sf::Texture const& texture, sf::Vector2f position, float coffee_duration, float beer_duration)
     : Building{texture, position}, items{}
 {
     items.push_back({"Upgrade backpack", 50, [](Player& p){ p.upgrade_backpack(5); }});
     items.push_back({"Extra life", 100, [](Player& p){ p.add_life(); }});
+    items.push_back({"Coffee", 15, [coffee_duration](Player& player){ player.boost_speed(coffee_duration); }});
+    items.push_back({"Beer", 15, [beer_duration](Player& player){ player.boost_dig(beer_duration); }});
+    
+
 
     // Upgrade tool
     // Bomb

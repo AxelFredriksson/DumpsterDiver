@@ -10,7 +10,7 @@
 class Shop : public Building
 {
 public:
-    Shop(sf::Texture const& texture, sf::Vector2f position);
+    Shop(sf::Texture const& texture, sf::Vector2f position, float coffee_duration, float beer_duration);
 
     void on_collision(Player&) override;
     State* open_menu(Player& player, State& background) override;
