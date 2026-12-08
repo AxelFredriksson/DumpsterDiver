@@ -17,6 +17,7 @@ class Bottle : public Moving_Object
         
     void update(float dt) override;
     int get_damage() const;
+    bool is_expired() const;
 
     private:
     int damage;

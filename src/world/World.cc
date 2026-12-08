@@ -221,6 +221,8 @@ void World::update(float dt)
     move_and_collide(player, dt);
     collect_valuables();
     collect_powerups();
+    check_collisions();
+    
     if(player.dig_request()) {dig_at_player();}
     if(player.get_position().y <= 0.f)
     {

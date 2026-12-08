@@ -8,7 +8,8 @@ Player::Player(sf::Texture const& texture, sf::Vector2f position, Player_Stats c
             walk_speed{stats.walk_speed}, climb_speed{stats.climb_speed}, jump_speed{stats.jump_speed},
             lives{stats.lives}, max_lives{stats.lives}, buff_time{stats.buff_time}, money{0}, invincible_time{stats.invincible_time},
             climb_time{stats.climb_time}, dig_time{stats.dig_time}, dig_damage{stats.dig_damage},
-            backpack{stats.backpack_capacity}, toolbar{}, lantern_radius{stats.lantern_radius}
+            backpack{stats.backpack_capacity}, toolbar{}, lantern_radius{stats.lantern_radius},
+            start_pos{stats.start_pos}
 {
     sprite.setOrigin(8.f, 8.f);
     sprite.setScale(1.f, 1.f);
@@ -138,7 +139,10 @@ void Player::take_damage(int damage)
     if(lives <= 0)
     {
         lives = 0;
-        // kalla på function att man dör och tappar innehållet i backpack
+        backpack.clear();
+        sprite.setPosition(start_pos);
+        velocity = {0.f, 0.f};
+        lives = 3;
     }
 }
 

@@ -14,6 +14,7 @@ public:
     int get_count() const;
     bool is_full() const;
     int remove_all();
+    void clear();
     void upgrade(int extra_slots);
 
 private:

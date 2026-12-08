@@ -45,6 +45,11 @@ int Backpack::remove_all()
     return total;
 }
 
+void Backpack::clear()
+{
+    items.clear();
+}
+
 void Backpack::upgrade(int extra_slots)
 {
     if (extra_slots > 0)
