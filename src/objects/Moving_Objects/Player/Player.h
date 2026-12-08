@@ -52,6 +52,9 @@ public:
 
     float get_lantern_radius() const;
 
+    void boost_speed(float duration);
+    void boost_dig(float duration);
+
 private:
     void read_input(float dt);
 
@@ -60,10 +63,15 @@ private:
     float jump_speed;
     int lives;
     int max_lives;
-    float buff_time;
     int money;
     float invincible_time;
     float invincible_timer{0.f};
+
+    float speed_boost_timer{0.f};
+    float dig_boost_timer{0.f};
+
+    static constexpr float speed_boost{1.3f};
+    static constexpr float dig_boost{1.5f};
 
     bool climbing{false};
     float climb_release_time{0.f};

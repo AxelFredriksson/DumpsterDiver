@@ -6,7 +6,7 @@
 Player::Player(sf::Texture const& texture, sf::Vector2f position, Player_Stats const& stats)
         : Moving_Object{texture, position, stats},
             walk_speed{stats.walk_speed}, climb_speed{stats.climb_speed}, jump_speed{stats.jump_speed},
-            lives{stats.lives}, max_lives{stats.lives}, buff_time{stats.buff_time}, money{0}, invincible_time{stats.invincible_time},
+            lives{stats.lives}, max_lives{stats.lives}, money{0}, invincible_time{stats.invincible_time},
             climb_time{stats.climb_time}, dig_time{stats.dig_time}, dig_damage{stats.dig_damage},
             backpack{stats.backpack_capacity}, toolbar{}, lantern_radius{stats.lantern_radius},
             start_pos{stats.start_pos}
@@ -27,12 +27,20 @@ void Player::read_input(float dt)
     bool space{sf::Keyboard::isKeyPressed(sf::Keyboard::Space)};
     bool g{sf::Keyboard::isKeyPressed(sf::Keyboard::G)};
 
-    //Generella styningen av spelaren
+    
+    float speed{walk_speed};
+    if (speed_boost_timer > 0.f)
+    {
+        speed *= speed_boost;
+    }
+
+//Generella styningen av spelaren
+
     if(a)
     {
         direction.x = -1.f;
         direction.y = 0.f;
-        velocity.x = -walk_speed;
+        velocity.x = -speed;
         facing_left = true;
     }
 
@@ -40,7 +48,7 @@ void Player::read_input(float dt)
     {
         direction.x = 1.f;
         direction.y = 0.f;
-        velocity.x = walk_speed;
+        velocity.x = speed;
         facing_left = false;
     }
 
@@ -102,6 +110,10 @@ void Player::read_input(float dt)
     {
         diging = true;
         dig_cooldown_time = dig_time;
+        if (dig_boost_timer > 0.f)
+        {
+            dig_cooldown_time /= dig_boost;
+        }
         dig_anim_timer = 4 * frame_duration;
     }
 
@@ -113,6 +125,16 @@ void Player::update(float dt)
     if (invincible_timer > 0.f)
     {
         invincible_timer -= dt;
+    }
+
+    if (speed_boost_timer > 0.f)
+    {
+        speed_boost_timer -= dt;
+    }
+
+    if (dig_boost_timer > 0.f)
+    {
+        dig_boost_timer -= dt;
     }
     
     read_input(dt);
@@ -248,6 +270,16 @@ int Player::get_dig_damage() const
 float Player::get_lantern_radius() const
 {
     return lantern_radius;
+}
+
+void Player::boost_speed(float duration)
+{
+    speed_boost_timer = duration;
+}
+
+void Player::boost_dig(float duration)
+{
+    dig_boost_timer = duration;
 }
 
 

@@ -24,9 +24,9 @@ bool Powerup::is_picked_up() const
     return picked_up;
 }
 
-void Coffee::activate(Player&)
+void Coffee::activate(Player& player)
 {
-    //ska göra att spelaren rör sig 30% snabbare
+    player.boost_speed(duration);
 }
 
 void Cheese::activate(Player& player)
@@ -35,7 +35,7 @@ void Cheese::activate(Player& player)
 }
 
 
-void Beer::activate(Player&)
+void Beer::activate(Player& player)
 {
-    //spelaren hugger 50% snabbare
+    player.boost_dig(duration);
 }
