@@ -256,6 +256,14 @@ void World::draw(sf::RenderWindow &window) const
 
 void World::check_collisions()
 {
+    sf::FloatRect const player_bounds{player.get_bounds()};
+    for (Enemy* enemy : enemies)
+    {
+        if (enemy->get_bounds().intersects(player_bounds))
+        {
+            enemy->on_collision(player);
+        }
+    }
 }
 
 void World::add_block(int row, int col, Material material)
