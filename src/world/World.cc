@@ -220,6 +220,8 @@ void World::update(float dt)
     player.update(dt);
     move_and_collide(player, dt);
     collect_valuables();
+    check_collisions();
+    
     if(player.dig_request()) {dig_at_player();}
     if(player.get_position().y <= 0.f)
     {
@@ -256,6 +258,14 @@ void World::draw(sf::RenderWindow &window) const
 
 void World::check_collisions()
 {
+    sf::FloatRect const player_bounds{player.get_bounds()};
+    for (Enemy* enemy : enemies)
+    {
+        if (enemy->get_bounds().intersects(player_bounds))
+        {
+            enemy->on_collision(player);
+        }
+    }
 }
 
 void World::add_block(int row, int col, Material material)
