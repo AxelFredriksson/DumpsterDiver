@@ -6,7 +6,7 @@
 Player::Player(sf::Texture const& texture, sf::Vector2f position, Player_Stats const& stats)
         : Moving_Object{texture, position, stats},
             walk_speed{stats.walk_speed}, climb_speed{stats.climb_speed}, jump_speed{stats.jump_speed},
-            lives{stats.lives}, buff_time{stats.buff_time}, money{0},
+            lives{stats.lives}, buff_time{stats.buff_time}, money{0}, invincible_time{stats.invincible_time},
             climb_time{stats.climb_time}, dig_time{stats.dig_time}, dig_damage{stats.dig_damage},
             backpack{stats.backpack_capacity}, toolbar{}
 {
@@ -116,6 +116,11 @@ void Player::read_input(float dt)
 
 void Player::update(float dt)
 {
+    if (invincible_timer > 0.f)
+    {
+        invincible_timer -dt;
+    }
+    
     read_input(dt);
 }
 
@@ -133,6 +138,18 @@ void Player::take_damage(int damage)
         lives = 0;
         // kalla på function att man dör och tappar innehållet i backpack
     }
+}
+
+bool Player::hit(int damage)
+{
+    if (invincible_timer > 0.f) //Kollar om spelaren är redo att ta skada
+    {
+        return false;
+    }
+
+    take_damage(damage);
+    invincible_timer = invincible_time;
+    return true;
 }
 
 

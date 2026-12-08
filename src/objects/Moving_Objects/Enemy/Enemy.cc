@@ -1,5 +1,6 @@
 #include "Enemy.h"
 #include <iostream>
+#include "../Player/Player.h"
 
 Enemy::Enemy(sf::Texture const& texture, sf::Vector2f position, Enemy_Stats const& stats)
     : Moving_Object {texture, position, stats},
@@ -9,4 +10,9 @@ Enemy::Enemy(sf::Texture const& texture, sf::Vector2f position, Enemy_Stats cons
 void Enemy::take_damage(int damage)
 {
     enemy_health -= damage;
+}
+
+void Enemy::on_collision(Player& player)
+{
+    player.hit(enemy_damage);
 }
