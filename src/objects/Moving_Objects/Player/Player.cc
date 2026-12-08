@@ -111,7 +111,7 @@ void Player::update(float dt)
 {
     if (invincible_timer > 0.f)
     {
-        invincible_timer -dt;
+        invincible_timer -= dt;
     }
     
     read_input(dt);
