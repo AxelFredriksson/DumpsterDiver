@@ -18,6 +18,7 @@ struct Player_Stats : Moving_Stats
     float climb_time{0.5f};
     float dig_time{0.5f};
     int dig_damage{1};
+    float invincible_time{1.5f};
     float lantern_radius{4};
 };
 
@@ -28,6 +29,7 @@ public:
 
     void update(float dt) override;
     void take_damage(int damage);
+    bool hit(int damage);
     void add_life();
     int get_lives() const;
     sf::Vector2f get_position() const;
@@ -59,6 +61,8 @@ private:
     int lives;
     float buff_time;
     int money;
+    float invincible_time;
+    float invincible_timer{0.f};
 
     bool climbing{false};
     float climb_release_time{0.f};
