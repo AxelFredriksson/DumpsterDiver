@@ -118,6 +118,7 @@ private:
     void remove_block(int row, int col);
 
     void collect_valuables();
+    void collect_powerups();
 };
 
 #endif

@@ -2,7 +2,7 @@
 #include "../../Moving_Objects/Player/Player.h"
 
 Powerup::Powerup(sf::Texture const& texture, sf::Vector2f position, Powerup_Stats const& stats)
-    : Static_Object{texture, position}, duration{stats.duration}
+    : Static_Object{texture, position}, duration{stats.duration}, picked_up{false}
 {}
 
 float Powerup::get_duration() const
@@ -12,7 +12,16 @@ float Powerup::get_duration() const
 
 void Powerup::on_collision(Player& player)
 {
-    activate(player);
+    if (!picked_up)
+    {
+        activate(player);
+        picked_up = true;
+    }
+}
+
+bool Powerup::is_picked_up() const
+{
+    return picked_up;
 }
 
 void Coffee::activate(Player&)

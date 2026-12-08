@@ -20,8 +20,11 @@ public:
 
     void on_collision(Player& player) override;
 
+    bool is_picked_up() const;
+
 protected:
     float duration;
+    bool picked_up;
 };
 
 class Coffee : public Powerup

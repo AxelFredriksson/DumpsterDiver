@@ -220,6 +220,7 @@ void World::update(float dt)
     player.update(dt);
     move_and_collide(player, dt);
     collect_valuables();
+    collect_powerups();
     if(player.dig_request()) {dig_at_player();}
     if(player.get_position().y <= 0.f)
     {
@@ -568,6 +569,32 @@ void World::collect_valuables()
         delete v;
     }
 }
+
+void World::collect_powerups()
+{
+    sf::FloatRect const player_bounds{player.get_bounds()};
+    std::vector<Powerup*> picked{};
+
+    for (Powerup* powerup : powerups)
+    {
+        if (powerup->get_bounds().intersects(player_bounds))
+        {
+            powerup->on_collision(player);
+            if (powerup->is_picked_up())
+            {
+                picked.push_back(powerup);
+            }
+        }
+    }
+    for(Powerup* powerup : picked)
+    {
+        powerups.erase(std::remove(powerups.begin(), powerups.end(), powerup), powerups.end());
+        objects.erase(std::remove(objects.begin(), objects.end(), powerup), objects.end());
+        delete powerup;
+    }
+
+}
+
 
 void World::remove_block(int row, int col)
 {
