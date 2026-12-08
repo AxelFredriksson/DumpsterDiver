@@ -15,6 +15,7 @@
 
 class Game_Object;
 class Enemy;
+class Bottle;
 class Drunk_Student;
 
 struct Tile_Range
@@ -34,6 +35,7 @@ public:
     void check_collisions();
     void center_camera_on(float y);
     void add_object(Game_Object* object);
+    void add_bottle(Bottle* bottle);
     Player const& get_player() const;
     Player& get_player();
     Building* building_at_player();
@@ -54,6 +56,7 @@ private:
     std::vector<Game_Object*> new_objects{};
     std::vector<Building*> buildings{}; // äger inte, pekar bara för att kunna hitta enkelt
     std::vector<Enemy*> enemies{}; //pekar bara
+    std::vector<Bottle*> bottles{};
     std::vector<Valuable*> valuables{};
     std::vector<Powerup*> powerups{};
     

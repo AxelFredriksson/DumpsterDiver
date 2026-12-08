@@ -10,6 +10,7 @@
 #include "../objects/Static_objects/Building/Casino/casino.h"
 #include "../objects/Moving_Objects/Enemy/Cockroach/Cockroach.h"
 #include "../objects/Moving_Objects/Enemy/Drunk_Student/Drunk_Student.h"
+#include "../objects/Moving_Objects/Bottle/Bottle.h"
 
 
 void World::load_from_file(std::string const &file_name)
@@ -118,6 +119,12 @@ void World::center_camera_on(float y)
 void World::add_object(Game_Object* object)
 {
     new_objects.push_back(object);
+}
+
+void World::add_bottle(Bottle* bottle)
+{
+    new_objects.push_back(bottle);
+    bottles.push_back(bottle);
 }
 
 Player const& World::get_player() const
@@ -266,6 +273,29 @@ void World::check_collisions()
         {
             enemy->on_collision(player);
         }
+    }
+
+    std::vector<Bottle*> bottle_to_remove{};
+
+    for (Bottle* bottle : bottles)
+    {
+        if (bottle->get_bounds().intersects(player_bounds))
+        {
+            player.hit(bottle->get_damage());
+            bottle_to_remove.push_back(bottle);
+        }
+
+        else if (bottle->is_expired())
+        {
+            bottle_to_remove.push_back(bottle);
+        }
+    }
+
+    for (Bottle* bottle : bottle_to_remove)
+    {
+        bottles.erase(std::remove(bottles.begin(), bottles.end(), bottle), bottles.end());
+        objects.erase(std::remove(objects.begin(), objects.end(), bottle), objects.end());
+        delete bottle;
     }
 }
 
