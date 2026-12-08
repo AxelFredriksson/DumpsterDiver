@@ -19,7 +19,7 @@ public:
     {
         std::string label;
         int price;
-        std::function<void(Player&)> effect;
+        std::function<bool(Player&)> effect;
     };
 
     std::vector<Item> const& get_items() const;

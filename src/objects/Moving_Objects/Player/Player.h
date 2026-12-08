@@ -30,7 +30,7 @@ public:
     void update(float dt) override;
     void take_damage(int damage);
     bool hit(int damage);
-    void add_life();
+    bool add_life();
     int get_lives() const;
     sf::Vector2f get_position() const;
 
@@ -54,6 +54,7 @@ public:
 
     void boost_speed(float duration);
     void boost_dig(float duration);
+    bool upgrade_tool();
 
 private:
     void read_input(float dt);
@@ -72,6 +73,10 @@ private:
 
     static constexpr float speed_boost{1.3f};
     static constexpr float dig_boost{1.5f};
+
+    int tool_level{0};
+    static constexpr int max_tool_level{3};
+    static constexpr float tool_boost{1.3f};
 
     bool climbing{false};
     float climb_release_time{0.f};

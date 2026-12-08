@@ -181,12 +181,14 @@ bool Player::hit(int damage)
 }
 
 
-void Player::add_life()
+bool Player::add_life()
 {
     if(lives < max_lives)
     {
         lives += 1;
+        return true;
     }
+    return false;
 }
 
 int Player::get_lives() const
@@ -280,6 +282,17 @@ void Player::boost_speed(float duration)
 void Player::boost_dig(float duration)
 {
     dig_boost_timer = duration;
+}
+
+bool Player::upgrade_tool()
+{
+    if (tool_level >= max_tool_level)
+    {
+        return false;
+    }
+    tool_level += 1;
+    dig_time /= tool_boost;
+    return true;
 }
 
 
