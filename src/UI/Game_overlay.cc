@@ -9,11 +9,16 @@
 #include <iomanip>
 
 Game_overlay::Game_overlay()
-    : font{}
+    : font{}, heart_full{}, heart_empty{}
 {
     if (!font.loadFromFile("resources/fonts/PressStart2P-Regular.ttf"))
     {
         throw std::runtime_error("Kan inte öppna: resources/fonts/PressStart2P-Regular.ttf");
+    }
+    if (!heart_full.loadFromFile("resources/textures/player/heart_full.png")|| 
+        !heart_empty.loadFromFile("resources/textures/player/heart_empty.png"))
+    {
+        throw std::runtime_error("Kan inte ladda hjärt-texturer");
     }
 }
 
@@ -36,6 +41,7 @@ void Game_overlay::draw(sf::RenderWindow& window, Player const& player, int scor
     draw_stats(window, score, time);
     draw_toolbar(window, player.get_toolbar());
     draw_backpack(window, player.get_backpack());
+    draw_lives(window, player.get_lives());
 
 }
 
@@ -99,3 +105,22 @@ void Game_overlay::draw_toolbar(sf::RenderWindow& window, Toolbar const& toolbar
     }
 }
 
+void Game_overlay::draw_lives(sf::RenderWindow& window, int lives) const
+{
+    float start_x{static_cast<float>(window.getSize().x -160.f)};
+
+    for(int i{0}; i < 3; ++i)
+    {
+        sf::Sprite heart{};
+        if(i < lives)
+        {
+            heart.setTexture(heart_full);
+        }
+        else{
+            heart.setTexture(heart_empty);
+        }
+        heart.setScale(3.f, 3.f);
+        heart.setPosition(start_x + i * 48.f, 64.f);
+        window.draw(heart);
+    }
+}
