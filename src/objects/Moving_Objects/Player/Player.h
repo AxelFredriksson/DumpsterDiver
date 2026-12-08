@@ -59,6 +59,7 @@ private:
     float climb_speed;
     float jump_speed;
     int lives;
+    int max_lives;
     float buff_time;
     int money;
     float invincible_time;

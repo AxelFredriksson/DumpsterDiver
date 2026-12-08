@@ -1,4 +1,5 @@
 #include "powerup.h"
+#include "../../Moving_Objects/Player/Player.h"
 
 Powerup::Powerup(sf::Texture const& texture, sf::Vector2f position, Powerup_Stats const& stats)
     : Static_Object{texture, position}, duration{stats.duration}
@@ -19,9 +20,9 @@ void Coffee::activate(Player&)
     //ska göra att spelaren rör sig 30% snabbare
 }
 
-void Cheese::activate(Player&)
+void Cheese::activate(Player& player)
 {
-    //ska göra att spelaren får tillbaka 1 liv, men aldrig blir än högsta antal
+    player.add_life();
 }
 
 

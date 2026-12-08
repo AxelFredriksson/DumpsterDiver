@@ -6,7 +6,7 @@
 Player::Player(sf::Texture const& texture, sf::Vector2f position, Player_Stats const& stats)
         : Moving_Object{texture, position, stats},
             walk_speed{stats.walk_speed}, climb_speed{stats.climb_speed}, jump_speed{stats.jump_speed},
-            lives{stats.lives}, buff_time{stats.buff_time}, money{0}, invincible_time{stats.invincible_time},
+            lives{stats.lives}, max_lives{stats.lives}, buff_time{stats.buff_time}, money{0}, invincible_time{stats.invincible_time},
             climb_time{stats.climb_time}, dig_time{stats.dig_time}, dig_damage{stats.dig_damage},
             backpack{stats.backpack_capacity}, toolbar{}, lantern_radius{stats.lantern_radius}
 {
@@ -111,7 +111,7 @@ void Player::update(float dt)
 {
     if (invincible_timer > 0.f)
     {
-        invincible_timer -dt;
+        invincible_timer -= dt;
     }
     
     read_input(dt);
@@ -157,7 +157,7 @@ bool Player::hit(int damage)
 
 void Player::add_life()
 {
-    if(lives < 3)
+    if(lives < max_lives)
     {
         lives += 1;
     }
