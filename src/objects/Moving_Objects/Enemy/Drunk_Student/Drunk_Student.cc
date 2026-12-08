@@ -41,7 +41,7 @@ void Drunk_Student::update(float dt)
 
 void Drunk_Student::drop_bottle()
 {
-    world.add_object(new Bottle{bottle_texture, sprite.getPosition(), bottle_stats});
+    world.add_bottle(new Bottle{bottle_texture, sprite.getPosition(), bottle_stats});
 }
 
 bool Drunk_Student::on_map() const
