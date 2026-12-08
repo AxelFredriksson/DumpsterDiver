@@ -220,6 +220,8 @@ void World::update(float dt)
     player.update(dt);
     move_and_collide(player, dt);
     collect_valuables();
+    check_collisions();
+    
     if(player.dig_request()) {dig_at_player();}
     if(player.get_position().y <= 0.f)
     {
