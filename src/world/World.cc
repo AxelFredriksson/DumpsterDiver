@@ -375,16 +375,6 @@ void World::add_cockroach(int row, int col)
     enemies.push_back(cockroach);
 }
 
-/*void World::add_drunk_student(int row, int col)
-{
-    sf::Vector2f position{tile_map.position_of(row, col) + sf::Vector2f{8.f, 8.f}};
-    Drunk_Student* drunk_student{new Drunk_Student{drunk_student_texture, position,
-                        stats.drunk_student, *this, bottle_texture}};
-
-    objects.push_back(drunk_student);
-    enemies.push_back(drunk_student);
-}*/
-
 void World::spawn_drunk_student()
 {
     sf::Vector2 position{tile_map.position_of(0, 0) + sf::Vector2{8.f, -8.f}};
