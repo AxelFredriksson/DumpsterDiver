@@ -33,7 +33,7 @@ public:
     void take_damage(int damage);
     bool hit(int damage);
     bool add_life();
-    void add_tool(Tool* tool);
+    bool add_tool(Tool* tool);
     int get_lives() const;
     sf::Vector2f get_position() const;
 

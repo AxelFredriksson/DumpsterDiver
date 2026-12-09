@@ -7,10 +7,18 @@
 #include "../../../../core/State.h"
 #include "../../../Moving_Objects/Player/Player.h"
 
+struct Shop_Textures
+{
+    sf::Texture const& coffee;
+    sf::Texture const& beer;
+    sf::Texture const& bomb;
+};
+
 class Shop : public Building
 {
 public:
-    Shop(sf::Texture const& texture, sf::Vector2f position, float coffee_duration, float beer_duration);
+    Shop(sf::Texture const& texture, sf::Vector2f position, float coffee_duration, float beer_duration, 
+         Shop_Textures const& icons);
 
     void on_collision(Player&) override;
     State* open_menu(Player& player, State& background) override;

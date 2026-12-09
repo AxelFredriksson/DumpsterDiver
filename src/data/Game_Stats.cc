@@ -74,6 +74,15 @@ static void read_bottle_stat(std::string const& key, std::istringstream& iss, Bo
     else {throw std::runtime_error{"Okänd egenskap för bottle: " + key};}
 }
 
+static void read_bomb_stats(std::string const& key, std::istringstream& iss, Bomb_Stats& s)
+{
+    if (read_moving_stat(key, iss, s)) {return;}
+    if (key == "fuse_time") {iss >> s.fuse_time;}
+    else if (key == "radius") {iss >> s.radius;}
+    else if (key == "damage") {iss >> s.damage;}
+    else {throw std::runtime_error{"Okänd egenskap för bomb: " + key};}
+}
+
 //===============================================================================
 //Inläsning för statiska objekt
 //Inläsning för block
@@ -134,6 +143,7 @@ Game_Stats read_game_stats(std::string const& file_name)
         else if (type == "coffee") {read_powerup_stat(key, iss, stats.coffee);}
         else if (type == "cheese") {read_powerup_stat(key, iss, stats.cheese);}
         else if (type == "beer") {read_powerup_stat(key, iss, stats.beer);}
+        else if (type == "bomb") {read_bomb_stats(key, iss, stats.bomb);}
         else
         {
             throw std::runtime_error{"Ökänd typ " + type};

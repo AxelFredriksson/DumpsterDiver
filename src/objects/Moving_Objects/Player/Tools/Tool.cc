@@ -7,6 +7,11 @@ Tool::Tool(sf::Texture const& icon, int count)
     : icon{icon}, count{count}
 {}
 
+sf::Texture const& Tool::get_icon() const
+{
+    return icon;
+}
+
 int Tool::get_count() const
 {
     return count;
@@ -17,9 +22,12 @@ int Tool::is_empty() const
     return count == 0;
 }
 
-sf::Texture const& Tool::get_icon() const
+void Tool::add_count(int n)
 {
-    return icon;
+    if (count >= 0)
+    {
+        count += n;
+    }
 }
 
 void Tool::consume()
@@ -42,13 +50,43 @@ float Pickaxe::cooldown(Player const& player) const
     return player.get_dig_time();
 }
 
-void Bomb::use(Player& player, World& world)
+void Bomb_tool::use(Player& player, World& world)
 {
     world.place_bomb(player.get_position());
     consume();
 }
 
-float Bomb::cooldown(Player const& player) const
+float Bomb_tool::cooldown(Player const& player) const
 {
     return 1.f;
+}
+
+Coffee_tool::Coffee_tool(sf::Texture const& icon, int count, float duration)
+    : Tool{icon, count}, duration{duration}
+{}
+
+void Coffee_tool::use(Player& player, World& world)
+{
+    player.boost_speed(duration);
+    consume();
+}
+
+float Coffee_tool::cooldown(Player const& player) const
+{
+    return 0.5f;
+}
+
+Beer_tool::Beer_tool(sf::Texture const& icon, int count, float duration)
+    : Tool{icon, count}, duration{duration}
+{}
+
+void Beer_tool::use(Player& player, World& world)
+{
+    player.boost_dig(duration);
+    consume();
+}
+
+float Beer_tool::cooldown(Player const& player) const
+{
+    return 0.5f;
 }

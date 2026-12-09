@@ -8,16 +8,18 @@ class Toolbar
 {
 public:
     Toolbar();
+    ~Toolbar();
 
     int get_selected_slot() const;
     Tool* get_selected_tool() const;
     void select(int i);
     void remove_empty();
-    void add(Tool* tool);
+    bool add(Tool* tool);
     Tool* get_tool(int n) const;
 
 private:
     int selected;
+    int const slots{5};
     std::vector<Tool*> tools;
     
 };

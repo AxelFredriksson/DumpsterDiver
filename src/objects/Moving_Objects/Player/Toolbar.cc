@@ -4,6 +4,14 @@ Toolbar::Toolbar()
     : selected{0}, tools{}
 {}
 
+Toolbar::~Toolbar()
+{
+    for (Tool* t : tools)
+    {
+        delete t;
+    }
+}
+
 int Toolbar::get_selected_slot() const
 {
     return selected;
@@ -11,12 +19,12 @@ int Toolbar::get_selected_slot() const
 
 Tool* Toolbar::get_selected_tool() const
 {
-    return tools[selected];
+    return get_tool(selected);
 }
 
 void Toolbar::select(int i)
 {
-    if (i >= 0 && i < 5)
+    if (i >= 0 && i < slots)
     {
         selected = i;
     }
@@ -24,15 +32,34 @@ void Toolbar::select(int i)
 
 void Toolbar::remove_empty()
 {
-    if (tools[selected]->is_empty())
+    Tool* tool{get_selected_tool()};
+    if (tool != nullptr && tool->is_empty())
     {
-        tools.erase(tools.begin() - selected);
+        delete tool;
+        tools.erase(tools.begin() + selected);
+        if (selected > 0) selected--;
     }
 }
 
-void Toolbar::add(Tool* tool)
+bool Toolbar::add(Tool* tool)
 {
+    for (Tool* existing : tools)
+    {
+        if (typeid(*existing) == typeid(*tool))
+        {
+            existing->add_count(tool->get_count());
+            delete tool;
+            return true;
+        }
+    }
+
+    if (static_cast<int>(tools.size()) >= slots)
+    {
+        delete tool;
+        return false;
+    }
     tools.push_back(tool);
+    return true;
 }
 
 Tool* Toolbar::get_tool(int n) const

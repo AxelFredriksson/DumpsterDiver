@@ -17,6 +17,7 @@ class Game_Object;
 class Enemy;
 class Bottle;
 class Drunk_Student;
+class Bomb;
 
 struct Tile_Range
 {
@@ -95,6 +96,10 @@ private:
     sf::Texture coffee_texture{};
     sf::Texture pickaxe_texture{};
     sf::Texture bomb_texture{};
+
+    std::vector<Bomb*> bombs{};
+    void update_bombs();
+    void explode(Bomb const& bomb);
 
     void add_block(int row, int col, Material material);
     void load_from_file(std::string const &file_name);

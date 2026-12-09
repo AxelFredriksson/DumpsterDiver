@@ -18,6 +18,7 @@ public:
     sf::Texture const& get_icon() const;
     int get_count() const;
     int is_empty() const;
+    void add_count(int n);
 
 protected:
     void consume();
@@ -34,12 +35,37 @@ public:
     float cooldown(Player const& player) const override;
 };
 
-class Bomb : public Tool
+class Bomb_tool : public Tool
 {
 public:
     using Tool::Tool;
     void use(Player& player, World& world) override;
     float cooldown(Player const& player) const override;
+
+};
+
+class Coffee_tool : public Tool
+{
+public:
+    Coffee_tool(sf::Texture const& icon, int count, float duration);
+    void use(Player& player, World& world) override;
+    float cooldown(Player const& player) const override;
+
+private:
+    float duration;
+
+};
+
+class Beer_tool : public Tool
+{
+public:
+    Beer_tool(sf::Texture const& icon, int count, float duration);
+    void use(Player& player, World& world) override;
+    float cooldown(Player const& player) const override;
+
+private:
+    float duration;
+
 };
 
 #endif

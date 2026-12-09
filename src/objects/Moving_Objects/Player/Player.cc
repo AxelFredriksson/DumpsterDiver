@@ -197,9 +197,9 @@ bool Player::add_life()
     return false;
 }
 
-void Player::add_tool(Tool* tool)
+bool Player::add_tool(Tool* tool)
 {
-    toolbar.add(tool);
+    return toolbar.add(tool);
 }
 
 int Player::get_lives() const

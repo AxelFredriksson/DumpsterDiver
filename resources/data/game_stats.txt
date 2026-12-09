@@ -48,3 +48,9 @@ diamond        value         50
 cheese         duration      1
 beer           duration      15
 coffee         duration      15
+
+bomb           uses_gravity  1
+bomb           gravity       120
+bomb           fuse_time     2
+bomb           radius        1.5
+bomb           damage        3

@@ -14,8 +14,7 @@ void Powerup::on_collision(Player& player)
 {
     if (!picked_up)
     {
-        activate(player);
-        picked_up = true;
+        if (activate(player)) picked_up = true;
     }
 }
 
@@ -24,18 +23,18 @@ bool Powerup::is_picked_up() const
     return picked_up;
 }
 
-void Coffee::activate(Player& player)
+bool Coffee::activate(Player& player)
 {
-    player.boost_speed(duration);
+    return player.add_tool(new Coffee_tool{*sprite.getTexture(), 1, duration});
 }
 
-void Cheese::activate(Player& player)
+bool Cheese::activate(Player& player)
 {
-    player.add_life();
+    return player.add_life();
 }
 
 
-void Beer::activate(Player& player)
+bool Beer::activate(Player& player)
 {
-    player.boost_dig(duration);
+    return player.add_tool(new Beer_tool{*sprite.getTexture(), 1, duration});
 }
