@@ -21,6 +21,8 @@ private:
     sf::Font font;
     sf::Texture heart_full;
     sf::Texture heart_empty;
+    sf::Texture piggy_bank;
+    sf::Texture coin;
     void draw_stats(sf::RenderWindow& window, int score, float time) const;
     void draw_toolbar(sf::RenderWindow& window, Toolbar const& toolbar) const;
     void draw_backpack(sf::RenderWindow& window, Backpack const& backpack) const;

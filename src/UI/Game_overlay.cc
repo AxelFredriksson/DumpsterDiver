@@ -9,7 +9,7 @@
 #include <iomanip>
 
 Game_overlay::Game_overlay()
-    : font{}, heart_full{}, heart_empty{}
+    : font{}, heart_full{}, heart_empty{}, piggy_bank{}, coin{}
 {
     if (!font.loadFromFile("resources/fonts/PressStart2P-Regular.ttf"))
     {
@@ -19,6 +19,11 @@ Game_overlay::Game_overlay()
         !heart_empty.loadFromFile("resources/textures/player/heart_empty.png"))
     {
         throw std::runtime_error("Kan inte ladda hjärt-texturer");
+    }
+    if (!piggy_bank.loadFromFile("resources/textures/surface/piggy_bank.png")|| 
+        ! coin.loadFromFile("resources/textures/items/coin.png"))
+    {
+        throw std::runtime_error("Kan inte öppna ikoner för overlay");
     }
 }
 
@@ -48,9 +53,12 @@ void Game_overlay::draw(sf::RenderWindow& window, Player const& player, int scor
 void Game_overlay::draw_stats(sf::RenderWindow& window, int score, float time) const
 {
     sf::Text time_text{format_time(time), font, 32};
-    sf::Text score_text{"Score: " + std::to_string(score), font, 32};
+    sf::Text score_text{std::to_string(score), font, 32};
+    sf::Sprite piggy{piggy_bank};
+    piggy.setScale(2.f, 2.f);
+    piggy.setPosition(16.f, 16.f);
 
-    score_text.setPosition(16.f, 16.f);  
+    score_text.setPosition(16.f + 32.f + 16.f, 16.f);  
 
     sf::FloatRect time_bounds{time_text.getLocalBounds()};
     time_text.setOrigin(time_bounds.left + time_bounds.width, 0);
@@ -58,14 +66,19 @@ void Game_overlay::draw_stats(sf::RenderWindow& window, int score, float time) c
 
     window.draw(score_text);
     window.draw(time_text);
+    window.draw(piggy);
 }
 
 void Game_overlay::draw_backpack(sf::RenderWindow& window, Backpack const& backpack) const
 {
+    sf::Sprite coin_icon{coin};
+    coin_icon.setScale(2.f, 2.f);
+    coin_icon.setPosition(16.f, 16.f + 32.f + 16.f);
     std::string backpack_string{std::to_string(backpack.get_count()) + "/" + std::to_string(backpack.get_capacity())};
     sf::Text text{backpack_string, font, 32};
-    text.setPosition(16.f, 16.f + 32.f + 16.f);
+    text.setPosition(16.f + 32.f + 16.f, 16.f + 32.f + 16.f);
     window.draw(text);
+    window.draw(coin_icon);
 }
 
 void Game_overlay::draw_toolbar(sf::RenderWindow& window, Toolbar const& toolbar) const
