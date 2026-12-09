@@ -10,7 +10,7 @@
 #include <vector>
 
 Casino_state::Casino_state(Casino& c, Player& p, State& b)
-    : Menu_state{"Casino_state"}, casino{c}, player{p}, background{b}, bet_amount{10},
+    : Menu_state{"Casino_state"}, casino{c}, player{p}, background{b}, bet_amount{0},
       spinning{false}, spin_timer{0.f}, result_text{}, spin_time{3.f}, pending_payout{0}, won{false},
       coin_texture{}, last_selected{-1}, flash_timer{0.f}
 {

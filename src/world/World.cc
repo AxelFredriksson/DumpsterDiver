@@ -180,12 +180,14 @@ World::World(std::string const &file_name, Game_Stats const& stats)
     coffee_texture = load_texture("resources/textures/items/coffee.png");
     cheese_texture = load_texture("resources/textures/items/cheese.png");
     beer_texture = load_texture("resources/textures/items/beer.png");
+    pickaxe_texture = load_texture("resources/textures/items/pickaxe.png");
     
     load_from_file(file_name);
     tile_map.update_light();
     sky_texture = load_texture("resources/textures/surface/sky.png");
     
     add_buildings();
+    player.add_tool(new Pickaxe(pickaxe_texture));
     //Nedan kommer initsiering av player. Möjligen kan vi flytta detta som konstuktions medlem senare
 }
 
@@ -230,7 +232,7 @@ void World::update(float dt)
     collect_powerups();
     check_collisions();
     
-    if(player.dig_request()) {dig_at_player();}
+    if(player.use_request()) { player.use_selected_tool(*this); }
     if(player.get_position().y <= 0.f)
     {
         camera.setCenter(camera.getCenter().x, 0.f);
@@ -574,7 +576,6 @@ void World::dig_at_player()
 
     block->hit(player.get_dig_damage());
     if(block->is_broken()) {remove_block(tile.y, tile.x);}
-
 }
 
 void World::collect_valuables()

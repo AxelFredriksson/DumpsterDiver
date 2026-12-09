@@ -39,6 +39,8 @@ public:
     Player const& get_player() const;
     Player& get_player();
     Building* building_at_player();
+    void dig_at_player();
+    void place_bomb(sf::Vector2f position);
 
     World(std::string const &file_name, Game_Stats const& stats);
     World(World const &) = delete;
@@ -91,6 +93,8 @@ private:
     sf::Texture cheese_texture{};
     sf::Texture beer_texture{};
     sf::Texture coffee_texture{};
+    sf::Texture pickaxe_texture{};
+    sf::Texture bomb_texture{};
 
     void add_block(int row, int col, Material material);
     void load_from_file(std::string const &file_name);
@@ -117,7 +121,6 @@ private:
     void draw_darkness(sf::RenderWindow& window) const;
 
     //Dig grejer
-    void dig_at_player();
     void remove_block(int row, int col);
 
     void collect_valuables();
