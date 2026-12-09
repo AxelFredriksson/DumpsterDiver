@@ -27,6 +27,9 @@ void Player::read_input(float dt)
     bool space{sf::Keyboard::isKeyPressed(sf::Keyboard::Space)};
     bool g{sf::Keyboard::isKeyPressed(sf::Keyboard::G)};
 
+    sf::Keyboard::Key const tool_keys[]{sf::Keyboard::Num1, sf::Keyboard::Num2,
+                                        sf::Keyboard::Num3, sf::Keyboard::Num4,
+                                        sf::Keyboard::Num5,};
     
     float speed{walk_speed};
     if (speed_boost_timer > 0.f)
@@ -34,7 +37,16 @@ void Player::read_input(float dt)
         speed *= speed_boost;
     }
 
-//Generella styningen av spelaren
+    // toolbar logik
+    for (int i{0}; i < 5; i++) 
+    {
+        if (sf::Keyboard::isKeyPressed(tool_keys[i])) 
+        {
+            toolbar.select(i);
+        }
+    }
+
+    //Generella styningen av spelaren
 
     if(a)
     {
@@ -101,20 +113,14 @@ void Player::read_input(float dt)
     }
     // Gräv logik
 
-    if(dig_cooldown_time > 0.f)
+    if(use_cooldown > 0.f)
     {
-        dig_cooldown_time -= dt;
+        use_cooldown -= dt;
     }
 
-    if(g && dig_cooldown_time <= 0.f)
+    if(g && use_cooldown <= 0.f)
     {
-        diging = true;
-        dig_cooldown_time = dig_time;
-        if (dig_boost_timer > 0.f)
-        {
-            dig_cooldown_time /= dig_boost;
-        }
-        dig_anim_timer = 4 * frame_duration;
+        use_requested = true;
     }
 
 }
@@ -191,6 +197,11 @@ bool Player::add_life()
     return false;
 }
 
+bool Player::add_tool(Tool* tool)
+{
+    return toolbar.add(tool);
+}
+
 int Player::get_lives() const
 {
     return lives;
@@ -252,11 +263,21 @@ void Player::upgrade_backpack(int extra_slots)
 
 //Dig funktioner
 
-bool Player::dig_request()
+bool Player::use_request()
 {
-    bool const requested{diging};
-    diging = false;
+    bool const requested{use_requested};
+    use_requested = false;
     return requested;
+}
+
+void Player::use_selected_tool(World& world)
+{
+    Tool* tool{toolbar.get_selected_tool()};
+    if (tool == nullptr) return;
+
+    tool->use(*this, world);
+    use_cooldown = tool->cooldown(*this);
+    toolbar.remove_empty();
 }
 
 sf::Vector2f Player::get_direction() const
@@ -293,6 +314,18 @@ bool Player::upgrade_tool()
     tool_level += 1;
     dig_time /= tool_boost;
     return true;
+}
+
+void Player::play_dig_animation()
+{
+    dig_anim_timer = 4 * frame_duration;
+}
+
+float Player::get_dig_time() const
+{
+    float time{dig_time};
+    if (dig_boost_timer > 0.f) { time /= dig_boost; }
+    return time;
 }
 
 

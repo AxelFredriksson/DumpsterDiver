@@ -15,7 +15,7 @@ public:
     Powerup(sf::Texture const& texture, sf::Vector2f position, Powerup_Stats const& stats);
     virtual ~Powerup() = default;
 
-    virtual void activate(Player& player) = 0;
+    virtual bool activate(Player& player) = 0;
     float get_duration() const;
 
     void on_collision(Player& player) override;
@@ -32,7 +32,7 @@ class Coffee : public Powerup
 public: 
     using Powerup::Powerup;
 protected:
-    void activate(Player& player) override;
+    bool activate(Player& player) override;
 };
 
 class Beer : public Powerup
@@ -40,7 +40,7 @@ class Beer : public Powerup
 public: 
     using Powerup::Powerup;
 protected:
-    void activate(Player& player) override;
+    bool activate(Player& player) override;
 };
 
 class Cheese : public Powerup
@@ -48,7 +48,7 @@ class Cheese : public Powerup
 public: 
     using Powerup::Powerup;
 protected:
-    void activate(Player& player) override;
+    bool activate(Player& player) override;
 };
 
 

@@ -1,10 +1,12 @@
 #ifndef PLAYER_H
 #define PLAYER_H
 #include "../Moving_Object.h"
+#include "./Tools/Tool.h"
 #include "Toolbar.h"
 #include "Backpack.h"
 #include <SFML/Graphics.hpp>
 
+class World;
 
 struct Player_Stats : Moving_Stats
 {
@@ -31,6 +33,7 @@ public:
     void take_damage(int damage);
     bool hit(int damage);
     bool add_life();
+    bool add_tool(Tool* tool);
     int get_lives() const;
     sf::Vector2f get_position() const;
 
@@ -44,8 +47,8 @@ public:
     int sell_backpack();
     void upgrade_backpack(int extra_slots);
 
-
-    bool dig_request();
+    bool use_request();
+    void use_selected_tool(World& world);
     sf::Vector2f get_direction() const;
     int get_dig_damage() const;
 
@@ -56,6 +59,9 @@ public:
     void boost_speed(float duration);
     void boost_dig(float duration);
     bool upgrade_tool();
+    
+    void play_dig_animation();
+    float get_dig_time() const;
 
 private:
     void read_input(float dt);
@@ -84,9 +90,10 @@ private:
     float climb_time;
 
     bool diging{false};
-    float dig_cooldown_time{0.f};
     float dig_time;
     int dig_damage;
+    float use_cooldown{0.f};
+    bool use_requested{false};
     
     float lantern_radius;
     sf::Vector2f start_pos;

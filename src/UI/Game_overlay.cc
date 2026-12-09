@@ -2,6 +2,7 @@
 #include "../objects/Moving_Objects/Player/Player.h"
 #include "../objects/Moving_Objects/Player/Backpack.h"
 #include "../objects/Moving_Objects/Player/Toolbar.h"
+#include "../objects/Moving_Objects/Player/Tools/Tool.h"
 #include <SFML/Graphics.hpp>
 #include <string>
 #include <cmath>
@@ -90,7 +91,7 @@ void Game_overlay::draw_toolbar(sf::RenderWindow& window, Toolbar const& toolbar
     float const x0{(static_cast<float>(window_size.x) - (n*side + (n-1)*gap)) / 2};
     float const y{static_cast<float>(window_size.y) - side - margin};
 
-    int const selected{toolbar.get_selected()};
+    int const selected{toolbar.get_selected_slot()};
 
     for (int i{0}; i < n; i++)
     {
@@ -111,6 +112,26 @@ void Game_overlay::draw_toolbar(sf::RenderWindow& window, Toolbar const& toolbar
 
         }
         window.draw(slot);
+
+        Tool* const tool{toolbar.get_tool(i)};
+        if (tool)
+        {
+            sf::Sprite icon{tool->get_icon()};
+            icon.setScale(4.f, 4.f);
+            float const icon_size{16.f * 4.f};
+            icon.setPosition(x + (side - icon_size) / 2.f,
+                             y + (side - icon_size) / 2.f);
+            window.draw(icon);
+
+            if (tool->get_count() > 1)
+            {
+                sf::Text count{std::to_string(tool->get_count()), font, 16};
+                sf::FloatRect b{count.getLocalBounds()};
+                count.setOrigin(b.left + b.width, b.top + b.height);
+                count.setPosition(x + side - 6.f, y + side - 6.f);
+                window.draw(count);
+            }
+        }
 
         sf::Text number{std::to_string(i+1), font, 16};
         number.setPosition(x + 8.f, y + 8.f);

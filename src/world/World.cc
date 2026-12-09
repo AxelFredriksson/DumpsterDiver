@@ -11,6 +11,8 @@
 #include "../objects/Moving_Objects/Enemy/Cockroach/Cockroach.h"
 #include "../objects/Moving_Objects/Enemy/Drunk_Student/Drunk_Student.h"
 #include "../objects/Moving_Objects/Bottle/Bottle.h"
+#include "../objects/Moving_Objects/Bomb/Bomb.h"
+#include "../objects/Moving_Objects/Player/Tools/Tool.h"
 
 
 void World::load_from_file(std::string const &file_name)
@@ -180,12 +182,15 @@ World::World(std::string const &file_name, Game_Stats const& stats)
     coffee_texture = load_texture("resources/textures/items/coffee.png");
     cheese_texture = load_texture("resources/textures/items/cheese.png");
     beer_texture = load_texture("resources/textures/items/beer.png");
-    
+    pickaxe_texture = load_texture("resources/textures/items/pickaxe.png");
+    bomb_texture = load_texture("resources/textures/items/bomb.png");
+
     load_from_file(file_name);
     tile_map.update_light();
     sky_texture = load_texture("resources/textures/surface/sky.png");
     
     add_buildings();
+    player.add_tool(new Pickaxe(pickaxe_texture));
     //Nedan kommer initsiering av player. Möjligen kan vi flytta detta som konstuktions medlem senare
 }
 
@@ -213,9 +218,13 @@ void World::update(float dt)
     {
         move_and_collide(*enemy, dt);
     }
+    for (Bomb* bomb : bombs)
+    {
+        move_and_collide(*bomb, dt);
+    }
 
+    update_bombs();
     update_drunk_student(dt);
-
 
     //Dessa rader flyttar objekt från "väntelistan till riktiga listan"
     objects.insert(objects.end(), 
@@ -230,13 +239,7 @@ void World::update(float dt)
     collect_powerups();
     check_collisions();
     
-    if(player.dig_request())
-     {
-        if (!attack_enemies())
-        {
-            dig_at_player();
-        }
-     }
+    if(player.use_request()) { player.use_selected_tool(*this); }
     if(player.get_position().y <= 0.f)
     {
         camera.setCenter(camera.getCenter().x, 0.f);
@@ -245,8 +248,6 @@ void World::update(float dt)
     {
         camera.setCenter(camera.getCenter().x, player.get_position().y);
     }
-    
-    
 }
 
 
@@ -405,7 +406,8 @@ void World::add_buildings()
     sf::Vector2f shop_size{shop_texture.getSize()};
     sf::Vector2f casino_size{casino_texture.getSize()};
 
-    Shop* shop{new Shop{shop_texture, {margin, -shop_size.y}, stats.coffee.duration, stats.beer.duration}};
+    Shop* shop{new Shop{shop_texture, {margin, -shop_size.y}, stats.coffee.duration, stats.beer.duration,
+                        Shop_Textures{coffee_texture, beer_texture, bomb_texture}}};
     Casino* casino{new Casino{casino_texture, {view_width - casino_size.x - margin, -casino_size.y}}};
 
     objects.push_back(shop);
@@ -630,7 +632,71 @@ bool World::attack_enemies()
     }
 
     return hit;
+}
 
+void World::place_bomb(sf::Vector2f position)
+{
+    Bomb* bomb{new Bomb{bomb_texture, position, stats.bomb}};
+    new_objects.push_back(bomb);
+    bombs.push_back(bomb);
+}
+
+void World::update_bombs()
+{
+    std::vector<Bomb*> exploded{};
+    for (Bomb* bomb : bombs)
+    {
+        if (bomb->has_exploded())
+        {
+            explode(*bomb);
+            exploded.push_back(bomb);
+        }
+    }
+
+    for (Bomb* bomb: exploded)
+    {
+        bombs.erase(std::remove(bombs.begin(), bombs.end(), bomb), bombs.end());
+        objects.erase(std::remove(objects.begin(), objects.end(), bomb), objects.end());
+        delete bomb;
+    }
+}
+
+void World::explode(Bomb const& bomb)
+{
+    sf::FloatRect const b{bomb.get_bounds()};
+    sf::Vector2f const center{b.left + b.width / 2.f, b.top + b.height / 2.f};
+    sf::Vector2i const tile{tile_map.tile_at(center)};
+    int const reach{static_cast<int>(std::ceil(bomb.get_radius()))};
+
+    for (int row{tile.y - reach}; row <= tile.y + reach; row++)
+    {
+        for (int col{tile.x - reach}; col <= tile.x + reach; col++)
+        {
+            if (row < 0 || row >= Tile_Map::grid_height ||
+                col < 0 || col >= Tile_Map::grid_width)
+            {
+                continue; // ifall bomben placeras i kanterna av kartan, gör inget för de tilesen
+            }
+
+            if (std::hypot(row - tile.y, col - tile.x) > bomb.get_radius())
+            {
+                continue; // rund sprängradie
+            }
+
+            Block* block{tile_map.block_at(row, col)};
+            if (block == nullptr) continue;
+
+
+            block ->hit(bomb.get_damage());
+            if (block->is_broken()) remove_block(row, col);
+        }
+    }
+
+    sf::Vector2f const diff{player.get_position() - center};
+    if (std::hypot(diff.x, diff.y) / Tile_Map::tile_size <= bomb.get_radius())
+    {
+        player.hit(1);
+    }
 }
 
 void World::collect_valuables()
