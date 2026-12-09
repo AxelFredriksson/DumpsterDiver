@@ -103,7 +103,6 @@ private:
     float lantern_light(int row, int col) const;
 
     void add_cockroach(int row, int col);
-    //void add_drunk_student(int row, int col);
     void spawn_drunk_student();
     void update_drunk_student(float dt);
     void remove_drunk_student();
@@ -116,9 +115,11 @@ private:
 
     void draw_darkness(sf::RenderWindow& window) const;
 
-    //Dig grejer
+    //Dig och atack grejer
     void dig_at_player();
+    bool attack_enemies();
     void remove_block(int row, int col);
+    sf::Vector2i tile_front_of_player();
 
     void collect_valuables();
     void collect_powerups();

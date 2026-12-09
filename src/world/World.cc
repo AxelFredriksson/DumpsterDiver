@@ -230,7 +230,13 @@ void World::update(float dt)
     collect_powerups();
     check_collisions();
     
-    if(player.dig_request()) {dig_at_player();}
+    if(player.dig_request())
+     {
+        if (!attack_enemies())
+        {
+            dig_at_player();
+        }
+     }
     if(player.get_position().y <= 0.f)
     {
         camera.setCenter(camera.getCenter().x, 0.f);
@@ -449,12 +455,16 @@ void World::update_drunk_student(float dt)
 
 void World::remove_drunk_student()
 {
-    objects.erase(std::remove(objects.begin(), objects.end(), drunk_student), objects.end());
-    enemies.erase(std::remove(enemies.begin(), enemies.end(), drunk_student), enemies.end());
+    if (drunk_student != nullptr)
+    {
+        objects.erase(std::remove(objects.begin(), objects.end(), drunk_student), objects.end());
+        enemies.erase(std::remove(enemies.begin(), enemies.end(), drunk_student), enemies.end());
 
-    delete drunk_student;
+        delete drunk_student;
 
-    drunk_student = nullptr;
+        drunk_student = nullptr;
+    }
+    
 }
 
 
@@ -558,23 +568,68 @@ void World::resolve_x(Moving_Object& object)
 }
 
 //Dig grejer
-
-void World::dig_at_player()
+sf::Vector2i World::tile_front_of_player() //Hjälpfunktion för att hitta target
 {
-    sf::FloatRect const bounds{player.get_bounds()};
+   sf::FloatRect const bounds{player.get_bounds()};
     sf::Vector2f const center{bounds.left + bounds.width / 2.f,
                               bounds.top + bounds.height / 2.f};
     sf::Vector2f const direction{player.get_direction()};
     sf::Vector2f const target{center.x + direction.x * (bounds.width / 2.f + 1.f),
-                              center.y + direction.y * (bounds.height / 2.f + 1.f)};
-    sf::Vector2i const tile{tile_map.tile_at(target)};
+                              center.y + direction.y * (bounds.height / 2.f + 1.f)}; 
 
+    return tile_map.tile_at(target);
+}
+
+void World::dig_at_player()
+{
+    sf::Vector2i const tile{tile_front_of_player()};
     Block* block{tile_map.block_at(tile.y, tile.x)};
 
     if(block == nullptr) {return;}
 
     block->hit(player.get_dig_damage());
     if(block->is_broken()) {remove_block(tile.y, tile.x);}
+}
+
+bool World::attack_enemies()
+{
+    //Tiles framför spelaren
+   sf::Vector2i const tile{tile_front_of_player()};
+   float const size{static_cast<float>(Tile_Map::tile_size)};
+    sf::FloatRect const attack{tile_map.position_of(tile.y, tile.x), {size + 16.f, size}};
+
+    //Skadar fiender
+    bool hit{false};
+    std::vector<Enemy*> dead_enemy{};
+
+    for (Enemy* enemy : enemies) //Kollar om atacken är i range och skadar fenden
+    {
+        if (enemy->get_bounds().intersects(attack))
+        {
+            hit = true;
+            enemy->take_damage(1);
+            
+            if (enemy->is_dead())
+            {
+                dead_enemy.push_back(enemy);
+            }
+        }
+    }
+
+    //Ta bort fienden
+    for (Enemy* enemy : dead_enemy)
+    {
+        if (enemy == drunk_student)
+        {
+            drunk_student = nullptr;
+        }
+
+        enemies.erase(std::remove(enemies.begin(), enemies.end(), enemy), enemies.end());
+        objects.erase(std::remove(objects.begin(), objects.end(), enemy), objects.end());
+        delete enemy;
+    }
+
+    return hit;
 
 }
 
