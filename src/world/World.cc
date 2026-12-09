@@ -286,7 +286,7 @@ void World::check_collisions()
             bottle_to_remove.push_back(bottle);
         }
 
-        else if (bottle->get_bounds().top > map_bottom)
+        else if (bottle->get_bounds().top + 16.f > map_bottom)
         {
             bottle_to_remove.push_back(bottle);
         }

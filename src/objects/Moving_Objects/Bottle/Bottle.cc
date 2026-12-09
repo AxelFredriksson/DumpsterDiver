@@ -11,6 +11,11 @@ Bottle::Bottle(sf::Texture const& texture, sf::Vector2f position,
 
 void Bottle::update(float dt)
 {
+    if (velocity.y > 50.f)
+    {
+        velocity.y = 50.f;
+    }
+
     move(dt);
 }
 
