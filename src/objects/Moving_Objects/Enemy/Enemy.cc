@@ -12,6 +12,11 @@ void Enemy::take_damage(int damage)
     enemy_health -= damage;
 }
 
+bool Enemy::is_dead()
+{
+    return enemy_health <= 0;
+}
+
 void Enemy::on_collision(Player& player)
 {
     player.hit(enemy_damage);
