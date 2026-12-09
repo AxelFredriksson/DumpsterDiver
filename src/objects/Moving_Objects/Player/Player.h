@@ -44,6 +44,7 @@ public:
     int sell_backpack();
     void upgrade_backpack(int extra_slots);
 
+
     bool dig_request();
     sf::Vector2f get_direction() const;
     int get_dig_damage() const;

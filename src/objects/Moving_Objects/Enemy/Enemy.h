@@ -18,6 +18,7 @@ class Enemy : public Moving_Object
 
     virtual void on_collision(Player& Player);
     void take_damage(int damage);
+    bool is_dead();
     
 
 
