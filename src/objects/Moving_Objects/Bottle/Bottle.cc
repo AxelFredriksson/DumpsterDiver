@@ -19,8 +19,3 @@ int Bottle::get_damage() const
 {
     return damage;
 }
-
-bool Bottle::is_expired() const
-{
-    return lifetime <= 0.f;
-}

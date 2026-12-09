@@ -6,7 +6,6 @@
 struct Bottle_Stats : Moving_Stats
 {
     int damage{1};
-    float lifetime{3.f};
 };
 
 class Bottle : public Moving_Object
@@ -17,11 +16,9 @@ class Bottle : public Moving_Object
         
     void update(float dt) override;
     int get_damage() const;
-    bool is_expired() const;
 
     private:
     int damage;
-    float lifetime;
 
 };
 
