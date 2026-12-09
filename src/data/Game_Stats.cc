@@ -70,7 +70,6 @@ static void read_bottle_stat(std::string const& key, std::istringstream& iss, Bo
 {
     if (read_moving_stat(key, iss, s)) {return;}
     if (key == "damage") {iss >> s.damage;}
-    else if (key == "lifetime") {iss >> s.lifetime;}
     else {throw std::runtime_error{"Okänd egenskap för bottle: " + key};}
 }
 

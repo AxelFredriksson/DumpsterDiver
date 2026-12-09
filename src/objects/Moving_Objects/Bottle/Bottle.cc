@@ -3,7 +3,7 @@
 Bottle::Bottle(sf::Texture const& texture, sf::Vector2f position,
                 Bottle_Stats const& stats)
     : Moving_Object {texture, position, stats},
-        damage {stats.damage}, lifetime {stats.lifetime}
+        damage {stats.damage}
 {
     uses_gravity = true;
     sprite.setOrigin(8.f, 8.f);
@@ -12,7 +12,6 @@ Bottle::Bottle(sf::Texture const& texture, sf::Vector2f position,
 void Bottle::update(float dt)
 {
     move(dt);
-    lifetime -= dt;
 }
 
 int Bottle::get_damage() const

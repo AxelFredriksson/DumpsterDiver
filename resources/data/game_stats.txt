@@ -33,7 +33,6 @@ drunk_student  health        2
 bottle         uses_gravity  1
 bottle         gravity       120
 bottle         damage        1
-bottle         lifetime      3
 
 carton         health        1
 plastic        health        2

@@ -276,6 +276,7 @@ void World::check_collisions()
     }
 
     std::vector<Bottle*> bottle_to_remove{};
+    float const map_bottom{tile_map.position_of(Tile_Map::grid_height, 0).y}; //Kartans botten
 
     for (Bottle* bottle : bottles)
     {
@@ -285,7 +286,7 @@ void World::check_collisions()
             bottle_to_remove.push_back(bottle);
         }
 
-        else if (bottle->is_expired())
+        else if (bottle->get_bounds().top > map_bottom)
         {
             bottle_to_remove.push_back(bottle);
         }
