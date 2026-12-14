@@ -7,7 +7,7 @@ Tile_Map::Tile_Map()
     : tiles(grid_width * grid_height), ground_level{0}
 {
     ladder_texture.loadFromFile("resources/textures/tiles/ladder.png");
-    background_texture.loadFromFile("resources/textures/tiles/container_bg.png");
+    background_texture.loadFromFile("resources/textures/tiles/container_bg_galler2.png");
     background_texture.setRepeated(true);
 }
 

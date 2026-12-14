@@ -169,7 +169,7 @@ World::World(std::string const &file_name, Game_Stats const& stats)
         player{player_texture, stats.player.start_pos, stats.player}
 {
     carton_texture = load_texture("resources/textures/tiles/carton.png");
-    plastic_texture = load_texture("resources/textures/tiles/plastic.png");
+    plastic_texture = load_texture("resources/textures/tiles/plastic2.png");
     metal_texture = load_texture("resources/textures/tiles/metal.png");
     cockroach_texture = load_texture("resources/textures/enemy/cockroach_2.png");
     drunk_student_texture = load_texture("resources/textures/enemy/drunk_student.png");

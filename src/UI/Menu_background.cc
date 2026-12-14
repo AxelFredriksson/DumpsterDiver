@@ -53,9 +53,9 @@ void Menu_background::render(std::string const& map_file)
     sf::Texture sky{load_texture("resources/textures/surface/sky.png")};
     sf::Texture shop{load_texture("resources/textures/surface/shop.png")};
     sf::Texture casino{load_texture("resources/textures/surface/casino.png")};
-    sf::Texture bg{load_texture("resources/textures/tiles/container_bg.png")};
+    sf::Texture bg{load_texture("resources/textures/tiles/container_bg_galler2.png")};
     sf::Texture carton{load_texture("resources/textures/tiles/carton.png")};
-    sf::Texture plastic{load_texture("resources/textures/tiles/plastic.png")};
+    sf::Texture plastic{load_texture("resources/textures/tiles/plastic2.png")};
     sf::Texture metal{load_texture("resources/textures/tiles/metal.png")};
     sf::Texture ladder{load_texture("resources/textures/tiles/ladder.png")};
     bg.setRepeated(true);
