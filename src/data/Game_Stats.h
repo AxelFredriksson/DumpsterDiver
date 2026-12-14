@@ -14,6 +14,7 @@
 struct Game_Settings
 {
     float round_time{300.f};
+    int seed{-1};
 };
 
 struct Game_Stats
