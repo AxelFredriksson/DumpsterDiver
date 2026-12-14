@@ -13,6 +13,7 @@ Shop::Shop(sf::Texture const& texture, sf::Vector2f position, Shop_Stats const& 
     sf::Texture const& beer_icon{icons.beer};
     sf::Texture const& bomb_icon{icons.bomb};
     int const slots{stats.backpack_slots};
+    float const extra_time{stats.time_amount};
 
     items.push_back({"Upgrade backpack", stats.backpack_price,
          [slots](Player& player){ player.upgrade_backpack(slots); return true; }, 2.f});
@@ -22,6 +23,8 @@ Shop::Shop(sf::Texture const& texture, sf::Vector2f position, Shop_Stats const& 
          [&bomb_icon](Player& player){ return player.add_tool(new Bomb_tool{bomb_icon, 1}); }});
     items.push_back({"Extra life", stats.life_price,
          [](Player& player){ return player.add_life(); }});
+    items.push_back({"Extra time", stats.time_price,
+    [extra_time](Player& player){return player.add_time(extra_time);}, 2.f});
     items.push_back({"Coffee", stats.coffee_price,
          [&coffee_icon, coffee_duration](Player& player){ return player.add_tool(new Coffee_tool{coffee_icon, 1, coffee_duration}); }});
     items.push_back({"Beer", stats.beer_price,

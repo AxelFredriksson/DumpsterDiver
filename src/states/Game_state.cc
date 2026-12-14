@@ -72,6 +72,7 @@ bool Game_state::is_finished() const
 
 bool Game_state::update_in_background(float dt) 
 {
+    time_left += world.get_player().take_bonus_time();
     time_left -= dt;
 
     if (time_left <= 0)

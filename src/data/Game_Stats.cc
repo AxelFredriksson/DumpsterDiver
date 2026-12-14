@@ -121,6 +121,8 @@ static void read_shop_stat(std::string const& key, std::istringstream& iss, Shop
     else if (key == "life_price")     {iss >> s.life_price;}
     else if (key == "coffee_price")   {iss >> s.coffee_price;}
     else if (key == "beer_price")     {iss >> s.beer_price;}
+    else if (key == "time_price")  {iss >> s.time_price;}
+    else if (key == "time_amount") {iss >> s.time_amount;}
     else {throw std::runtime_error{"Okänd egenskap för shop: " + key};}
 }
 
