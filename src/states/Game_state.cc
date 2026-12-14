@@ -12,7 +12,7 @@
 
 Game_state::Game_state(std::string const& file_path, int seed)
     : State{"Game_state"}, world{get_file(file_path, seed), game_stats()}, game_overlay{},
-      time_left{game_stats().game.round_time}, score{0}, pause_requested{false}, interact_requested{false},
+      time_left{game_stats().game.round_time}, pause_requested{false}, interact_requested{false},
       game_over{false}, finished{false}
 {}
 
@@ -47,7 +47,7 @@ State* Game_state::get_next_state()
 {
     if (game_over)
     {
-        return new Game_over_state(score, *this);
+        return new Game_over_state(world.get_player().get_money(), *this);
     }
     if (pause_requested) 
     {
