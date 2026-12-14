@@ -47,7 +47,7 @@ State* Game_state::get_next_state()
 {
     if (game_over)
     {
-        return new Game_over_state(world.get_player().get_money(), *this);
+        return new Game_over_state(world.get_player().get_total_earned(), *this);
     }
     if (pause_requested) 
     {

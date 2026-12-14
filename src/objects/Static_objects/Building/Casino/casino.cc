@@ -35,6 +35,11 @@ int Casino::play(Player& player, int amount)
     int winnings{0};
     if (player.spend(amount)) { winnings = bet(amount); }
 
+    if (winnings > 0)
+    {
+        player.add_earned(winnings - amount);
+    }
+
     return winnings;
 }
 

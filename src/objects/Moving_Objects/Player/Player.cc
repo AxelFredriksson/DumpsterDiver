@@ -233,6 +233,19 @@ void Player::add_money(int amount)
     }
 }
 
+int Player::get_total_earned() const
+{
+    return total_earned;
+}
+
+void Player::add_earned(int amount)
+{
+    if (amount > 0)
+    {
+        total_earned += amount;
+    }
+}
+
 bool Player::spend(int amount)
 {
     bool paid{false};
@@ -255,6 +268,7 @@ int Player::sell_backpack()
 {
     int earned{backpack.remove_all()};
     money += earned;
+    total_earned += earned;
     return earned;
 
 }

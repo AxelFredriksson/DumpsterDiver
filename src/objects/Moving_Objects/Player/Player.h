@@ -46,6 +46,8 @@ public:
 
     int get_money() const;
     void add_money(int amount);
+    int get_total_earned() const;
+    void add_earned(int amount);
     bool spend(int amount);
     bool pick_up(int value);
     int sell_backpack();
@@ -76,6 +78,7 @@ private:
     int lives;
     int max_lives;
     int money;
+    int total_earned{0};
     float invincible_time;
     float invincible_timer{0.f};
 
