@@ -9,7 +9,8 @@
 static void read_game_settings(std::string const& key, std::istringstream& iss, Game_Settings& s)
 {
     if(key == "round_time") {iss >> s.round_time;}
-    else {throw std::runtime_error("Inläsning av round_time felaktik.");}
+    else if (key == "seed") {iss >> s.seed;}
+    else {throw std::runtime_error("Inläsning av round_time felaktik.");};
 }
 
 //Inläsning av moving objects nedan gemensamma egenskaper

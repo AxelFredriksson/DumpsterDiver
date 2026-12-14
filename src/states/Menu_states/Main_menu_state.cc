@@ -6,9 +6,9 @@
 #include <SFML/Graphics.hpp>
 
 Main_menu_state::Main_menu_state()
-    : Menu_state{"Main_menu_state"}, seed{1}, background{"resources/data/maps/map1.txt"}
+    : Menu_state{"Main_menu_state"}, background{"resources/data/maps/map1.txt"}
 {
-    add("Start Game", [this]() {return new Game_state{"resources/data/maps/", seed};});
+    add("Start Game", [this]() {return new Game_state{"resources/data/maps/", Game_state::get_map()};});
     add("Highscores", [this](){return new Highscore_state{*this};});
     add("Quit", [this]() {finished = true; return nullptr;});
 }

@@ -19,7 +19,8 @@ public:
     State* get_next_state() override;
     bool is_finished() const override;
     bool update_in_background(float dt) override;
-
+    
+    static int get_map();
     void quit();
 
 private:
@@ -30,6 +31,8 @@ private:
     bool interact_requested;
     bool game_over;
     bool finished;
+
+    static constexpr int map_count{30};
 
     std::string get_file(std::string const& file_path, int seed) const;
 };

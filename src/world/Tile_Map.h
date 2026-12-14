@@ -26,7 +26,7 @@ class Tile_Map
 
     static constexpr int tile_size {16};  // in pixels.
     static constexpr int grid_width {20};   // in tile_size, defined above. 
-    static constexpr int grid_height {100}; // in tile_size, defined above. 
+    static constexpr int grid_height {200}; // in tile_size, defined above. 
 
     Tile_Map();
 

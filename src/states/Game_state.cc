@@ -9,6 +9,8 @@
 #include <string>
 #include <stdexcept>
 #include <cmath>
+#include <chrono>
+#include <random>
 
 Game_state::Game_state(std::string const& file_path, int seed)
     : State{"Game_state"}, world{get_file(file_path, seed), game_stats()}, game_overlay{},
@@ -82,6 +84,17 @@ bool Game_state::update_in_background(float dt)
         return false;
     }
     return true;
+}
+
+int Game_state::get_map() {
+    int seed{game_stats().game.seed};
+
+    if (seed < 1) {
+        static std::mt19937 rng{static_cast<unsigned>(std::chrono::steady_clock::now().time_since_epoch().count())};
+        std::uniform_int_distribution<int> pick{1, map_count};
+        return pick(rng);
+    }
+    return seed % map_count;
 }
 
 void Game_state::quit()

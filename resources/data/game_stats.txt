@@ -1,6 +1,7 @@
 # typ          egenskap      värde
 
 game           round_time    300
+game           seed          0
 
 player         uses_gravity  1
 player         gravity       120

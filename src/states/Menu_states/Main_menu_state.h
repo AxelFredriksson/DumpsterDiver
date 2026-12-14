@@ -14,7 +14,6 @@ public:
     void draw(sf::RenderWindow& window) override;
 
 private:
-    int seed;
     Menu_background background;
 };
 
