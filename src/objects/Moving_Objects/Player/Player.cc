@@ -35,9 +35,11 @@ void Player::read_input(float dt)
                                         sf::Keyboard::Num5,};
     
     float speed{walk_speed};
+    float climb{climb_speed};
     if (speed_boost_timer > 0.f)
     {
         speed *= speed_boost;
+        climb *= speed_boost;
     }
 
     // toolbar logik
@@ -97,7 +99,7 @@ void Player::read_input(float dt)
         
         if(w)
         {
-            velocity.y = -climb_speed;
+            velocity.y = -climb;
         }
         else
         {
