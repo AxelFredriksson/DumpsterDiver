@@ -5,20 +5,27 @@
 
 #include <vector>
 
-Shop::Shop(sf::Texture const& texture, sf::Vector2f position, float coffee_duration, float beer_duration,
-           Shop_Textures const& icons)
+Shop::Shop(sf::Texture const& texture, sf::Vector2f position, Shop_Stats const& stats,
+            float coffee_duration, float beer_duration, Shop_Textures const& icons)
     : Building{texture, position}, items{}
 {
     sf::Texture const& coffee_icon{icons.coffee};
     sf::Texture const& beer_icon{icons.beer};
     sf::Texture const& bomb_icon{icons.bomb};
+    int const slots{stats.backpack_slots};
 
-    items.push_back({"Upgrade backpack", 50, [](Player& player){ player.upgrade_backpack(5); return true; }});
-    items.push_back({"Upgrade tool", 50, [](Player& player){ return player.upgrade_tool();}});
-    items.push_back({"Bomb", 30, [&bomb_icon](Player& player){ return player.add_tool(new Bomb_tool{bomb_icon, 1}); }});
-    items.push_back({"Extra life", 100, [](Player& player){ return player.add_life(); }});
-    items.push_back({"Coffee", 15, [&coffee_icon, coffee_duration](Player& player){ return player.add_tool(new Coffee_tool{coffee_icon, 1, coffee_duration}); }});
-    items.push_back({"Beer", 15, [&beer_icon, beer_duration](Player& player){ return player.add_tool(new Beer_tool{beer_icon, 1, beer_duration}); }});
+    items.push_back({"Upgrade backpack", stats.backpack_price,
+         [slots](Player& player){ player.upgrade_backpack(slots); return true; }});
+    items.push_back({"Upgrade tool", stats.tool_price,
+         [](Player& player){ return player.upgrade_tool();}});
+    items.push_back({"Bomb", stats.bomb_price,
+         [&bomb_icon](Player& player){ return player.add_tool(new Bomb_tool{bomb_icon, 1}); }});
+    items.push_back({"Extra life", stats.life_price,
+         [](Player& player){ return player.add_life(); }});
+    items.push_back({"Coffee", stats.coffee_price,
+         [&coffee_icon, coffee_duration](Player& player){ return player.add_tool(new Coffee_tool{coffee_icon, 1, coffee_duration}); }});
+    items.push_back({"Beer", stats.beer_price,
+         [&beer_icon, beer_duration](Player& player){ return player.add_tool(new Beer_tool{beer_icon, 1, beer_duration}); }});
 
     // Upgrade tool
     // Bomb

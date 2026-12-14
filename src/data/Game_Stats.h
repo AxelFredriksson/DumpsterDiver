@@ -9,6 +9,7 @@
 #include "../objects/Static_objects/Valuable/valuable.h"
 #include "../objects/Static_objects/Powerup/powerup.h"
 #include "../objects/Moving_Objects/Bomb/Bomb.h"
+#include "../objects/Static_objects/Building/Shop/shop.h"
 
 struct Game_Settings
 {
@@ -33,6 +34,7 @@ struct Game_Stats
     Powerup_Stats beer{};
     Powerup_Stats cheese{};
     Bomb_Stats bomb{};
+    Shop_Stats shop{};
 }; 
 
 Game_Stats read_game_stats(std::string const& file_name);

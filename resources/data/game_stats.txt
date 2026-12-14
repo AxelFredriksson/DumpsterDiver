@@ -59,3 +59,11 @@ bomb           gravity       120
 bomb           fuse_time     2
 bomb           radius        1.5
 bomb           damage        3
+
+shop           backpack_price  50
+shop           backpack_slots  5
+shop           tool_price      50
+shop           bomb_price      30
+shop           life_price      100
+shop           coffee_price    15
+shop           beer_price      15

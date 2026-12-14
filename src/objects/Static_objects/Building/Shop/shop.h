@@ -14,11 +14,22 @@ struct Shop_Textures
     sf::Texture const& bomb;
 };
 
+struct Shop_Stats
+{
+    int backpack_price{50};
+    int backpack_slots{5};
+    int tool_price{50};
+    int bomb_price{30};
+    int life_price{100};
+    int coffee_price{15};
+    int beer_price{15};
+};
+
 class Shop : public Building
 {
 public:
-    Shop(sf::Texture const& texture, sf::Vector2f position, float coffee_duration, float beer_duration, 
-         Shop_Textures const& icons);
+    Shop(sf::Texture const& texture, sf::Vector2f position, Shop_Stats const& stats,
+            float coffee_duration, float beer_duration, Shop_Textures const& icons);
 
     void on_collision(Player&) override;
     State* open_menu(Player& player, State& background) override;

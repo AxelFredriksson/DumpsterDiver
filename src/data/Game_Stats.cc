@@ -104,10 +104,24 @@ static void read_valuable_stat(std::string const& key, std::istringstream& iss, 
     else {throw std::runtime_error{"Okänd egenskap för valuable: " + key};}
 }
 
+//Inläsning för powerups
 static void read_powerup_stat(std::string const& key, std::istringstream& iss, Powerup_Stats& s)
 {
     if (key == "duration") {iss >> s.duration;}
     else {throw std::runtime_error{"Okänd egenskap för powerup: " + key};}
+}
+
+//Inläsning för shop
+static void read_shop_stat(std::string const& key, std::istringstream& iss, Shop_Stats& s)
+{
+    if      (key == "backpack_price") {iss >> s.backpack_price;}
+    else if (key == "backpack_slots") {iss >> s.backpack_slots;}
+    else if (key == "tool_price")     {iss >> s.tool_price;}
+    else if (key == "bomb_price")     {iss >> s.bomb_price;}
+    else if (key == "life_price")     {iss >> s.life_price;}
+    else if (key == "coffee_price")   {iss >> s.coffee_price;}
+    else if (key == "beer_price")     {iss >> s.beer_price;}
+    else {throw std::runtime_error{"Okänd egenskap för shop: " + key};}
 }
 
 //=============================================================================
@@ -149,6 +163,7 @@ Game_Stats read_game_stats(std::string const& file_name)
         else if (type == "cheese") {read_powerup_stat(key, iss, stats.cheese);}
         else if (type == "beer") {read_powerup_stat(key, iss, stats.beer);}
         else if (type == "bomb") {read_bomb_stats(key, iss, stats.bomb);}
+        else if (type == "shop") {read_shop_stat(key, iss, stats.shop);}
         else
         {
             throw std::runtime_error{"Ökänd typ " + type};

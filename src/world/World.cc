@@ -406,7 +406,7 @@ void World::add_buildings()
     sf::Vector2f shop_size{shop_texture.getSize()};
     sf::Vector2f casino_size{casino_texture.getSize()};
 
-    Shop* shop{new Shop{shop_texture, {margin, -shop_size.y}, stats.coffee.duration, stats.beer.duration,
+    Shop* shop{new Shop{shop_texture, {margin, -shop_size.y}, stats.shop, stats.coffee.duration, stats.beer.duration,
                         Shop_Textures{coffee_texture, beer_texture, bomb_texture}}};
     Casino* casino{new Casino{casino_texture, {view_width - casino_size.x - margin, -casino_size.y}}};
 
