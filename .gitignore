@@ -5,6 +5,7 @@ a.out
 .vscode/
 .idea/
 .DS_Store
+resources/data/highscore.txt
 
 # exekverbara filer, skapas vid kompilering
 /play

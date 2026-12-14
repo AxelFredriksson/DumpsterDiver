@@ -16,6 +16,7 @@ public:
 private:
     int final_score;
     Game_state& ended_game;
+    int placement;
 };
 
 #endif

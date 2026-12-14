@@ -153,8 +153,10 @@ sf::FloatRect Menu_state::draw_frame(sf::RenderWindow& window, State& background
 
     // titel och pengar
     draw_text(window, title, text_size, accent, {panel.left + margin, panel.top + margin}, {0.f, 0.f});
-    draw_text(window, std::to_string(money), text_size, accent, {panel.left + panel.width - margin, panel.top + margin}, {1.f, 0.f});
-
+    if (money >= 0)
+    {
+        draw_text(window, std::to_string(money), text_size, accent, {panel.left + panel.width - margin, panel.top + margin}, {1.f, 0.f});
+    }
     // avdelare
     sf::RectangleShape div{{panel.width - 2*margin, 4.f}};
     div.setFillColor(accent);
