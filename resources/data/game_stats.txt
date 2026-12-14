@@ -16,9 +16,9 @@ player         dig_damage    1
 player         lantern_radius 6
 player         max_lives       3
 player         invincible_time 1.5
-player         speed_boost     1.3
-player         dig_boost       1.5
-player         tool_boost      1.3
+player         speed_boost     2
+player         dig_boost       2
+player         tool_boost      2
 player         max_tool_level  3
 
 cockroach      uses_gravity  1
@@ -45,8 +45,8 @@ plastic        health        2
 metal          health        4
 
 cap            value         1
-can            value         2
-coin           value         5
+can            value         3
+coin           value         8
 watch          value         20
 diamond        value         50
 
@@ -56,14 +56,14 @@ coffee         duration      15
 
 bomb           uses_gravity  1
 bomb           gravity       120
-bomb           fuse_time     2
-bomb           radius        1.5
-bomb           damage        3
+bomb           fuse_time     3
+bomb           radius        2
+bomb           damage        10
 
-shop           backpack_price  50
+shop           backpack_price  40
 shop           backpack_slots  5
-shop           tool_price      50
-shop           bomb_price      30
-shop           life_price      100
+shop           tool_price      60 
+shop           bomb_price      25
+shop           life_price      25
 shop           coffee_price    15
-shop           beer_price      15
+shop           beer_price      20

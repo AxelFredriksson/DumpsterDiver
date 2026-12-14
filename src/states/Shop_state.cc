@@ -4,15 +4,13 @@
 #include "../objects/Static_objects/Building/Shop/shop.h"
 
 Shop_state::Shop_state(Shop& s, Player& p, State& b)
-    : Menu_state{"Shop_state"}, shop{s}, player{p}, background{b}, prices{}
+    : Menu_state{"Shop_state"}, shop{s}, player{p}, background{b}
 {
-    add_row("Sell", 0, [this]() { shop.sell(player); return nullptr; });
+    add("Sell", [this]() { shop.sell(player); return nullptr; });
 
-    std::vector<Shop::Item> const& items{shop.get_items()};
-    for (unsigned int i{0}; i < items.size(); i++)
+    for (unsigned int i{0}; i < shop.get_items().size(); i++)
     {
-        Shop::Item const& item{items.at(i)}; 
-        add_row(item.label, item.price, [this, i](){ shop.buy(i, player); return nullptr; });
+        add(shop.get_items().at(i).label, [this, i](){ shop.buy(i, player); return nullptr; });
     }
 }
 
@@ -53,17 +51,17 @@ void Shop_state::draw(sf::RenderWindow& window)
 
         draw_text(window, entry_string(i), text_size, gold, {content.left + 3 * margin, text_y}, {0.f, 0.f});
 
-        if (prices.at(i) > 0)
+        if (i > 0)
         {
-            draw_text(window, std::to_string(prices[i]), text_size, gold, {content.left + content.width - margin, text_y}, {1.f, 0.f});
+            draw_text(window, std::to_string(shop.get_price(i-1)), text_size, gold, {content.left + content.width - margin, text_y}, {1.f, 0.f});
         }
 
         y += row_height;
     }
 }
 
-void Shop_state::add_row(std::string const& label, int price, Action action)
-{
-    add(label, action);
-    prices.push_back(price);
-}
+// void Shop_state::add_row(std::string const& label, int price, Action action)
+// {
+//     add(label, action);
+//     prices.push_back(price);
+// }

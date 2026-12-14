@@ -39,13 +39,15 @@ public:
         std::string label;
         int price;
         std::function<bool(Player&)> effect;
+        float price_increase{1.f};
     };
 
     std::vector<Item> const& get_items() const;
     bool buy(unsigned int i, Player& player);
     void sell(Player& player);
+    int get_price(int i) const;
 
-    void upgrade_backpack(Player& player, unsigned int slots);
+    // void upgrade_backpack(Player& player, unsigned int slots);
     
 private:
     std::vector<Item> items{};

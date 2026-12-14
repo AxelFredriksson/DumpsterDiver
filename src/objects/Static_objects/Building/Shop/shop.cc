@@ -15,9 +15,9 @@ Shop::Shop(sf::Texture const& texture, sf::Vector2f position, Shop_Stats const& 
     int const slots{stats.backpack_slots};
 
     items.push_back({"Upgrade backpack", stats.backpack_price,
-         [slots](Player& player){ player.upgrade_backpack(slots); return true; }});
+         [slots](Player& player){ player.upgrade_backpack(slots); return true; }, 2.f});
     items.push_back({"Upgrade tool", stats.tool_price,
-         [](Player& player){ return player.upgrade_tool();}});
+         [](Player& player){ return player.upgrade_tool();}, 2.f});
     items.push_back({"Bomb", stats.bomb_price,
          [&bomb_icon](Player& player){ return player.add_tool(new Bomb_tool{bomb_icon, 1}); }});
     items.push_back({"Extra life", stats.life_price,
@@ -50,7 +50,7 @@ std::vector<Shop::Item> const& Shop::get_items() const
 
 bool Shop::buy(unsigned int i, Player& player)
 {
-    Shop::Item const& item{items.at(i)};
+    Shop::Item& item{items.at(i)};
     if (player.get_money() < item.price)
     {
         return false; // har inte råd
@@ -60,10 +60,16 @@ bool Shop::buy(unsigned int i, Player& player)
         return false;
     }
     player.spend(item.price);
+    item.price = static_cast<int>(item.price * item.price_increase);
     return true;
 }
 
 void Shop::sell(Player& player)
 {
     player.sell_backpack();
+}
+
+int Shop::get_price(int i) const
+{
+    return items.at(i).price;
 }
