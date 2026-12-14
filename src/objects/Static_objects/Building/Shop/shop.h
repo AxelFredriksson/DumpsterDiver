@@ -23,6 +23,8 @@ struct Shop_Stats
     int life_price{100};
     int coffee_price{15};
     int beer_price{15};
+    int time_price{40};
+    float time_amount{30.f};
 };
 
 class Shop : public Building

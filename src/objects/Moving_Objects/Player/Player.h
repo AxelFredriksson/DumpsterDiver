@@ -69,6 +69,9 @@ public:
     void play_dig_animation();
     float get_dig_time() const;
 
+    bool add_time(float seconds);
+    float take_bonus_time();
+
 private:
     void read_input(float dt);
 
@@ -106,6 +109,8 @@ private:
     sf::Vector2f start_pos;
     Backpack backpack;
     Toolbar toolbar;
+
+    float bonus_time{0.f};
 
     //Animation för player
     enum class Animation

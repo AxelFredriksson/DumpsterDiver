@@ -205,6 +205,19 @@ bool Player::add_tool(Tool* tool)
     return toolbar.add(tool);
 }
 
+bool Player::add_time(float seconds)
+{
+    bonus_time += seconds;
+    return true;
+}
+
+float Player::take_bonus_time()
+{
+    float const time{bonus_time};
+    bonus_time = 0.f;
+    return time;
+}
+
 int Player::get_lives() const
 {
     return lives;
