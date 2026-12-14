@@ -14,7 +14,6 @@ struct Player_Stats : Moving_Stats
     float climb_speed{75.f};
     float jump_speed{60.f};
     int lives{3};
-    float buff_time{0.f};
     sf::Vector2f start_pos{100.f,100.f};
     int backpack_capacity{10};
     float climb_time{0.5f};
@@ -22,6 +21,11 @@ struct Player_Stats : Moving_Stats
     int dig_damage{1};
     float invincible_time{1.5f};
     float lantern_radius{4};
+    int max_lives{3};
+    float speed_boost{1.3f};
+    float dig_boost{1.5};
+    float tool_boost{1.3f};
+    int max_tool_level{3};
 };
 
 class Player : public Moving_Object
@@ -78,12 +82,12 @@ private:
     float speed_boost_timer{0.f};
     float dig_boost_timer{0.f};
 
-    static constexpr float speed_boost{1.3f};
-    static constexpr float dig_boost{1.5f};
+    float speed_boost;
+    float dig_boost;
 
     int tool_level{0};
-    static constexpr int max_tool_level{3};
-    static constexpr float tool_boost{1.3f};
+    int max_tool_level;
+    float tool_boost;
 
     bool climbing{false};
     float climb_release_time{0.f};

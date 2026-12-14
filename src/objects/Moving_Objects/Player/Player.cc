@@ -6,10 +6,13 @@
 Player::Player(sf::Texture const& texture, sf::Vector2f position, Player_Stats const& stats)
         : Moving_Object{texture, position, stats},
             walk_speed{stats.walk_speed}, climb_speed{stats.climb_speed}, jump_speed{stats.jump_speed},
-            lives{stats.lives}, max_lives{stats.lives}, money{0}, invincible_time{stats.invincible_time},
+            lives{stats.lives}, max_lives{stats.max_lives}, money{0}, 
+            invincible_time{stats.invincible_time},
+            speed_boost{stats.speed_boost}, dig_boost{stats.dig_boost},
+            max_tool_level{stats.max_tool_level}, tool_boost{stats.tool_boost},
             climb_time{stats.climb_time}, dig_time{stats.dig_time}, dig_damage{stats.dig_damage},
-            backpack{stats.backpack_capacity}, toolbar{}, lantern_radius{stats.lantern_radius},
-            start_pos{stats.start_pos}
+            lantern_radius{stats.lantern_radius}, start_pos{stats.start_pos}, 
+            backpack{stats.backpack_capacity}, toolbar{}
 {
     sprite.setOrigin(8.f, 8.f);
     sprite.setScale(1.f, 1.f);
