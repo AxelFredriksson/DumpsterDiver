@@ -59,7 +59,7 @@ void Bomb_tool::use(Player& player, World& world)
     consume();
 }
 
-float Bomb_tool::cooldown(Player const& player) const
+float Bomb_tool::cooldown(Player const&) const
 {
     return 1.f;
 }
@@ -68,13 +68,13 @@ Coffee_tool::Coffee_tool(sf::Texture const& icon, int count, float duration)
     : Tool{icon, count}, duration{duration}
 {}
 
-void Coffee_tool::use(Player& player, World& world)
+void Coffee_tool::use(Player& player, World&)
 {
     player.boost_speed(duration);
     consume();
 }
 
-float Coffee_tool::cooldown(Player const& player) const
+float Coffee_tool::cooldown(Player const&) const
 {
     return 0.5f;
 }
@@ -83,13 +83,13 @@ Beer_tool::Beer_tool(sf::Texture const& icon, int count, float duration)
     : Tool{icon, count}, duration{duration}
 {}
 
-void Beer_tool::use(Player& player, World& world)
+void Beer_tool::use(Player& player, World&)
 {
     player.boost_dig(duration);
     consume();
 }
 
-float Beer_tool::cooldown(Player const& player) const
+float Beer_tool::cooldown(Player const&) const
 {
     return 0.5f;
 }

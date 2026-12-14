@@ -67,20 +67,18 @@ private:
     Drunk_Student* drunk_student{nullptr};
     std::mt19937 random_engine{std::random_device{}()};
     
-
+    sf::View camera{};
     Game_Stats stats;
-    
     sf::Texture player_texture;
     Player player;
     Tile_Map tile_map{};
-    sf::View camera{};
     sf::Texture sky_texture {};
     sf::Texture shop_texture{};
     sf::Texture casino_texture{};
 
-    sf::Texture cockroach_texture;
-    sf::Texture drunk_student_texture;
-    sf::Texture bottle_texture;
+    sf::Texture cockroach_texture{};
+    sf::Texture drunk_student_texture{};
+    sf::Texture bottle_texture{};
 
     sf::Texture carton_texture {};
     sf::Texture plastic_texture {};
