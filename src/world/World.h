@@ -66,7 +66,7 @@ private:
     
     Drunk_Student* drunk_student{nullptr};
     std::mt19937 random_engine{std::random_device{}()};
-    static constexpr float drunk_student_chance{0.05f};
+    
 
     Game_Stats stats;
     

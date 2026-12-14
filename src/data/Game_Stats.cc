@@ -66,6 +66,7 @@ static void read_drunk_student_stat(std::string const& key, std::istringstream& 
     if (read_enemy_stat(key, iss, s)) {return;}
     if (key == "speed") {iss >> s.drunk_student_velocity;}
     else if (key == "throw_chance") {iss >> s.throw_chance;}
+    else if (key == "spawn_chance") {iss >> s.spawn_chance;}
     else if (key == "lifetime") {iss >> s.lifetime;}
     else {throw std::runtime_error{"Okänd egenskap för drunk_student: " + key};}
 }

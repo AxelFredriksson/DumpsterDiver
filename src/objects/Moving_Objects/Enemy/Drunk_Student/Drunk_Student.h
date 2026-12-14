@@ -10,6 +10,7 @@ struct Drunk_Student_Stats : Enemy_Stats
 {
     float drunk_student_velocity {40.f};
     float throw_chance {0.5};
+    float spawn_chance{0.05f};
     float lifetime {15.f};
     Bottle_Stats bottle{};
 };

@@ -443,7 +443,7 @@ void World::update_drunk_student(float dt)
 
     if (drunk_student == nullptr)
     {
-        if (roll(random_engine) < drunk_student_chance * dt)
+        if (roll(random_engine) < stats.drunk_student.spawn_chance * dt)
         {
             spawn_drunk_student();
         }
