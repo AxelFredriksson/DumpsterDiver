@@ -10,7 +10,7 @@
 #include <iomanip>
 
 Game_overlay::Game_overlay()
-    : font{}, heart_full{}, heart_empty{}, piggy_bank{}, coin{}
+    : font{}, heart_full{}, heart_empty{}, piggy_bank{}, coin{}, backpack_texture{}
 {
     if (!font.loadFromFile("resources/fonts/PressStart2P-Regular.ttf"))
     {
@@ -25,6 +25,10 @@ Game_overlay::Game_overlay()
         ! coin.loadFromFile("resources/textures/items/coin.png"))
     {
         throw std::runtime_error("Kan inte öppna ikoner för overlay");
+    }
+    if (!backpack_texture.loadFromFile("resources/textures/items/backpack.png"))
+    {
+        throw std::runtime_error("Kan inte öppna: resources/textures/items/backpack.png");
     }
 }
 
@@ -72,14 +76,14 @@ void Game_overlay::draw_stats(sf::RenderWindow& window, int score, float time) c
 
 void Game_overlay::draw_backpack(sf::RenderWindow& window, Backpack const& backpack) const
 {
-    sf::Sprite coin_icon{coin};
-    coin_icon.setScale(2.f, 2.f);
-    coin_icon.setPosition(16.f, 16.f + 32.f + 16.f);
+    sf::Sprite backpack_icon{backpack_texture};
+    backpack_icon.setScale(2.f, 2.f);
+    backpack_icon.setPosition(16.f, 16.f + 32.f + 16.f);
     std::string backpack_string{std::to_string(backpack.get_count()) + "/" + std::to_string(backpack.get_capacity())};
     sf::Text text{backpack_string, font, 32};
     text.setPosition(16.f + 32.f + 16.f, 16.f + 32.f + 16.f);
     window.draw(text);
-    window.draw(coin_icon);
+    window.draw(backpack_icon);
 }
 
 void Game_overlay::draw_toolbar(sf::RenderWindow& window, Toolbar const& toolbar) const
