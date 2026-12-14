@@ -35,7 +35,7 @@ void Menu_state::handle(sf::Event const& event)
     }
 }
 
-void Menu_state::update(float dt)
+void Menu_state::update(float)
 {}
 
 void Menu_state::draw(sf::RenderWindow& window)

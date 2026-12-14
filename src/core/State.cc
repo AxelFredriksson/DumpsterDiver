@@ -11,7 +11,7 @@ std::string State::get_name() const
     return name;
 }
 
-bool State::update_in_background(float dt)
+bool State::update_in_background(float)
 {
     return true;
 }

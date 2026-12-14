@@ -9,7 +9,7 @@ Cockroach::Cockroach(sf::Texture const& texture, sf::Vector2f position, Cockroac
     }
 
 
-void Cockroach::update(float dt)
+void Cockroach::update(float)
 {
     
     if (velocity.x == 0)

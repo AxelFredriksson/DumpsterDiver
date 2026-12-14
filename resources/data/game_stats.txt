@@ -13,7 +13,7 @@ player         backpack_capacity    10
 player         climb_time    0.5
 player         dig_time      0.5
 player         dig_damage    1
-player         lantern_radius 4
+player         lantern_radius 6
 player         max_lives       3
 player         invincible_time 1.5
 player         speed_boost     1.3
