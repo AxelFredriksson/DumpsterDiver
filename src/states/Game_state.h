@@ -26,7 +26,6 @@ private:
     World world;
     Game_overlay game_overlay;
     float time_left;
-    int score;
     bool pause_requested;
     bool interact_requested;
     bool game_over;
