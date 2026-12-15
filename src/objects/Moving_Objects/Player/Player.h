@@ -12,6 +12,7 @@ struct Player_Stats : Moving_Stats
 {
     float walk_speed{150.f};
     float climb_speed{75.f};
+    float ladder_climb_boost{1};
     float jump_speed{60.f};
     int lives{3};
     sf::Vector2f start_pos{100.f,100.f};
@@ -72,11 +73,14 @@ public:
     bool add_time(float seconds);
     float take_bonus_time();
 
+    void set_on_ladder(bool ladder);
+
 private:
     void read_input(float dt);
 
     float walk_speed;
     float climb_speed;
+    float ladder_climb_boost;
     float jump_speed;
     int lives;
     int max_lives;
@@ -104,6 +108,8 @@ private:
     int dig_damage;
     float use_cooldown{0.f};
     bool use_requested{false};
+
+    bool on_ladder{false};
     
     float lantern_radius;
     sf::Vector2f start_pos;

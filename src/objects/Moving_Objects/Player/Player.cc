@@ -5,7 +5,8 @@
 
 Player::Player(sf::Texture const& texture, sf::Vector2f position, Player_Stats const& stats)
         : Moving_Object{texture, position, stats},
-            walk_speed{stats.walk_speed}, climb_speed{stats.climb_speed}, jump_speed{stats.jump_speed},
+            walk_speed{stats.walk_speed}, climb_speed{stats.climb_speed}, ladder_climb_boost{stats.ladder_climb_boost},
+            jump_speed{stats.jump_speed},
             lives{stats.lives}, max_lives{stats.max_lives}, money{0}, 
             invincible_time{stats.invincible_time},
             speed_boost{stats.speed_boost}, dig_boost{stats.dig_boost},
@@ -40,6 +41,11 @@ void Player::read_input(float dt)
     {
         speed *= speed_boost;
         climb *= speed_boost;
+    }
+
+    if (on_ladder)
+    {
+        climb *= ladder_climb_boost;
     }
 
     // toolbar logik
@@ -358,6 +364,11 @@ float Player::get_dig_time() const
     float time{dig_time};
     if (dig_boost_timer > 0.f) { time /= dig_boost; }
     return time;
+}
+
+void Player::set_on_ladder(bool ladder)
+{
+    on_ladder = ladder;
 }
 
 

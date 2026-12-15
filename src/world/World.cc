@@ -232,6 +232,9 @@ void World::update(float dt)
     new_objects.end());
     new_objects.clear();
 
+    sf::Vector2i tile {tile_map.tile_at(player.get_position())};
+    player.set_on_ladder(tile_map.has_ladder(tile.y, tile.x));
+    
     //Player
     player.update(dt);
     move_and_collide(player, dt);
