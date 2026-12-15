@@ -175,7 +175,7 @@ void Player::take_damage(int damage)
         backpack.clear();
         sprite.setPosition(start_pos);
         velocity = {0.f, 0.f};
-        lives = 3;
+        lives = max_lives;
     }
 }
 
