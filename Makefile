@@ -18,9 +18,9 @@ TEST_OBJ = $(TEST_SRC:.cc=.o)
 
 DEP = $(OBJ:.o=.d) $(TEST_OBJ:.o=.d)
 
-all: game test
+all: play
 
-game: $(OBJ)
+play: $(OBJ)
 	$(CXX) $^ -o $@ $(LDFLAGS)
 
 %.o: %.cc

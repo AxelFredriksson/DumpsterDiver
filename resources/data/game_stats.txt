@@ -61,12 +61,12 @@ bomb           fuse_time     3
 bomb           radius        2
 bomb           damage        10
 
-shop           backpack_price  40
+shop           backpack_price  25
 shop           backpack_slots  5
-shop           tool_price      60 
+shop           tool_price      25
 shop           bomb_price      25
 shop           life_price      25
 shop           coffee_price    15
-shop           beer_price      20
+shop           beer_price      25
 shop           time_price      40
 shop           time_amount     30

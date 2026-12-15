@@ -94,7 +94,7 @@ int Game_state::get_map() {
         std::uniform_int_distribution<int> pick{1, map_count};
         return pick(rng);
     }
-    return seed % map_count;
+    return seed % map_count + 1;
 }
 
 void Game_state::quit()
