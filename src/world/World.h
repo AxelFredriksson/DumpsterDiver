@@ -129,6 +129,8 @@ private:
 
     void collect_valuables();
     void collect_powerups();
+
+    sf::FloatRect visible_area() const;
 };
 
 #endif

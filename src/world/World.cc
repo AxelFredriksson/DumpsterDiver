@@ -254,6 +254,7 @@ void World::update(float dt)
 void World::draw(sf::RenderWindow &window) const
 {
     sf::View prev_view{window.getView()};
+    sf::FloatRect const visible{visible_area()};
 
     sf::Sprite sky {sky_texture};
     sky.setPosition(sf::Vector2f(0.f, -sky_height));
@@ -262,7 +263,10 @@ void World::draw(sf::RenderWindow &window) const
     tile_map.draw(window);
     for (Game_Object* object : objects)
     {
-        object->draw(window);
+        if (object->get_bounds().intersects(visible))
+        {
+            object->draw(window);
+        }
     }
     
     player.draw(window);
@@ -764,7 +768,11 @@ void World::draw_darkness(sf::RenderWindow& window) const
 {
     sf::RectangleShape shade {sf::Vector2f(static_cast<float>(Tile_Map::tile_size), static_cast<float>(Tile_Map::tile_size))};
 
-    for (int row{0}; row < Tile_Map::grid_height; ++row)
+    Tile_Range const range{tiles_covered(visible_area())};
+    int const first_row{std::max(0, range.first_row)};
+    int const last_row{std::min(Tile_Map::grid_height - 1, range.last_row)};
+
+    for (int row{first_row} ; row <= last_row ; row++)
     {
         for (int col{0}; col < Tile_Map::grid_width; ++col)
         {
@@ -796,4 +804,14 @@ float World::lantern_light(int row, int col) const
 
 
 
+}
+
+
+sf::FloatRect World::visible_area() const
+{
+    float const margin{static_cast<float>(Tile_Map::tile_size)};
+    sf::Vector2f const size{camera.getSize()};
+    sf::Vector2f const top_left{camera.getCenter() - size / 2.f};
+    return sf::FloatRect{top_left.x - margin, top_left.y - margin,
+                         size.x + 2 * margin, size.y + 2 * margin};
 }
