@@ -32,6 +32,7 @@ static void read_player_stat(std::string const& key, std::istringstream& iss, Pl
     else if (key == "start_pos") {iss >> s.start_pos.x >> s.start_pos.y;}
     else if (key == "backpack_capacity") {iss >> s.backpack_capacity;}
     else if (key == "climb_time") {iss >> s.climb_time;}
+    else if (key == "ladder_climb_boost") {iss >> s.ladder_climb_boost;}
     else if (key == "dig_time") {iss >> s.dig_time;}
     else if (key == "dig_damage") {iss >> s.dig_damage;}
     else if (key == "lantern_radius") {iss >> s.lantern_radius;}
