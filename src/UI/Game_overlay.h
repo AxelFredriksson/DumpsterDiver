@@ -27,7 +27,7 @@ private:
     void draw_stats(sf::RenderWindow& window, int score, float time) const;
     void draw_toolbar(sf::RenderWindow& window, Toolbar const& toolbar) const;
     void draw_backpack(sf::RenderWindow& window, Backpack const& backpack) const;
-    void draw_lives(sf::RenderWindow& window, int lives) const;
+    void draw_lives(sf::RenderWindow& window, int lives, int max_lives) const;
 };
 
 #endif

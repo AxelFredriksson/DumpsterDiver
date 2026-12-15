@@ -225,6 +225,11 @@ int Player::get_lives() const
     return lives;
 }
 
+int Player::get_max_lives() const
+{
+    return max_lives;
+}
+
 Backpack const& Player::get_backpack() const
 {
     return backpack;

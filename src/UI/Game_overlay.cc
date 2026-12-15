@@ -51,7 +51,7 @@ void Game_overlay::draw(sf::RenderWindow& window, Player const& player, int scor
     draw_stats(window, score, time);
     draw_toolbar(window, player.get_toolbar());
     draw_backpack(window, player.get_backpack());
-    draw_lives(window, player.get_lives());
+    draw_lives(window, player.get_lives(), player.get_max_lives());
 
 }
 
@@ -143,11 +143,11 @@ void Game_overlay::draw_toolbar(sf::RenderWindow& window, Toolbar const& toolbar
     }
 }
 
-void Game_overlay::draw_lives(sf::RenderWindow& window, int lives) const
+void Game_overlay::draw_lives(sf::RenderWindow& window, int lives, int max_lives) const
 {
-    float start_x{static_cast<float>(window.getSize().x -160.f)};
+    float start_x{static_cast<float>(window.getSize().x -50*max_lives)};
 
-    for(int i{0}; i < 3; ++i)
+    for(int i{0}; i < max_lives; ++i)
     {
         sf::Sprite heart{};
         if(i < lives)

@@ -39,6 +39,7 @@ public:
     bool add_life();
     bool add_tool(Tool* tool);
     int get_lives() const;
+    int get_max_lives() const;
     sf::Vector2f get_position() const;
 
     Backpack const& get_backpack() const;
