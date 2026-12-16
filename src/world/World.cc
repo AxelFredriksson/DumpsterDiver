@@ -437,7 +437,7 @@ void World::spawn_drunk_student()
     sf::Vector2 position{tile_map.position_of(0, 0) + sf::Vector2{8.f, -8.f}};
 
     drunk_student = new Drunk_Student{drunk_student_texture, position,
-                                     Drunk_Student_Stats{}, *this,
+                                     stats.drunk_student, *this,
                                      bottle_texture};
 
     objects.push_back(drunk_student);
