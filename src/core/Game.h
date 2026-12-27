@@ -4,7 +4,6 @@
 #include "State.h"
 #include <stack>
 #include <SFML/Graphics.hpp>
-#include <SFML/Audio.hpp>
 #include <string>
 
 class Game
@@ -27,7 +26,6 @@ public:
 
 private:
     std::stack<State*> states;
-    sf::Music music;
 };
 
 #endif

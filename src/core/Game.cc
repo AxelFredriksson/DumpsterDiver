@@ -2,14 +2,13 @@
 #include "State.h"
 #include "../states/Menu_states/Main_menu_state.h"
 #include <SFML/Graphics.hpp>
-#include <iostream>
 #include <stack>
 #include <sstream>
 #include <stdexcept>
 #include <string>
 
 Game::Game()
-    : states{}, music{}
+    : states{}
 {}
 
 Game::~Game()
@@ -51,16 +50,6 @@ void Game::run(sf::RenderWindow& window)
 {
     State* base_menu{new Main_menu_state{}};
     push_state(base_menu);
-
-    if (music.openFromFile("resources/audio/ljud.wav"))
-    {
-        music.setLoop(true);
-        music.play();
-    }
-    else
-    {
-        std::cerr << "Kunde inte öppna resources/audio/ljud.wav" << std::endl;
-    }
 
     sf::Clock clock{};
 
