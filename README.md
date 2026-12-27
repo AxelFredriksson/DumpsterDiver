@@ -81,4 +81,3 @@ make test
 
 - Font: Press Start 2P, under the SIL Open Font License (`resources/fonts/OFL.txt`)
 - Most of the maps, some textures and small parts of the code are AI-generated. These are marked in the commit history.
-- The background music is a downloaded clip and is not ours.
