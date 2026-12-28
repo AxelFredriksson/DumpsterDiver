@@ -14,16 +14,6 @@ Built by a team of six as the project in the course TDDE71 (Programming and Data
 - Highscore list
 - Game balance (speeds, prices, damage, seed) set in `resources/data/game_stats.txt`, with no recompiling needed
 
-## My part
-
-I designed the state machine that runs the game and wrote most of the code for:
-
-- The menu system, including the main menu and pause menu
-- The shop and casino screens
-- The toolbar and tools
-- The in-game overlay
-- The unit tests for the game states
-
 ## Build and run
 
 Requires a C++17 compiler, Make and SFML 2.5 or later (not SFML 3).
